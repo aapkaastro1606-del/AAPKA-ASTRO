@@ -167,11 +167,13 @@ describe("Traffic Analytics & Privacy Compliance Test Suite", () => {
       assert.ok(content.includes("2 Months"), "Documents GA4 default retention window");
     });
 
-    it("updates Privacy Policy with lawyer review notice, retention, and processors", () => {
+    it("updates Privacy Policy with approval notice, retention, and processors", () => {
       const privacyPath = path.join(process.cwd(), "src/app/privacy-policy/page.tsx");
       const content = fs.readFileSync(privacyPath, "utf8");
 
-      assert.ok(content.includes("Pending Lawyer Review"), "Privacy policy has pending lawyer review notice");
+      assert.ok(content.includes("Approved by Acharya Niraj Kumar"), "Privacy policy records Acharya Niraj Kumar approval");
+      assert.ok(content.includes("Lawyer Approved"), "Privacy policy records lawyer approval");
+      assert.ok(!content.includes("Pending Lawyer Review"), "Privacy policy no longer shows pending lawyer review");
       assert.ok(content.includes("Google Analytics 4"), "Explains GA4 analytics");
       assert.ok(content.includes("Vercel"), "Explains Vercel Analytics");
       assert.ok(content.includes("Cookie Notice"), "Links to Cookie Notice");

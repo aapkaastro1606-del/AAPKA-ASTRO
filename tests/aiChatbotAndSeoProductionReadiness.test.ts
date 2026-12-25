@@ -295,12 +295,14 @@ describe("AI Chatbot & SEO Production Readiness Suite", () => {
   // 5. Privacy Policy Legal Text
   // ============================================================================
   describe("5. Privacy Policy Legal Text", () => {
-    test("Privacy policy file contains all 7 mandatory processors and pending lawyer review status", async () => {
+    test("Privacy policy file contains all 7 mandatory processors and approved status", async () => {
       const fs = await import("fs/promises");
       const content = await fs.readFile("src/app/privacy-policy/page.tsx", "utf-8");
 
-      // Status marker
-      assert.ok(content.includes("Pending Lawyer Review"));
+      // Status marker (reviewed & approved by Acharya Niraj Kumar and lawyer signed)
+      assert.ok(content.includes("Approved by Acharya Niraj Kumar"));
+      assert.ok(content.includes("Lawyer Approved"));
+      assert.ok(!content.includes("Pending Lawyer Review"));
 
       // Mandatory processors
       assert.ok(content.includes("Vercel"));

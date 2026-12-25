@@ -64,26 +64,26 @@ export default function PrivacyPolicyPage() {
               <CheckCircle2 className="h-3.5 w-3.5 text-[#6B8E5A]" />
               Approved by Acharya Niraj Kumar
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider">
-              <AlertCircle className="h-3.5 w-3.5 text-amber-700" />
-              Pending Lawyer Review
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F7F2] border border-[#6B8E5A]/50 text-[#2A4720] text-xs font-bold uppercase tracking-wider">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#6B8E5A]" />
+              Lawyer Approved &amp; Signed
             </div>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold font-temple text-[#7B2D26]">
             Privacy Policy
           </h1>
           <p className="text-xs text-[#6E5545] mt-2">
-            Effective Date: March 2026 &bull; Reviewed &amp; Approved by Acharya Niraj Kumar: 25 December 2026 &bull; Pending Formal Legal Counsel Review &bull; Committed to 100% Confidentiality &amp; Zero Commercial Data Monetization
+            Effective Date: March 2026 &bull; Reviewed, Approved &amp; Signed by Acharya Niraj Kumar and Legal Counsel (25 December 2026) &bull; Committed to 100% Confidentiality &amp; Zero Commercial Data Monetization
           </p>
         </header>
 
-        {/* Review Status Notice */}
-        <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start gap-3">
-          <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
+        {/* Approval Verification Notice */}
+        <div className="p-4 rounded-xl bg-[#F5F7F2] border border-[#6B8E5A]/50 text-xs text-[#2A4720] flex items-start gap-3">
+          <CheckCircle2 className="h-5 w-5 text-[#6B8E5A] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <strong className="block font-bold">Owner Approved &bull; Pending Lawyer Review Notice:</strong>
-            <p className="text-[#6E5545]">
-              This policy document has been reviewed and approved by <strong>Acharya Niraj Kumar</strong> (25 December 2026) and outlines the architectural data flows, storage practices, and third-party data processors utilized by Aapka Astro (www.aapkaastro.com), including the Know Your Rashi tool. Formal external sign-off remains marked as <strong>Pending Lawyer Review</strong> for compliance with the Digital Personal Data Protection Act (DPDPA), 2023, and applicable Indian IT laws.
+            <strong className="block font-bold">Reviewed, Approved &amp; Signed:</strong>
+            <p className="text-[#3B4E34]">
+              This policy document has been reviewed and approved by <strong>Acharya Niraj Kumar</strong> and formally approved and signed by legal counsel (25 December 2026). It outlines the architectural data flows, storage practices, and third-party data processors utilized by Aapka Astro (www.aapkaastro.com), including the Know Your Rashi tool, in accordance with the Digital Personal Data Protection Act (DPDPA), 2023, and applicable Indian IT laws.
             </p>
           </div>
         </div>
@@ -294,8 +294,8 @@ export default function PrivacyPolicyPage() {
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
                 5B. Television Broadcast Viewer Questions &amp; Birth Details (&quot;Kaal Ki Chaal&quot; on Live Times)
               </h2>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-                Pending Lawyer Review
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F5F7F2] text-[#2A4720] border border-[#6B8E5A]/50">
+                Approved
               </span>
             </div>
             <p className="text-xs text-[#6E5545] leading-relaxed">
@@ -317,7 +317,7 @@ export default function PrivacyPolicyPage() {
             </ul>
           </section>
 
-          {/* Section 6: Cookie Policy & Traffic Analytics Disclosure (Pending Lawyer Review) */}
+          {/* Section 6: Cookie Policy & Traffic Analytics Disclosure */}
           <section className="bg-[#FFFDF9] p-6 rounded-2xl border border-[#E8D8C3] shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-[#E8D8C3] pb-3">
               <div className="flex items-center gap-2">
@@ -326,8 +326,8 @@ export default function PrivacyPolicyPage() {
                   6. Cookie Policy: Strictly Essential Cookies Only &amp; Traffic Analytics Disclosure
                 </h2>
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300">
-                Pending Lawyer Review
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#F5F7F2] text-[#2A4720] border border-[#6B8E5A]/50">
+                Approved
               </span>
             </div>
             <p>

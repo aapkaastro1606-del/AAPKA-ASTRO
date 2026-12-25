@@ -899,8 +899,20 @@ export default function KnowYourRashiClient() {
                           )}
 
                           <div className="rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] p-3.5 text-xs text-[#5C4532] leading-relaxed">
-                            <span className="inline-block mb-1 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold uppercase tracking-wider">
-                              {isHi ? "प्रारूप विवरण — ग्राहक अनुमोदन लंबित" : "Draft — Pending Client Approval"}
+                            <span
+                              className={`inline-block mb-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                                sign.isDraft
+                                  ? "bg-amber-100 text-amber-900"
+                                  : "bg-[#F5F7F2] text-[#2A4720] border border-[#6B8E5A]/40"
+                              }`}
+                            >
+                              {sign.isDraft
+                                ? isHi
+                                  ? "प्रारूप विवरण — ग्राहक अनुमोदन लंबित"
+                                  : "Draft — Pending Client Approval"
+                                : isHi
+                                ? "आचार्य नीरज कुमार द्वारा अनुमोदित"
+                                : "Approved by Acharya Niraj Kumar"}
                             </span>
                             <p>{isHi ? sign.draftDescription.hi : sign.draftDescription.en}</p>
                           </div>

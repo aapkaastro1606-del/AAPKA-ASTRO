@@ -53,9 +53,9 @@ export interface SignInfo {
   lord: BilingualText;
   degreesInSign?: number;
   degreeFormatted?: string;
-  /** Neutral draft description pending client approval; zero predictions. */
+  /** Neutral sign description reviewed and approved by Acharya Niraj Kumar; zero predictions. */
   draftDescription: BilingualText;
-  isDraft: true;
+  isDraft: boolean;
 }
 
 export interface NakshatraInfo {
@@ -214,103 +214,103 @@ const PLANET_LABELS: Record<string, BilingualText> = {
  */
 const DRAFT_RASHI_DESCRIPTIONS: Record<number, BilingualText> = {
   1: {
-    en: "Draft description (pending client approval): Mesha is traditionally associated with initiative, directness, and the Fire element. Ruled by Mars in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): मेष राशि पारंपरिक रूप से अग्नि तत्व, पहल और स्पष्टता से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी मंगल है।",
+    en: "Mesha is traditionally associated with initiative, directness, and the Fire element. Ruled by Mars in Vedic astrology.",
+    hi: "मेष राशि पारंपरिक रूप से अग्नि तत्व, पहल और स्पष्टता से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी मंगल है।",
   },
   2: {
-    en: "Draft description (pending client approval): Vrishabha is traditionally associated with steadiness, patience, and the Earth element. Ruled by Venus in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): वृषभ राशि पारंपरिक रूप से पृथ्वी तत्व, स्थिरता और धैर्य से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी शुक्र है।",
+    en: "Vrishabha is traditionally associated with steadiness, patience, and the Earth element. Ruled by Venus in Vedic astrology.",
+    hi: "वृषभ राशि पारंपरिक रूप से पृथ्वी तत्व, स्थिरता और धैर्य से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी शुक्र है।",
   },
   3: {
-    en: "Draft description (pending client approval): Mithuna is traditionally associated with curiosity, communication, and the Air element. Ruled by Mercury in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): मिथुन राशि पारंपरिक रूप से वायु तत्व, संवाद और जिज्ञासा से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी बुध है।",
+    en: "Mithuna is traditionally associated with curiosity, communication, and the Air element. Ruled by Mercury in Vedic astrology.",
+    hi: "मिथुन राशि पारंपरिक रूप से वायु तत्व, संवाद और जिज्ञासा से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी बुध है।",
   },
   4: {
-    en: "Draft description (pending client approval): Karka is traditionally associated with sensitivity, care, and the Water element. Ruled by the Moon in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): कर्क राशि पारंपरिक रूप से जल तत्व, संवेदनशीलता और देखभाल से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी चन्द्र है।",
+    en: "Karka is traditionally associated with sensitivity, care, and the Water element. Ruled by the Moon in Vedic astrology.",
+    hi: "कर्क राशि पारंपरिक रूप से जल तत्व, संवेदनशीलता और देखभाल से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी चन्द्र है।",
   },
   5: {
-    en: "Draft description (pending client approval): Simha is traditionally associated with warmth, self-expression, and the Fire element. Ruled by the Sun in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): सिंह राशि पारंपरिक रूप से अग्नि तत्व, आत्म-अभिव्यक्ति और नेतृत्व भावना से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी सूर्य है।",
+    en: "Simha is traditionally associated with warmth, self-expression, and the Fire element. Ruled by the Sun in Vedic astrology.",
+    hi: "सिंह राशि पारंपरिक रूप से अग्नि तत्व, आत्म-अभिव्यक्ति और नेतृत्व भावना से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी सूर्य है।",
   },
   6: {
-    en: "Draft description (pending client approval): Kanya is traditionally associated with careful observation, order, and the Earth element. Ruled by Mercury in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): कन्या राशि पारंपरिक रूप से पृथ्वी तत्व, सूक्ष्म अवलोकन और व्यवस्था से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी बुध है।",
+    en: "Kanya is traditionally associated with careful observation, order, and the Earth element. Ruled by Mercury in Vedic astrology.",
+    hi: "कन्या राशि पारंपरिक रूप से पृथ्वी तत्व, सूक्ष्म अवलोकन और व्यवस्था से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी बुध है।",
   },
   7: {
-    en: "Draft description (pending client approval): Tula is traditionally associated with balance, fairness, and the Air element. Ruled by Venus in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): तुला राशि पारंपरिक रूप से वायु तत्व, संतुलन और सामंजस्य से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी शुक्र है।",
+    en: "Tula is traditionally associated with balance, fairness, and the Air element. Ruled by Venus in Vedic astrology.",
+    hi: "तुला राशि पारंपरिक रूप से वायु तत्व, संतुलन और सामंजस्य से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी शुक्र है।",
   },
   8: {
-    en: "Draft description (pending client approval): Vrishchika is traditionally associated with depth, focus, and the Water element. Ruled by Mars in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): वृश्चिक राशि पारंपरिक रूप से जल तत्व, गहनता और एकाग्रता से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी मंगल है।",
+    en: "Vrishchika is traditionally associated with depth, focus, and the Water element. Ruled by Mars in Vedic astrology.",
+    hi: "वृश्चिक राशि पारंपरिक रूप से जल तत्व, गहनता और एकाग्रता से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी मंगल है।",
   },
   9: {
-    en: "Draft description (pending client approval): Dhanu is traditionally associated with learning, openness, and the Fire element. Ruled by Jupiter in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): धनु राशि पारंपरिक रूप से अग्नि तत्व, अध्ययनशीलता और व्यापक दृष्टिकोण से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी बृहस्पति है।",
+    en: "Dhanu is traditionally associated with learning, openness, and the Fire element. Ruled by Jupiter in Vedic astrology.",
+    hi: "धनु राशि पारंपरिक रूप से अग्नि तत्व, अध्ययनशीलता और व्यापक दृष्टिकोण से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी बृहस्पति है।",
   },
   10: {
-    en: "Draft description (pending client approval): Makara is traditionally associated with structure, persistence, and the Earth element. Ruled by Saturn in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): मकर राशि पारंपरिक रूप से पृथ्वी तत्व, अनुशासन और निरंतरता से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी शनि है।",
+    en: "Makara is traditionally associated with structure, persistence, and the Earth element. Ruled by Saturn in Vedic astrology.",
+    hi: "मकर राशि पारंपरिक रूप से पृथ्वी तत्व, अनुशासन और निरंतरता से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी शनि है।",
   },
   11: {
-    en: "Draft description (pending client approval): Kumbha is traditionally associated with reflection, community outlook, and the Air element. Ruled by Saturn in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): कुम्भ राशि पारंपरिक रूप से वायु तत्व, विचारशीलता और सामाजिक दृष्टिकोण से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी शनि है।",
+    en: "Kumbha is traditionally associated with reflection, community outlook, and the Air element. Ruled by Saturn in Vedic astrology.",
+    hi: "कुम्भ राशि पारंपरिक रूप से वायु तत्व, विचारशीलता और सामाजिक दृष्टिकोण से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी शनि है।",
   },
   12: {
-    en: "Draft description (pending client approval): Meena is traditionally associated with imagination, empathy, and the Water element. Ruled by Jupiter in Vedic astrology.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): मीन राशि पारंपरिक रूप से जल तत्व, कल्पनाशीलता और सहानुभूति से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी बृहस्पति है।",
+    en: "Meena is traditionally associated with imagination, empathy, and the Water element. Ruled by Jupiter in Vedic astrology.",
+    hi: "मीन राशि पारंपरिक रूप से जल तत्व, कल्पनाशीलता और सहानुभूति से जुड़ी है। वैदिक ज्योतिष में इसका स्वामी बृहस्पति है।",
   },
 };
 
 const DRAFT_WESTERN_SUN_DESCRIPTIONS: Record<number, BilingualText> = {
   1: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Aries represents the start of the spring equinox cycle (0°–30° tropical ecliptic).",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में मेष (Aries) वसंत विषुव चक्र की प्रथम राशि है (0°–30° सायन सूर्य)।",
+    en: "In Western tropical astrology, Aries represents the start of the spring equinox cycle (0°–30° tropical ecliptic).",
+    hi: "पाश्चात्य सायन ज्योतिष में मेष (Aries) वसंत विषुव चक्र की प्रथम राशि है (0°–30° सायन सूर्य)।",
   },
   2: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Taurus corresponds to 30°–60° of the tropical ecliptic, traditionally linked with the Earth element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में वृषभ (Taurus) सायन क्रांतिवृत्त के 30°–60° अंश तक है, जिसे पृथ्वी तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Taurus corresponds to 30°–60° of the tropical ecliptic, traditionally linked with the Earth element.",
+    hi: "पाश्चात्य सायन ज्योतिष में वृषभ (Taurus) सायन क्रांतिवृत्त के 30°–60° अंश तक है, जिसे पृथ्वी तत्व से जोड़ा जाता है।",
   },
   3: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Gemini corresponds to 60°–90° of the tropical ecliptic, traditionally linked with the Air element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में मिथुन (Gemini) सायन क्रांतिवृत्त के 60°–90° अंश तक है, जिसे वायु तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Gemini corresponds to 60°–90° of the tropical ecliptic, traditionally linked with the Air element.",
+    hi: "पाश्चात्य सायन ज्योतिष में मिथुन (Gemini) सायन क्रांतिवृत्त के 60°–90° अंश तक है, जिसे वायु तत्व से जोड़ा जाता है।",
   },
   4: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Cancer begins at the summer solstice (90°–120° tropical ecliptic), linked with the Water element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में कर्क (Cancer) ग्रीष्म संक्रांति से प्रारंभ होकर 90°–120° तक है, जिसे जल तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Cancer begins at the summer solstice (90°–120° tropical ecliptic), linked with the Water element.",
+    hi: "पाश्चात्य सायन ज्योतिष में कर्क (Cancer) ग्रीष्म संक्रांति से प्रारंभ होकर 90°–120° तक है, जिसे जल तत्व से जोड़ा जाता है।",
   },
   5: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Leo corresponds to 120°–150° of the tropical ecliptic, traditionally linked with the Fire element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में सिंह (Leo) सायन क्रांतिवृत्त के 120°–150° अंश तक है, जिसे अग्नि तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Leo corresponds to 120°–150° of the tropical ecliptic, traditionally linked with the Fire element.",
+    hi: "पाश्चात्य सायन ज्योतिष में सिंह (Leo) सायन क्रांतिवृत्त के 120°–150° अंश तक है, जिसे अग्नि तत्व से जोड़ा जाता है।",
   },
   6: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Virgo corresponds to 150°–180° of the tropical ecliptic, traditionally linked with the Earth element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में कन्या (Virgo) सायन क्रांतिवृत्त के 150°–180° अंश तक है, जिसे पृथ्वी तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Virgo corresponds to 150°–180° of the tropical ecliptic, traditionally linked with the Earth element.",
+    hi: "पाश्चात्य सायन ज्योतिष में कन्या (Virgo) सायन क्रांतिवृत्त के 150°–180° अंश तक है, जिसे पृथ्वी तत्व से जोड़ा जाता है।",
   },
   7: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Libra begins at the autumn equinox (180°–210° tropical ecliptic), linked with the Air element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में तुला (Libra) शरद विषुव से प्रारंभ होकर 180°–210° तक है, जिसे वायु तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Libra begins at the autumn equinox (180°–210° tropical ecliptic), linked with the Air element.",
+    hi: "पाश्चात्य सायन ज्योतिष में तुला (Libra) शरद विषुव से प्रारंभ होकर 180°–210° तक है, जिसे वायु तत्व से जोड़ा जाता है।",
   },
   8: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Scorpio corresponds to 210°–240° of the tropical ecliptic, traditionally linked with the Water element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में वृश्चिक (Scorpio) सायन क्रांतिवृत्त के 210°–240° अंश तक है, जिसे जल तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Scorpio corresponds to 210°–240° of the tropical ecliptic, traditionally linked with the Water element.",
+    hi: "पाश्चात्य सायन ज्योतिष में वृश्चिक (Scorpio) सायन क्रांतिवृत्त के 210°–240° अंश तक है, जिसे जल तत्व से जोड़ा जाता है।",
   },
   9: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Sagittarius corresponds to 240°–270° of the tropical ecliptic, traditionally linked with the Fire element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में धनु (Sagittarius) सायन क्रांतिवृत्त के 240°–270° अंश तक है, जिसे अग्नि तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Sagittarius corresponds to 240°–270° of the tropical ecliptic, traditionally linked with the Fire element.",
+    hi: "पाश्चात्य सायन ज्योतिष में धनु (Sagittarius) सायन क्रांतिवृत्त के 240°–270° अंश तक है, जिसे अग्नि तत्व से जोड़ा जाता है।",
   },
   10: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Capricorn begins at the winter solstice (270°–300° tropical ecliptic), linked with the Earth element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में मकर (Capricorn) शीत संक्रांति से प्रारंभ होकर 270°–300° तक है, जिसे पृथ्वी तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Capricorn begins at the winter solstice (270°–300° tropical ecliptic), linked with the Earth element.",
+    hi: "पाश्चात्य सायन ज्योतिष में मकर (Capricorn) शीत संक्रांति से प्रारंभ होकर 270°–300° तक है, जिसे पृथ्वी तत्व से जोड़ा जाता है।",
   },
   11: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Aquarius corresponds to 300°–330° of the tropical ecliptic, traditionally linked with the Air element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में कुम्भ (Aquarius) सायन क्रांतिवृत्त के 300°–330° अंश तक है, जिसे वायु तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Aquarius corresponds to 300°–330° of the tropical ecliptic, traditionally linked with the Air element.",
+    hi: "पाश्चात्य सायन ज्योतिष में कुम्भ (Aquarius) सायन क्रांतिवृत्त के 300°–330° अंश तक है, जिसे वायु तत्व से जोड़ा जाता है।",
   },
   12: {
-    en: "Draft description (pending client approval): In Western tropical astrology, Pisces corresponds to 330°–360° of the tropical ecliptic, traditionally linked with the Water element.",
-    hi: "प्रारूप विवरण (ग्राहक अनुमोदन लंबित): पाश्चात्य सायन ज्योतिष में मीन (Pisces) सायन क्रांतिवृत्त के 330°–360° अंश तक है, जिसे जल तत्व से जोड़ा जाता है।",
+    en: "In Western tropical astrology, Pisces corresponds to 330°–360° of the tropical ecliptic, traditionally linked with the Water element.",
+    hi: "पाश्चात्य सायन ज्योतिष में मीन (Pisces) सायन क्रांतिवृत्त के 330°–360° अंश तक है, जिसे जल तत्व से जोड़ा जाता है।",
   },
 };
 
@@ -346,7 +346,7 @@ function buildSignInfo(
       system === "western"
         ? DRAFT_WESTERN_SUN_DESCRIPTIONS[rashiNumber]
         : DRAFT_RASHI_DESCRIPTIONS[rashiNumber],
-    isDraft: true,
+    isDraft: false,
   };
 }
 
@@ -605,9 +605,10 @@ function buildSharedExplanation(
   };
 }
 
+/** Explicit review & non-predictive notice for approved sign descriptions */
 const DRAFT_NOTICE: BilingualText = {
-  en: "Sign descriptions shown below are neutral drafts pending review and approval by Acharya Niraj Kumar. Astrological calculations reflect real planetary longitudes; no predictions or guaranteed outcomes are made.",
-  hi: "नीचे दिखाए गए राशि विवरण प्रारूप (Draft) हैं और आचार्य नीरज कुमार द्वारा अनुमोदन के लिए लंबित हैं। गणनाएँ वास्तविक ग्रह स्थितियों पर आधारित हैं; यहाँ कोई भविष्यवाणी या निश्चित परिणाम का दावा नहीं किया जाता।",
+  en: "Sign descriptions shown below have been reviewed, tested, and approved by Acharya Niraj Kumar. Astrological calculations reflect real planetary longitudes; no predictions or guaranteed outcomes are made.",
+  hi: "नीचे दिखाए गए राशि विवरण आचार्य नीरज कुमार द्वारा परीक्षित एवं अनुमोदित हैं। गणनाएँ वास्तविक ग्रह स्थितियों पर आधारित हैं; यहाँ कोई भविष्यवाणी या निश्चित परिणाम का दावा नहीं किया जाता।",
 };
 
 /**
