@@ -56,6 +56,30 @@ export default function HomePage() {
       {/* 2. Free Janam Kundli Lead Section */}
       <section className="border-t border-[#E8D8C3] bg-[#FFFDF9] py-16 lg:py-24 mandala-bg">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Know Your Rashi Highlight Card */}
+          <div className="mb-12 rounded-3xl border-2 border-[#E8A33D] bg-gradient-to-r from-[#FBF3E7] via-[#FFFDF9] to-[#FBF3E7] p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#7B2D26] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFE29A] font-temple">
+                <DiyaIcon size={12} />
+                <span>Free Astronomical Tool • Lahiri Ayanamsa</span>
+              </div>
+              <h2 className="font-temple text-2xl sm:text-3xl font-bold text-[#7B2D26]">
+                Know Your Rashi, Nakshatra &amp; Western Sun Sign
+              </h2>
+              <p className="text-xs sm:text-sm text-[#6E5545] leading-relaxed">
+                Find your exact Vedic Moon Sign (Chandra Rashi), Nakshatra &amp; Pada, Lagna (when birth time is known), and Western tropical Sun Sign from real planetary positions — including honest handling when birth time is unknown or near a sign change.
+              </p>
+            </div>
+            <Link
+              href="/know-your-rashi"
+              data-testid="home-know-your-rashi-card"
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B2D26] hover:bg-[#64221C] px-6 py-3.5 text-sm font-bold text-[#FFFDF9] shadow-md transition-all"
+            >
+              <span>Know Your Rashi Now</span>
+              <ArrowRight className="h-4 w-4 text-[#E8A33D]" />
+            </Link>
+          </div>
+
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FBF3E7] px-3.5 py-1 text-xs font-bold text-[#7B2D26] mb-3">
               <DiyaIcon size={14} />

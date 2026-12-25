@@ -48,8 +48,10 @@ export default async function AdminHomePage() {
     console.error("AdminHome error counting pending sessions:", err);
   }
 
-  // 2. Fetch unanswered chatbot questions count (Owner only)
+  // 2. Fetch unanswered chatbot questions count & leads count (Owner only)
   let unansweredChatCount = 0;
+  let leadsCount = 0;
+  let rashiLeadsCount = 0;
   if (auth.isOwner) {
     try {
       if (prisma && prisma.unansweredQuestion) {
@@ -59,6 +61,19 @@ export default async function AdminHomePage() {
       }
     } catch (err) {
       console.error("AdminHome error counting unanswered questions:", err);
+    }
+
+    try {
+      if (prisma && prisma.kundliLead) {
+        [leadsCount, rashiLeadsCount] = await Promise.all([
+          prisma.kundliLead.count(),
+          prisma.kundliLead.count({
+            where: { OR: [{ source: "RASHI" }, { sources: { has: "RASHI" } }] },
+          }),
+        ]);
+      }
+    } catch (err) {
+      console.error("AdminHome error counting leads:", err);
     }
   }
 
@@ -95,6 +110,8 @@ export default async function AdminHomePage() {
       }}
       pendingApprovalsCount={pendingApprovalsCount}
       unansweredChatCount={unansweredChatCount}
+      leadsCount={leadsCount}
+      rashiLeadsCount={rashiLeadsCount}
       recentActivity={recentActivity}
     />
   );

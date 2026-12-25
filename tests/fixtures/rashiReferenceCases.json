@@ -1,0 +1,1599 @@
+[
+  {
+    "id": "REF-01",
+    "category": "1940s India",
+    "birthDate": "1940-01-26",
+    "birthTime": "07:30",
+    "birthPlace": "New Delhi, India",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "timezoneId": "Asia/Kolkata",
+    "note": "1940 standard IST (+5:30)",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Cancer",
+      "nakshatra": "Ashlesha",
+      "pada": 4,
+      "lagna": "Capricorn",
+      "westernSunSign": "Aquarius",
+      "moonSidDeg": 117.45843,
+      "sunTropDeg": 304.96846,
+      "ascSidDeg": 285.73237,
+      "ayanamsaDeg": 23.02244
+    },
+    "ours": {
+      "rashi": "Cancer",
+      "nakshatra": "Ashlesha",
+      "pada": 4,
+      "lagna": "Capricorn",
+      "westernSunSign": "Aquarius",
+      "moonSidDeg": 117.458758,
+      "sunTropDeg": 304.968809,
+      "ascSidDeg": 285.732528,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 1.17,
+      "sunTrop": 1.25,
+      "ascSid": 0.58
+    },
+    "match": true
+  },
+  {
+    "id": "REF-02",
+    "category": "India Wartime DST",
+    "birthDate": "1942-10-11",
+    "birthTime": "16:00",
+    "birthPlace": "Prayagraj (Allahabad), India",
+    "latitude": 25.467,
+    "longitude": 81.833,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Wartime IST (+6:30 per IANA tzdata)",
+    "historicalOffsetHours": 6.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 2,
+      "lagna": "Aquarius",
+      "westernSunSign": "Libra",
+      "moonSidDeg": 190.31745,
+      "sunTropDeg": 197.4365,
+      "ascSidDeg": 301.92034,
+      "ayanamsaDeg": 23.05521
+    },
+    "ours": {
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 2,
+      "lagna": "Aquarius",
+      "westernSunSign": "Libra",
+      "moonSidDeg": 190.317818,
+      "sunTropDeg": 197.436221,
+      "ascSidDeg": 301.920487,
+      "boundaryWarnings": [
+        "lagna:earlier:6m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 1.33,
+      "sunTrop": -1.01,
+      "ascSid": 0.55
+    },
+    "match": true
+  },
+  {
+    "id": "REF-03",
+    "category": "India Wartime DST",
+    "birthDate": "1945-06-15",
+    "birthTime": "11:15",
+    "birthPlace": "Kolkata, India",
+    "latitude": 22.5726,
+    "longitude": 88.3639,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Wartime IST (+6:30)",
+    "historicalOffsetHours": 6.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Leo",
+      "nakshatra": "Magha",
+      "pada": 2,
+      "lagna": "Leo",
+      "westernSunSign": "Gemini",
+      "moonSidDeg": 123.57967,
+      "sunTropDeg": 83.71201,
+      "ascSidDeg": 131.86228,
+      "ayanamsaDeg": 23.09052
+    },
+    "ours": {
+      "rashi": "Leo",
+      "nakshatra": "Magha",
+      "pada": 2,
+      "lagna": "Leo",
+      "westernSunSign": "Gemini",
+      "moonSidDeg": 123.580194,
+      "sunTropDeg": 83.711851,
+      "ascSidDeg": 131.862421,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 1.89,
+      "sunTrop": -0.56,
+      "ascSid": 0.51
+    },
+    "match": true
+  },
+  {
+    "id": "REF-04",
+    "category": "Post-DST India",
+    "birthDate": "1945-10-16",
+    "birthTime": "09:00",
+    "birthPlace": "Mumbai, India",
+    "latitude": 19.076,
+    "longitude": 72.8777,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Day after wartime DST ended (+5:30)",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Capricorn",
+      "nakshatra": "Shravana",
+      "pada": 4,
+      "lagna": "Scorpio",
+      "westernSunSign": "Libra",
+      "moonSidDeg": 290.2939,
+      "sunTropDeg": 202.41251,
+      "ascSidDeg": 212.05816,
+      "ayanamsaDeg": 23.09488
+    },
+    "ours": {
+      "rashi": "Capricorn",
+      "nakshatra": "Shravana",
+      "pada": 4,
+      "lagna": "Scorpio",
+      "westernSunSign": "Libra",
+      "moonSidDeg": 290.29425,
+      "sunTropDeg": 202.412641,
+      "ascSidDeg": 212.058289,
+      "boundaryWarnings": [
+        "lagna:earlier:9m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 1.28,
+      "sunTrop": 0.48,
+      "ascSid": 0.48
+    },
+    "match": true
+  },
+  {
+    "id": "REF-05",
+    "category": "Public Figure",
+    "birthDate": "1950-09-17",
+    "birthTime": "11:00",
+    "birthPlace": "Vadnagar, Gujarat, India",
+    "latitude": 23.7833,
+    "longitude": 72.6333,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Narendra Modi public chart",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Scorpio",
+      "nakshatra": "Anuradha",
+      "pada": 2,
+      "lagna": "Scorpio",
+      "westernSunSign": "Virgo",
+      "moonSidDeg": 218.80793,
+      "sunTropDeg": 173.76049,
+      "ascSidDeg": 211.2469,
+      "ayanamsaDeg": 23.16874
+    },
+    "ours": {
+      "rashi": "Scorpio",
+      "nakshatra": "Anuradha",
+      "pada": 2,
+      "lagna": "Scorpio",
+      "westernSunSign": "Virgo",
+      "moonSidDeg": 218.808172,
+      "sunTropDeg": 173.760254,
+      "ascSidDeg": 211.247017,
+      "boundaryWarnings": [
+        "lagna:earlier:6m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 0.86,
+      "sunTrop": -0.84,
+      "ascSid": 0.42
+    },
+    "match": true
+  },
+  {
+    "id": "REF-06",
+    "category": "1950s South India",
+    "birthDate": "1958-04-03",
+    "birthTime": "18:42",
+    "birthPlace": "Chennai, India",
+    "latitude": 13.0827,
+    "longitude": 80.2707,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Southern India",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Virgo",
+      "nakshatra": "Hasta",
+      "pada": 1,
+      "lagna": "Virgo",
+      "westernSunSign": "Aries",
+      "moonSidDeg": 161.36006,
+      "sunTropDeg": 13.27682,
+      "ascSidDeg": 176.0762,
+      "ayanamsaDeg": 23.27647
+    },
+    "ours": {
+      "rashi": "Virgo",
+      "nakshatra": "Hasta",
+      "pada": 1,
+      "lagna": "Virgo",
+      "westernSunSign": "Aries",
+      "moonSidDeg": 161.360222,
+      "sunTropDeg": 13.276825,
+      "ascSidDeg": 176.07629,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 0.59,
+      "sunTrop": 0.01,
+      "ascSid": 0.31
+    },
+    "match": true
+  },
+  {
+    "id": "REF-07",
+    "category": "1960s West India",
+    "birthDate": "1965-12-22",
+    "birthTime": "05:10",
+    "birthPlace": "Ahmedabad, India",
+    "latitude": 23.0225,
+    "longitude": 72.5714,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Pre-sunrise winter solstice",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Scorpio",
+      "nakshatra": "Jyeshtha",
+      "pada": 3,
+      "lagna": "Scorpio",
+      "westernSunSign": "Sagittarius",
+      "moonSidDeg": 236.40701,
+      "sunTropDeg": 269.91481,
+      "ascSidDeg": 217.58844,
+      "ayanamsaDeg": 23.37756
+    },
+    "ours": {
+      "rashi": "Scorpio",
+      "nakshatra": "Jyeshtha",
+      "pada": 3,
+      "lagna": "Scorpio",
+      "westernSunSign": "Sagittarius",
+      "moonSidDeg": 236.407465,
+      "sunTropDeg": 269.914804,
+      "ascSidDeg": 217.588501,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 1.63,
+      "sunTrop": -0.01,
+      "ascSid": 0.23
+    },
+    "match": true
+  },
+  {
+    "id": "REF-08",
+    "category": "UK BST Experiment",
+    "birthDate": "1969-12-15",
+    "birthTime": "23:45",
+    "birthPlace": "London, United Kingdom",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "timezoneId": "Europe/London",
+    "note": "Winter UTC+1 (1968–71 BST)",
+    "historicalOffsetHours": 1,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Aquarius",
+      "nakshatra": "Purva Bhadrapada",
+      "pada": 3,
+      "lagna": "Leo",
+      "westernSunSign": "Sagittarius",
+      "moonSidDeg": 329.10672,
+      "sunTropDeg": 263.80895,
+      "ascSidDeg": 139.32894,
+      "ayanamsaDeg": 23.43851
+    },
+    "ours": {
+      "rashi": "Aquarius",
+      "nakshatra": "Purva Bhadrapada",
+      "pada": 3,
+      "lagna": "Leo",
+      "westernSunSign": "Sagittarius",
+      "moonSidDeg": 329.106611,
+      "sunTropDeg": 263.808707,
+      "ascSidDeg": 139.328996,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": -0.39,
+      "sunTrop": -0.87,
+      "ascSid": 0.19
+    },
+    "match": true
+  },
+  {
+    "id": "REF-09",
+    "category": "1970s East India",
+    "birthDate": "1974-08-19",
+    "birthTime": "13:20",
+    "birthPlace": "Guwahati, Assam, India",
+    "latitude": 26.1445,
+    "longitude": 91.7362,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Far east longitude",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Leo",
+      "nakshatra": "Purva Phalguni",
+      "pada": 4,
+      "lagna": "Scorpio",
+      "westernSunSign": "Leo",
+      "moonSidDeg": 144.20456,
+      "sunTropDeg": 145.96038,
+      "ascSidDeg": 232.38068,
+      "ayanamsaDeg": 23.50773
+    },
+    "ours": {
+      "rashi": "Leo",
+      "nakshatra": "Purva Phalguni",
+      "pada": 4,
+      "lagna": "Scorpio",
+      "westernSunSign": "Leo",
+      "moonSidDeg": 144.204882,
+      "sunTropDeg": 145.96033,
+      "ascSidDeg": 232.380717,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 1.15,
+      "sunTrop": -0.19,
+      "ascSid": 0.15
+    },
+    "match": true
+  },
+  {
+    "id": "REF-10",
+    "category": "1970s Foreign",
+    "birthDate": "1979-02-14",
+    "birthTime": "21:05",
+    "birthPlace": "Dubai, UAE",
+    "latitude": 25.2048,
+    "longitude": 55.2708,
+    "timezoneId": "Asia/Dubai",
+    "note": "UTC+4:00 year-round",
+    "historicalOffsetHours": 4,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Virgo",
+      "nakshatra": "Uttara Phalguni",
+      "pada": 2,
+      "lagna": "Virgo",
+      "westernSunSign": "Aquarius",
+      "moonSidDeg": 150.15202,
+      "sunTropDeg": 325.4106,
+      "ascSidDeg": 161.54195,
+      "ayanamsaDeg": 23.5649
+    },
+    "ours": {
+      "rashi": "Virgo",
+      "nakshatra": "Uttara Phalguni",
+      "pada": 2,
+      "lagna": "Virgo",
+      "westernSunSign": "Aquarius",
+      "moonSidDeg": 150.152362,
+      "sunTropDeg": 325.410427,
+      "ascSidDeg": 161.541984,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 1.24,
+      "sunTrop": -0.61,
+      "ascSid": 0.12
+    },
+    "match": true
+  },
+  {
+    "id": "REF-11",
+    "category": "1980s Foreign",
+    "birthDate": "1983-07-09",
+    "birthTime": "04:15",
+    "birthPlace": "Singapore",
+    "latitude": 1.3521,
+    "longitude": 103.8198,
+    "timezoneId": "Asia/Singapore",
+    "note": "UTC+8:00 post-1982 shift",
+    "historicalOffsetHours": 8,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Taurus",
+      "nakshatra": "Mrigashira",
+      "pada": 2,
+      "lagna": "Taurus",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 59.29579,
+      "sunTropDeg": 106.09405,
+      "ascSidDeg": 42.56416,
+      "ayanamsaDeg": 23.62225
+    },
+    "ours": {
+      "rashi": "Taurus",
+      "nakshatra": "Mrigashira",
+      "pada": 2,
+      "lagna": "Taurus",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 59.295996,
+      "sunTropDeg": 106.094127,
+      "ascSidDeg": 42.564172,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 0.76,
+      "sunTrop": 0.3,
+      "ascSid": 0.06
+    },
+    "match": true
+  },
+  {
+    "id": "REF-12",
+    "category": "1980s India",
+    "birthDate": "1988-11-28",
+    "birthTime": "19:55",
+    "birthPlace": "Jaipur, India",
+    "latitude": 26.9124,
+    "longitude": 75.7873,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Evening chart",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Cancer",
+      "nakshatra": "Pushya",
+      "pada": 3,
+      "lagna": "Gemini",
+      "westernSunSign": "Sagittarius",
+      "moonSidDeg": 103.32017,
+      "sunTropDeg": 246.58307,
+      "ascSidDeg": 77.48492,
+      "ayanamsaDeg": 23.7036
+    },
+    "ours": {
+      "rashi": "Cancer",
+      "nakshatra": "Pushya",
+      "pada": 3,
+      "lagna": "Gemini",
+      "westernSunSign": "Sagittarius",
+      "moonSidDeg": 103.320416,
+      "sunTropDeg": 246.582936,
+      "ascSidDeg": 77.484935,
+      "boundaryWarnings": [
+        "pada:later:2m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 0.88,
+      "sunTrop": -0.48,
+      "ascSid": 0.05
+    },
+    "match": true
+  },
+  {
+    "id": "REF-13",
+    "category": "US DST (EDT)",
+    "birthDate": "1990-07-04",
+    "birthTime": "14:20",
+    "birthPlace": "New York, USA",
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "timezoneId": "America/New_York",
+    "note": "EDT (-4:00)",
+    "historicalOffsetHours": -4,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Scorpio",
+      "nakshatra": "Anuradha",
+      "pada": 3,
+      "lagna": "Libra",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 222.09333,
+      "sunTropDeg": 102.51088,
+      "ascSidDeg": 182.75852,
+      "ayanamsaDeg": 23.72825
+    },
+    "ours": {
+      "rashi": "Scorpio",
+      "nakshatra": "Anuradha",
+      "pada": 3,
+      "lagna": "Libra",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 222.093669,
+      "sunTropDeg": 102.510941,
+      "ascSidDeg": 182.75853,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 1.22,
+      "sunTrop": 0.21,
+      "ascSid": 0.04
+    },
+    "match": true
+  },
+  {
+    "id": "REF-14",
+    "category": "US Std (PST)",
+    "birthDate": "1991-01-12",
+    "birthTime": "06:30",
+    "birthPlace": "San Francisco, USA",
+    "latitude": 37.7749,
+    "longitude": -122.4194,
+    "timezoneId": "America/Los_Angeles",
+    "note": "PST (-8:00)",
+    "historicalOffsetHours": -8,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Scorpio",
+      "nakshatra": "Jyeshtha",
+      "pada": 2,
+      "lagna": "Sagittarius",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 231.22817,
+      "sunTropDeg": 291.8807,
+      "ascSidDeg": 252.86838,
+      "ayanamsaDeg": 23.7362
+    },
+    "ours": {
+      "rashi": "Scorpio",
+      "nakshatra": "Jyeshtha",
+      "pada": 2,
+      "lagna": "Sagittarius",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 231.228264,
+      "sunTropDeg": 291.880633,
+      "ascSidDeg": 252.868389,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 0.35,
+      "sunTrop": -0.23,
+      "ascSid": 0.03
+    },
+    "match": true
+  },
+  {
+    "id": "REF-15",
+    "category": "UK Winter GMT",
+    "birthDate": "1995-01-15",
+    "birthTime": "00:25",
+    "birthPlace": "London, United Kingdom",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "timezoneId": "Europe/London",
+    "note": "After midnight GMT (0:00)",
+    "historicalOffsetHours": 0,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Gemini",
+      "nakshatra": "Ardra",
+      "pada": 1,
+      "lagna": "Virgo",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 69.79205,
+      "sunTropDeg": 294.37643,
+      "ascSidDeg": 177.40629,
+      "ayanamsaDeg": 23.79127
+    },
+    "ours": {
+      "rashi": "Gemini",
+      "nakshatra": "Ardra",
+      "pada": 1,
+      "lagna": "Virgo",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 69.792391,
+      "sunTropDeg": 294.376287,
+      "ascSidDeg": 177.406293,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 1.24,
+      "sunTrop": -0.5,
+      "ascSid": 0.03
+    },
+    "match": true
+  },
+  {
+    "id": "REF-16",
+    "category": "UK Summer BST",
+    "birthDate": "1995-07-15",
+    "birthTime": "16:10",
+    "birthPlace": "London, United Kingdom",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "timezoneId": "Europe/London",
+    "note": "BST (+1:00)",
+    "historicalOffsetHours": 1,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Aquarius",
+      "nakshatra": "Shatabhisha",
+      "pada": 2,
+      "lagna": "Libra",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 312.3908,
+      "sunTropDeg": 112.67139,
+      "ascSidDeg": 205.56681,
+      "ayanamsaDeg": 23.79757
+    },
+    "ours": {
+      "rashi": "Aquarius",
+      "nakshatra": "Shatabhisha",
+      "pada": 2,
+      "lagna": "Libra",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 312.390767,
+      "sunTropDeg": 112.671549,
+      "ascSidDeg": 205.566819,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": -0.1,
+      "sunTrop": 0.57,
+      "ascSid": 0.02
+    },
+    "match": true
+  },
+  {
+    "id": "REF-17",
+    "category": "Nepal +5:45",
+    "birthDate": "1999-05-05",
+    "birthTime": "10:15",
+    "birthPlace": "Kathmandu, Nepal",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "timezoneId": "Asia/Kathmandu",
+    "note": "Fractional +5:45 offset",
+    "historicalOffsetHours": 5.75,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Sagittarius",
+      "nakshatra": "Mula",
+      "pada": 4,
+      "lagna": "Cancer",
+      "westernSunSign": "Taurus",
+      "moonSidDeg": 250.29107,
+      "sunTropDeg": 44.25261,
+      "ascSidDeg": 91.33242,
+      "ayanamsaDeg": 23.84425
+    },
+    "ours": {
+      "rashi": "Sagittarius",
+      "nakshatra": "Mula",
+      "pada": 4,
+      "lagna": "Cancer",
+      "westernSunSign": "Taurus",
+      "moonSidDeg": 250.291379,
+      "sunTropDeg": 44.252529,
+      "ascSidDeg": 91.33242,
+      "boundaryWarnings": [
+        "lagna:earlier:6m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 1.12,
+      "sunTrop": -0.29,
+      "ascSid": -0.01
+    },
+    "match": true
+  },
+  {
+    "id": "REF-18",
+    "category": "Midnight Y2K",
+    "birthDate": "1999-12-31",
+    "birthTime": "23:55",
+    "birthPlace": "Toronto, Canada",
+    "latitude": 43.6532,
+    "longitude": -79.3832,
+    "timezoneId": "America/Toronto",
+    "note": "5 min before midnight EST (-5:00)",
+    "historicalOffsetHours": -5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 3,
+      "lagna": "Virgo",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 195.91592,
+      "sunTropDeg": 280.06805,
+      "ascSidDeg": 159.64159,
+      "ayanamsaDeg": 23.85321
+    },
+    "ours": {
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 3,
+      "lagna": "Virgo",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 195.916012,
+      "sunTropDeg": 280.067771,
+      "ascSidDeg": 159.641597,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 0.32,
+      "sunTrop": -1,
+      "ascSid": 0.03
+    },
+    "match": true
+  },
+  {
+    "id": "REF-19",
+    "category": "Midnight Y2K",
+    "birthDate": "2000-01-01",
+    "birthTime": "00:05",
+    "birthPlace": "Toronto, Canada",
+    "latitude": 43.6532,
+    "longitude": -79.3832,
+    "timezoneId": "America/Toronto",
+    "note": "5 min after midnight EST (-5:00)",
+    "historicalOffsetHours": -5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 3,
+      "lagna": "Virgo",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 195.99972,
+      "sunTropDeg": 280.07513,
+      "ascSidDeg": 161.57377,
+      "ayanamsaDeg": 23.85321
+    },
+    "ours": {
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 3,
+      "lagna": "Virgo",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 195.999812,
+      "sunTropDeg": 280.07485,
+      "ascSidDeg": 161.573778,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 0.33,
+      "sunTrop": -1,
+      "ascSid": 0.03
+    },
+    "match": true
+  },
+  {
+    "id": "REF-20",
+    "category": "SH DST (AEDT)",
+    "birthDate": "2005-01-15",
+    "birthTime": "08:30",
+    "birthPlace": "Sydney, Australia",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "timezoneId": "Australia/Sydney",
+    "note": "Southern Hemisphere summer (+11:00)",
+    "historicalOffsetHours": 11,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Pisces",
+      "nakshatra": "Purva Bhadrapada",
+      "pada": 4,
+      "lagna": "Aquarius",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 331.51118,
+      "sunTropDeg": 294.83015,
+      "ascSidDeg": 301.0055,
+      "ayanamsaDeg": 23.92565
+    },
+    "ours": {
+      "rashi": "Pisces",
+      "nakshatra": "Purva Bhadrapada",
+      "pada": 4,
+      "lagna": "Aquarius",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 331.511293,
+      "sunTropDeg": 294.829822,
+      "ascSidDeg": 301.005504,
+      "boundaryWarnings": [
+        "lagna:earlier:5m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 0.41,
+      "sunTrop": -1.17,
+      "ascSid": 0.01
+    },
+    "match": true
+  },
+  {
+    "id": "REF-21",
+    "category": "SH Std (AEST)",
+    "birthDate": "2005-07-15",
+    "birthTime": "08:30",
+    "birthPlace": "Sydney, Australia",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "timezoneId": "Australia/Sydney",
+    "note": "Southern Hemisphere winter (+10:00)",
+    "historicalOffsetHours": 10,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Libra",
+      "nakshatra": "Chitra",
+      "pada": 3,
+      "lagna": "Cancer",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 182.13957,
+      "sunTropDeg": 112.55954,
+      "ascSidDeg": 114.68775,
+      "ayanamsaDeg": 23.93312
+    },
+    "ours": {
+      "rashi": "Libra",
+      "nakshatra": "Chitra",
+      "pada": 3,
+      "lagna": "Cancer",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 182.139593,
+      "sunTropDeg": 112.559581,
+      "ascSidDeg": 114.687767,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 0.09,
+      "sunTrop": 0.14,
+      "ascSid": 0.05
+    },
+    "match": true
+  },
+  {
+    "id": "REF-22",
+    "category": "US Spring Forward",
+    "birthDate": "2007-03-11",
+    "birthTime": "01:45",
+    "birthPlace": "New York, USA",
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "timezoneId": "America/New_York",
+    "note": "15 min before DST jump (-5:00)",
+    "historicalOffsetHours": -5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Scorpio",
+      "nakshatra": "Anuradha",
+      "pada": 4,
+      "lagna": "Sagittarius",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 226.27818,
+      "sunTropDeg": 350.31049,
+      "ascSidDeg": 240.54966,
+      "ayanamsaDeg": 23.95874
+    },
+    "ours": {
+      "rashi": "Scorpio",
+      "nakshatra": "Anuradha",
+      "pada": 4,
+      "lagna": "Sagittarius",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 226.278162,
+      "sunTropDeg": 350.310419,
+      "ascSidDeg": 240.549648,
+      "boundaryWarnings": [
+        "lagna:earlier:2m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": -0.05,
+      "sunTrop": -0.27,
+      "ascSid": -0.04
+    },
+    "match": true
+  },
+  {
+    "id": "REF-23",
+    "category": "Midnight New Year",
+    "birthDate": "2020-01-01",
+    "birthTime": "00:10",
+    "birthPlace": "Varanasi, India",
+    "latitude": 25.3176,
+    "longitude": 82.9739,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Crosses UTC midnight & year backwards",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Aquarius",
+      "nakshatra": "Shatabhisha",
+      "pada": 4,
+      "lagna": "Virgo",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 319.35714,
+      "sunTropDeg": 279.78297,
+      "ascSidDeg": 167.49636,
+      "ayanamsaDeg": 24.13188
+    },
+    "ours": {
+      "rashi": "Aquarius",
+      "nakshatra": "Shatabhisha",
+      "pada": 4,
+      "lagna": "Virgo",
+      "westernSunSign": "Capricorn",
+      "moonSidDeg": 319.357644,
+      "sunTropDeg": 279.782832,
+      "ascSidDeg": 167.496357,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 1.81,
+      "sunTrop": -0.5,
+      "ascSid": -0.01
+    },
+    "match": true
+  },
+  {
+    "id": "REF-24",
+    "category": "Leap Day Midnight",
+    "birthDate": "2024-02-29",
+    "birthTime": "23:58",
+    "birthPlace": "Kochi, India",
+    "latitude": 9.9312,
+    "longitude": 76.2673,
+    "timezoneId": "Asia/Kolkata",
+    "note": "2 min before March 1",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 3,
+      "lagna": "Scorpio",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 193.49321,
+      "sunTropDeg": 340.65808,
+      "ascSidDeg": 216.5705,
+      "ayanamsaDeg": 24.19339
+    },
+    "ours": {
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 3,
+      "lagna": "Scorpio",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 193.493238,
+      "sunTropDeg": 340.658149,
+      "ascSidDeg": 216.570489,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 0.12,
+      "sunTrop": 0.23,
+      "ascSid": -0.03
+    },
+    "match": true
+  },
+  {
+    "id": "REF-25",
+    "category": "Month Start Bug",
+    "birthDate": "2024-03-01",
+    "birthTime": "00:04",
+    "birthPlace": "Kochi, India",
+    "latitude": 9.9312,
+    "longitude": 76.2673,
+    "timezoneId": "Asia/Kolkata",
+    "note": "4 min after midnight, UTC=Feb 29",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 3,
+      "lagna": "Scorpio",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 193.54364,
+      "sunTropDeg": 340.66227,
+      "ascSidDeg": 217.95598,
+      "ayanamsaDeg": 24.19339
+    },
+    "ours": {
+      "rashi": "Libra",
+      "nakshatra": "Swati",
+      "pada": 3,
+      "lagna": "Scorpio",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 193.543669,
+      "sunTropDeg": 340.662331,
+      "ascSidDeg": 217.955967,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 0.12,
+      "sunTrop": 0.23,
+      "ascSid": -0.03
+    },
+    "match": true
+  },
+  {
+    "id": "REF-26",
+    "category": "Month Start Bug",
+    "birthDate": "2024-04-01",
+    "birthTime": "01:00",
+    "birthPlace": "Hyderabad, India",
+    "latitude": 17.385,
+    "longitude": 78.4867,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Old engine jumped to Mar 28!",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Sagittarius",
+      "nakshatra": "Mula",
+      "pada": 1,
+      "lagna": "Sagittarius",
+      "westernSunSign": "Aries",
+      "moonSidDeg": 241.11583,
+      "sunTropDeg": 11.56733,
+      "ascSidDeg": 257.80992,
+      "ayanamsaDeg": 24.19439
+    },
+    "ours": {
+      "rashi": "Sagittarius",
+      "nakshatra": "Mula",
+      "pada": 1,
+      "lagna": "Sagittarius",
+      "westernSunSign": "Aries",
+      "moonSidDeg": 241.115853,
+      "sunTropDeg": 11.567301,
+      "ascSidDeg": 257.809903,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 0.08,
+      "sunTrop": -0.09,
+      "ascSid": -0.05
+    },
+    "match": true
+  },
+  {
+    "id": "REF-27",
+    "category": "US Fall Back",
+    "birthDate": "2023-11-05",
+    "birthTime": "01:30",
+    "birthPlace": "New York, USA",
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "timezoneId": "America/New_York",
+    "note": "Ambiguous DST fall-back (1st occ -4:00)",
+    "historicalOffsetHours": -4,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Cancer",
+      "nakshatra": "Ashlesha",
+      "pada": 1,
+      "lagna": "Leo",
+      "westernSunSign": "Scorpio",
+      "moonSidDeg": 106.92195,
+      "sunTropDeg": 222.53072,
+      "ascSidDeg": 126.32695,
+      "ayanamsaDeg": 24.18796
+    },
+    "ours": {
+      "rashi": "Cancer",
+      "nakshatra": "Ashlesha",
+      "pada": 1,
+      "lagna": "Leo",
+      "westernSunSign": "Scorpio",
+      "moonSidDeg": 106.922391,
+      "sunTropDeg": 222.530489,
+      "ascSidDeg": 126.326948,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 1.58,
+      "sunTrop": -0.85,
+      "ascSid": 0
+    },
+    "match": true
+  },
+  {
+    "id": "REF-28",
+    "category": "2026 Current",
+    "birthDate": "2026-08-15",
+    "birthTime": "12:00",
+    "birthPlace": "Pune, India",
+    "latitude": 18.5204,
+    "longitude": 73.8567,
+    "timezoneId": "Asia/Kolkata",
+    "note": "Modern 2026 Indian birth",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Virgo",
+      "nakshatra": "Uttara Phalguni",
+      "pada": 2,
+      "lagna": "Libra",
+      "westernSunSign": "Leo",
+      "moonSidDeg": 151.36839,
+      "sunTropDeg": 142.47008,
+      "ascSidDeg": 197.92819,
+      "ayanamsaDeg": 24.23164
+    },
+    "ours": {
+      "rashi": "Virgo",
+      "nakshatra": "Uttara Phalguni",
+      "pada": 2,
+      "lagna": "Libra",
+      "westernSunSign": "Leo",
+      "moonSidDeg": 151.369028,
+      "sunTropDeg": 142.469837,
+      "ascSidDeg": 197.928187,
+      "boundaryWarnings": []
+    },
+    "diffsArcSec": {
+      "moonSid": 2.28,
+      "sunTrop": -0.89,
+      "ascSid": 0
+    },
+    "match": true
+  },
+  {
+    "id": "REF-29",
+    "category": "Boundary: Moon Sign",
+    "birthDate": "2025-05-13",
+    "birthTime": "02:23",
+    "birthPlace": "New Delhi, India",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "timezoneId": "Asia/Kolkata",
+    "note": "-4m from boundary",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Libra",
+      "nakshatra": "Vishakha",
+      "pada": 3,
+      "lagna": "Aquarius",
+      "westernSunSign": "Taurus",
+      "moonSidDeg": 209.96291,
+      "sunTropDeg": 52.3698,
+      "ascSidDeg": 323.47359,
+      "ayanamsaDeg": 24.21145
+    },
+    "ours": {
+      "rashi": "Libra",
+      "nakshatra": "Vishakha",
+      "pada": 3,
+      "lagna": "Aquarius",
+      "westernSunSign": "Taurus",
+      "moonSidDeg": 209.963259,
+      "sunTropDeg": 52.369594,
+      "ascSidDeg": 323.47359,
+      "boundaryWarnings": [
+        "rashi:later:4m",
+        "pada:later:4m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 1.24,
+      "sunTrop": -0.74,
+      "ascSid": -0.01
+    },
+    "match": true
+  },
+  {
+    "id": "REF-30",
+    "category": "Boundary: Moon Sign",
+    "birthDate": "2025-05-13",
+    "birthTime": "02:31",
+    "birthPlace": "New Delhi, India",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "timezoneId": "Asia/Kolkata",
+    "note": "+4m from boundary",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Scorpio",
+      "nakshatra": "Vishakha",
+      "pada": 4,
+      "lagna": "Aquarius",
+      "westernSunSign": "Taurus",
+      "moonSidDeg": 210.02921,
+      "sunTropDeg": 52.37516,
+      "ascSidDeg": 326.30753,
+      "ayanamsaDeg": 24.21145
+    },
+    "ours": {
+      "rashi": "Scorpio",
+      "nakshatra": "Vishakha",
+      "pada": 4,
+      "lagna": "Aquarius",
+      "westernSunSign": "Taurus",
+      "moonSidDeg": 210.029553,
+      "sunTropDeg": 52.374955,
+      "ascSidDeg": 326.307528,
+      "boundaryWarnings": [
+        "rashi:earlier:4m",
+        "pada:earlier:4m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 1.24,
+      "sunTrop": -0.74,
+      "ascSid": -0.01
+    },
+    "match": true
+  },
+  {
+    "id": "REF-31",
+    "category": "Boundary: Moon Sign",
+    "birthDate": "1998-03-16",
+    "birthTime": "01:47",
+    "birthPlace": "Mumbai, India",
+    "latitude": 19.076,
+    "longitude": 72.8777,
+    "timezoneId": "Asia/Kolkata",
+    "note": "-3m from boundary",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Virgo",
+      "nakshatra": "Chitra",
+      "pada": 2,
+      "lagna": "Sagittarius",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 179.97202,
+      "sunTropDeg": 355.04207,
+      "ascSidDeg": 247.76506,
+      "ayanamsaDeg": 23.83036
+    },
+    "ours": {
+      "rashi": "Virgo",
+      "nakshatra": "Chitra",
+      "pada": 2,
+      "lagna": "Sagittarius",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 179.972332,
+      "sunTropDeg": 355.042097,
+      "ascSidDeg": 247.765061,
+      "boundaryWarnings": [
+        "rashi:later:3m",
+        "pada:later:3m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 1.12,
+      "sunTrop": 0.1,
+      "ascSid": 0.01
+    },
+    "match": true
+  },
+  {
+    "id": "REF-32",
+    "category": "Boundary: Moon Sign",
+    "birthDate": "1977-11-02",
+    "birthTime": "16:13",
+    "birthPlace": "London, United Kingdom",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "timezoneId": "Europe/London",
+    "note": "+3m from boundary",
+    "historicalOffsetHours": 0,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Cancer",
+      "nakshatra": "Punarvasu",
+      "pada": 4,
+      "lagna": "Aries",
+      "westernSunSign": "Scorpio",
+      "moonSidDeg": 90.02063,
+      "sunTropDeg": 220.13096,
+      "ascSidDeg": 10.17593,
+      "ayanamsaDeg": 23.5483
+    },
+    "ours": {
+      "rashi": "Cancer",
+      "nakshatra": "Punarvasu",
+      "pada": 4,
+      "lagna": "Aries",
+      "westernSunSign": "Scorpio",
+      "moonSidDeg": 90.020575,
+      "sunTropDeg": 220.13094,
+      "ascSidDeg": 10.175969,
+      "boundaryWarnings": [
+        "rashi:earlier:2m",
+        "pada:earlier:2m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": -0.19,
+      "sunTrop": -0.07,
+      "ascSid": 0.15
+    },
+    "match": true
+  },
+  {
+    "id": "REF-33",
+    "category": "Boundary: Moon Sign (DST)",
+    "birthDate": "2012-08-19",
+    "birthTime": "14:25",
+    "birthPlace": "New York, USA",
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "timezoneId": "America/New_York",
+    "note": "-5m from boundary",
+    "historicalOffsetHours": -4,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Leo",
+      "nakshatra": "Uttara Phalguni",
+      "pada": 1,
+      "lagna": "Scorpio",
+      "westernSunSign": "Leo",
+      "moonSidDeg": 149.95034,
+      "sunTropDeg": 147.16235,
+      "ascSidDeg": 219.57106,
+      "ayanamsaDeg": 24.03808
+    },
+    "ours": {
+      "rashi": "Leo",
+      "nakshatra": "Uttara Phalguni",
+      "pada": 1,
+      "lagna": "Scorpio",
+      "westernSunSign": "Leo",
+      "moonSidDeg": 149.950538,
+      "sunTropDeg": 147.162444,
+      "ascSidDeg": 219.571043,
+      "boundaryWarnings": [
+        "rashi:later:5m",
+        "pada:later:5m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 0.73,
+      "sunTrop": 0.35,
+      "ascSid": -0.04
+    },
+    "match": true
+  },
+  {
+    "id": "REF-34",
+    "category": "Boundary: Nakshatra",
+    "birthDate": "1986-06-23",
+    "birthTime": "16:41",
+    "birthPlace": "Bengaluru, India",
+    "latitude": 12.9716,
+    "longitude": 77.5946,
+    "timezoneId": "Asia/Kolkata",
+    "note": "-3m from boundary",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Sagittarius",
+      "nakshatra": "Purva Ashadha",
+      "pada": 4,
+      "lagna": "Scorpio",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 266.6336,
+      "sunTropDeg": 91.6962,
+      "ascSidDeg": 219.97764,
+      "ayanamsaDeg": 23.66616
+    },
+    "ours": {
+      "rashi": "Sagittarius",
+      "nakshatra": "Purva Ashadha",
+      "pada": 4,
+      "lagna": "Scorpio",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 266.633676,
+      "sunTropDeg": 91.696216,
+      "ascSidDeg": 219.977665,
+      "boundaryWarnings": [
+        "nakshatra:later:3m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 0.28,
+      "sunTrop": 0.07,
+      "ascSid": 0.08
+    },
+    "match": true
+  },
+  {
+    "id": "REF-35",
+    "category": "Boundary: Nakshatra",
+    "birthDate": "1986-06-23",
+    "birthTime": "16:47",
+    "birthPlace": "Bengaluru, India",
+    "latitude": 12.9716,
+    "longitude": 77.5946,
+    "timezoneId": "Asia/Kolkata",
+    "note": "+3m from boundary",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Sagittarius",
+      "nakshatra": "Uttara Ashadha",
+      "pada": 1,
+      "lagna": "Scorpio",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 266.69603,
+      "sunTropDeg": 91.70017,
+      "ascSidDeg": 221.34277,
+      "ayanamsaDeg": 23.66616
+    },
+    "ours": {
+      "rashi": "Sagittarius",
+      "nakshatra": "Uttara Ashadha",
+      "pada": 1,
+      "lagna": "Scorpio",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 266.696105,
+      "sunTropDeg": 91.700189,
+      "ascSidDeg": 221.342797,
+      "boundaryWarnings": [
+        "nakshatra:earlier:3m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 0.28,
+      "sunTrop": 0.07,
+      "ascSid": 0.08
+    },
+    "match": true
+  },
+  {
+    "id": "REF-36",
+    "category": "Boundary: Western Sun",
+    "birthDate": "2026-03-20",
+    "birthTime": "23:41",
+    "birthPlace": "Tokyo, Japan",
+    "latitude": 35.6762,
+    "longitude": 139.6503,
+    "timezoneId": "Asia/Tokyo",
+    "note": "-4m from boundary",
+    "historicalOffsetHours": 9,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Pisces",
+      "nakshatra": "Revati",
+      "pada": 3,
+      "lagna": "Scorpio",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 356.24076,
+      "sunTropDeg": 359.99657,
+      "ascSidDeg": 228.18451,
+      "ayanamsaDeg": 24.22504
+    },
+    "ours": {
+      "rashi": "Pisces",
+      "nakshatra": "Revati",
+      "pada": 3,
+      "lagna": "Scorpio",
+      "westernSunSign": "Pisces",
+      "moonSidDeg": 356.241496,
+      "sunTropDeg": 359.996824,
+      "ascSidDeg": 228.184504,
+      "boundaryWarnings": [
+        "westernSunSign:later:5m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 2.64,
+      "sunTrop": 0.92,
+      "ascSid": -0.02
+    },
+    "match": true
+  },
+  {
+    "id": "REF-37",
+    "category": "Boundary: Western Sun",
+    "birthDate": "2018-06-21",
+    "birthTime": "11:11",
+    "birthPlace": "London, United Kingdom",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "timezoneId": "Europe/London",
+    "note": "+4m from boundary",
+    "historicalOffsetHours": 1,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Virgo",
+      "nakshatra": "Hasta",
+      "pada": 3,
+      "lagna": "Leo",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 167.97751,
+      "sunTropDeg": 90.00247,
+      "ascSidDeg": 136.30319,
+      "ayanamsaDeg": 24.11129
+    },
+    "ours": {
+      "rashi": "Virgo",
+      "nakshatra": "Hasta",
+      "pada": 3,
+      "lagna": "Leo",
+      "westernSunSign": "Cancer",
+      "moonSidDeg": 167.977345,
+      "sunTropDeg": 90.002509,
+      "ascSidDeg": 136.303192,
+      "boundaryWarnings": [
+        "westernSunSign:earlier:4m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": -0.6,
+      "sunTrop": 0.16,
+      "ascSid": 0.02
+    },
+    "match": true
+  },
+  {
+    "id": "REF-38",
+    "category": "Boundary: Lagna",
+    "birthDate": "2020-04-10",
+    "birthTime": "06:12",
+    "birthPlace": "New Delhi, India",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "timezoneId": "Asia/Kolkata",
+    "note": "-3m from boundary",
+    "historicalOffsetHours": 5.5,
+    "expected": {
+      "source": "Swiss Ephemeris 2.10 (sweph-wasm, SE_SIDM_LAHIRI, SEFLG_MOSEPH)",
+      "rashi": "Libra",
+      "nakshatra": "Vishakha",
+      "pada": 2,
+      "lagna": "Pisces",
+      "westernSunSign": "Aries",
+      "moonSidDeg": 203.69721,
+      "sunTropDeg": 20.61414,
+      "ascSidDeg": 358.95252,
+      "ayanamsaDeg": 24.13525
+    },
+    "ours": {
+      "rashi": "Libra",
+      "nakshatra": "Vishakha",
+      "pada": 2,
+      "lagna": "Pisces",
+      "westernSunSign": "Aries",
+      "moonSidDeg": 203.697744,
+      "sunTropDeg": 20.613917,
+      "ascSidDeg": 358.952523,
+      "boundaryWarnings": [
+        "lagna:later:3m"
+      ]
+    },
+    "diffsArcSec": {
+      "moonSid": 1.94,
+      "sunTrop": -0.81,
+      "ascSid": 0
+    },
+    "match": true
+  }
+]

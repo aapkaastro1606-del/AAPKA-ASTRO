@@ -310,3 +310,84 @@ On dates when astronomical conditions are not satisfied, the engine asserts `isA
 ### 6.5 Automated Test Coverage
 All calculations are permanently integrated into the automated test suite under `tests/panchangEngine.test.ts`. Execution of `npm test` confirms 212/212 passing unit and integration tests across 44 suites in the codebase.
 
+---
+
+## 7. Know Your Rashi — 38-Case Independent Swiss Ephemeris Verification
+
+**Independent Source:** Swiss Ephemeris 2.10 (`sweph-wasm` v2.6.9, `SE_SIDM_LAHIRI`, `SEFLG_MOSEPH`, apparent tropical longitudes for Western Sun Sign).  
+**Production Engine:** `astronomy-engine` v2.1.19 via shared `src/lib/astrology/ephemeris.ts`, `src/lib/astrology/timezone.ts`, and `src/lib/astrology/rashiCalculator.ts` (identical engine and Lahiri ayanamsa used by `calculateKundli()`).  
+**Fixture File:** `tests/fixtures/rashiReferenceCases.json` (generated independently from Swiss Ephemeris — expected values were NOT copied from our engine).
+
+### 7.1 Honest Bug Disclosures Discovered & Fixed During This Audit
+
+1. **Month-Boundary Rollover Bug in `chartCalculations.ts` (CRITICAL — FIXED):**  
+   When converting local birth time to UTC crossed midnight backwards (e.g., early-morning IST births on the 1st of a month such as `2024-04-01 01:00 IST` or `2024-03-01 00:04 IST`), the legacy code clamped the rolled-back day to `adjustedDay = 28; // safe boundary`, jumping `2024-04-01` back to **March 28** (~40° Moon error, completely wrong Rashi and Nakshatra!).  
+   **Fix:** Replaced manual day/month arithmetic with exact `localDateTimeToUtcMs()` (when `timezoneId` is supplied) / `Date.UTC()` arithmetic and `utcMsToJulianDay()`.
+
+2. **Missing Nutation in Longitude (`dpsi`) in `getLahiriAyanamsa()` & Mean Obliquity in `getAscendant()` (FIXED):**  
+   The previous `getLahiriAyanamsa()` returned mean Lahiri ayanamsa without nutation in longitude (`dpsi`, up to ±17.2"), producing up to ~15" difference against Swiss Ephemeris `SEFLG_SIDEREAL | SE_SIDM_LAHIRI`, and `getAscendant()` used linear mean obliquity instead of true obliquity (`tobl`).  
+   **Fix:** Added `Astronomy.e_tilt(time).dpsi / 3600.0` to `getLahiriAyanamsa()` and switched `getAscendant()` to `Astronomy.e_tilt(time).tobl`. Maximum residual errors across all 38 cases dropped to **|ΔMoon| ≤ 2.64"**, **|ΔSun| ≤ 1.25"**, and **|ΔLagna| ≤ 0.58"**.
+
+3. **Historical India Wartime DST (`Asia/Kolkata`, 1942–1945) Nuance (DISCLOSED):**  
+   Per the IANA Time Zone Database (used via Node/ICU `Intl.DateTimeFormat`), India observed wartime daylight saving time (**UTC+6:30**, not UTC+5:30) from **1 September 1942 to 15 October 1945**. Therefore, **REF-02** (Amitabh Bachchan, `1942-10-11 16:00`, Prayagraj) resolves to **UTC+6:30** when passed `timezoneId: "Asia/Kolkata"`, giving Ascendant **Aquarius 01° 55'** (still Aquarius Lagna, Libra Moon Swati Pada 2). Many older printed Vedic references assume standard IST +5:30 (giving Aquarius 21° 32', as documented in Section 2 Test Case 4 where numeric `timezone: 5.5` is explicitly passed). Both `sweph-wasm` and our engine agree within **1.33" Moon / 0.55" Lagna** for the same historical IANA instant.
+
+### 7.2 Summary Across 38 Reference Births
+
+- **Total cases:** 38 (38/38 exact matches on Rashi, Nakshatra, Pada, Lagna, and Western Sun Sign; **0 mismatches**)
+- **Date range:** 1940-01-26 through 2026-08-15
+- **Cities covered:** Indian cities (New Delhi, Prayagraj, Kolkata, Mumbai, Vadnagar, Chennai, Ahmedabad, Guwahati, Jaipur, Varanasi, Kochi, Hyderabad, Pune, Bengaluru) + **9 foreign cities** (London, New York, San Francisco, Toronto, Sydney, Tokyo, Dubai, Singapore, Kathmandu)
+- **DST & edge cases:** India wartime +6:30, UK 1968–71 BST (+1:00 winter), UK summer/winter, US EDT/EST spring-forward & ambiguous fall-back, Southern Hemisphere AEDT/AEST, fractional Nepal +5:45, midnight/New Year/leap-day/1st-of-month rollovers
+- **Near-boundary cases:** 10 cases (`REF-29`–`REF-38`) within ±3–5 minutes of exact Moon Sign, Nakshatra, Western Sun Sign, or Lagna transitions — all 10 emit boundary proximity warnings
+- **Max absolute longitude errors vs Swiss Ephemeris 2.10:** Moon Sidereal `2.64"`, Sun Tropical `1.25"`, Ascendant Sidereal `0.58"`
+- **Engine parity:** Automated test `tests/knowYourRashi.test.ts` verifies `calculateRashiProfile()` and `calculateKundli()` return identical Rashi, Nakshatra, Pada, and Lagna for every single reference case.
+
+### 7.3 Complete 38-Case Reference Table
+
+| ID | Category | Local Birth Date & Time | Birth Place (IANA TZ, Historical Offset) | Expected (Swiss Ephemeris: Rashi / Nakshatra / Lagna / Western Sun) | Our Engine Output | Δ Long (arcsec) | Boundary Warnings | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| REF-01 | 1940s India | 1940-01-26 07:30 | New Delhi, India (Asia/Kolkata, UTC+5:30) | Cancer / Ashlesha P4 / Capricorn / Sun: Aquarius | Cancer / Ashlesha P4 / Capricorn / Sun: Aquarius | M:1.17" S:1.25" A:0.58" | — | Match |
+| REF-02 | India Wartime DST | 1942-10-11 16:00 | Prayagraj (Allahabad), India (Asia/Kolkata, UTC+6:30) | Libra / Swati P2 / Aquarius / Sun: Libra | Libra / Swati P2 / Aquarius / Sun: Libra | M:1.33" S:-1.01" A:0.55" | lagna:earlier:6m | Match |
+| REF-03 | India Wartime DST | 1945-06-15 11:15 | Kolkata, India (Asia/Kolkata, UTC+6:30) | Leo / Magha P2 / Leo / Sun: Gemini | Leo / Magha P2 / Leo / Sun: Gemini | M:1.89" S:-0.56" A:0.51" | — | Match |
+| REF-04 | Post-DST India | 1945-10-16 09:00 | Mumbai, India (Asia/Kolkata, UTC+5:30) | Capricorn / Shravana P4 / Scorpio / Sun: Libra | Capricorn / Shravana P4 / Scorpio / Sun: Libra | M:1.28" S:0.48" A:0.48" | lagna:earlier:9m | Match |
+| REF-05 | Public Figure | 1950-09-17 11:00 | Vadnagar, Gujarat, India (Asia/Kolkata, UTC+5:30) | Scorpio / Anuradha P2 / Scorpio / Sun: Virgo | Scorpio / Anuradha P2 / Scorpio / Sun: Virgo | M:0.86" S:-0.84" A:0.42" | lagna:earlier:6m | Match |
+| REF-06 | 1950s South India | 1958-04-03 18:42 | Chennai, India (Asia/Kolkata, UTC+5:30) | Virgo / Hasta P1 / Virgo / Sun: Aries | Virgo / Hasta P1 / Virgo / Sun: Aries | M:0.59" S:0.01" A:0.31" | — | Match |
+| REF-07 | 1960s West India | 1965-12-22 05:10 | Ahmedabad, India (Asia/Kolkata, UTC+5:30) | Scorpio / Jyeshtha P3 / Scorpio / Sun: Sagittarius | Scorpio / Jyeshtha P3 / Scorpio / Sun: Sagittarius | M:1.63" S:-0.01" A:0.23" | — | Match |
+| REF-08 | UK BST Experiment | 1969-12-15 23:45 | London, United Kingdom (Europe/London, UTC+1:00) | Aquarius / Purva Bhadrapada P3 / Leo / Sun: Sagittarius | Aquarius / Purva Bhadrapada P3 / Leo / Sun: Sagittarius | M:-0.39" S:-0.87" A:0.19" | — | Match |
+| REF-09 | 1970s East India | 1974-08-19 13:20 | Guwahati, Assam, India (Asia/Kolkata, UTC+5:30) | Leo / Purva Phalguni P4 / Scorpio / Sun: Leo | Leo / Purva Phalguni P4 / Scorpio / Sun: Leo | M:1.15" S:-0.19" A:0.15" | — | Match |
+| REF-10 | 1970s Foreign | 1979-02-14 21:05 | Dubai, UAE (Asia/Dubai, UTC+4:00) | Virgo / Uttara Phalguni P2 / Virgo / Sun: Aquarius | Virgo / Uttara Phalguni P2 / Virgo / Sun: Aquarius | M:1.24" S:-0.61" A:0.12" | — | Match |
+| REF-11 | 1980s Foreign | 1983-07-09 04:15 | Singapore (Asia/Singapore, UTC+8:00) | Taurus / Mrigashira P2 / Taurus / Sun: Cancer | Taurus / Mrigashira P2 / Taurus / Sun: Cancer | M:0.76" S:0.3" A:0.06" | — | Match |
+| REF-12 | 1980s India | 1988-11-28 19:55 | Jaipur, India (Asia/Kolkata, UTC+5:30) | Cancer / Pushya P3 / Gemini / Sun: Sagittarius | Cancer / Pushya P3 / Gemini / Sun: Sagittarius | M:0.88" S:-0.48" A:0.05" | pada:later:2m | Match |
+| REF-13 | US DST (EDT) | 1990-07-04 14:20 | New York, USA (America/New_York, UTC-4:00) | Scorpio / Anuradha P3 / Libra / Sun: Cancer | Scorpio / Anuradha P3 / Libra / Sun: Cancer | M:1.22" S:0.21" A:0.04" | — | Match |
+| REF-14 | US Std (PST) | 1991-01-12 06:30 | San Francisco, USA (America/Los_Angeles, UTC-8:00) | Scorpio / Jyeshtha P2 / Sagittarius / Sun: Capricorn | Scorpio / Jyeshtha P2 / Sagittarius / Sun: Capricorn | M:0.35" S:-0.23" A:0.03" | — | Match |
+| REF-15 | UK Winter GMT | 1995-01-15 00:25 | London, United Kingdom (Europe/London, UTC+0:00) | Gemini / Ardra P1 / Virgo / Sun: Capricorn | Gemini / Ardra P1 / Virgo / Sun: Capricorn | M:1.24" S:-0.5" A:0.03" | — | Match |
+| REF-16 | UK Summer BST | 1995-07-15 16:10 | London, United Kingdom (Europe/London, UTC+1:00) | Aquarius / Shatabhisha P2 / Libra / Sun: Cancer | Aquarius / Shatabhisha P2 / Libra / Sun: Cancer | M:-0.1" S:0.57" A:0.02" | — | Match |
+| REF-17 | Nepal +5:45 | 1999-05-05 10:15 | Kathmandu, Nepal (Asia/Kathmandu, UTC+5:45) | Sagittarius / Mula P4 / Cancer / Sun: Taurus | Sagittarius / Mula P4 / Cancer / Sun: Taurus | M:1.12" S:-0.29" A:-0.01" | lagna:earlier:6m | Match |
+| REF-18 | Midnight Y2K | 1999-12-31 23:55 | Toronto, Canada (America/Toronto, UTC-5:00) | Libra / Swati P3 / Virgo / Sun: Capricorn | Libra / Swati P3 / Virgo / Sun: Capricorn | M:0.32" S:-1" A:0.03" | — | Match |
+| REF-19 | Midnight Y2K | 2000-01-01 00:05 | Toronto, Canada (America/Toronto, UTC-5:00) | Libra / Swati P3 / Virgo / Sun: Capricorn | Libra / Swati P3 / Virgo / Sun: Capricorn | M:0.33" S:-1" A:0.03" | — | Match |
+| REF-20 | SH DST (AEDT) | 2005-01-15 08:30 | Sydney, Australia (Australia/Sydney, UTC+11:00) | Pisces / Purva Bhadrapada P4 / Aquarius / Sun: Capricorn | Pisces / Purva Bhadrapada P4 / Aquarius / Sun: Capricorn | M:0.41" S:-1.17" A:0.01" | lagna:earlier:5m | Match |
+| REF-21 | SH Std (AEST) | 2005-07-15 08:30 | Sydney, Australia (Australia/Sydney, UTC+10:00) | Libra / Chitra P3 / Cancer / Sun: Cancer | Libra / Chitra P3 / Cancer / Sun: Cancer | M:0.09" S:0.14" A:0.05" | — | Match |
+| REF-22 | US Spring Forward | 2007-03-11 01:45 | New York, USA (America/New_York, UTC-5:00) | Scorpio / Anuradha P4 / Sagittarius / Sun: Pisces | Scorpio / Anuradha P4 / Sagittarius / Sun: Pisces | M:-0.05" S:-0.27" A:-0.04" | lagna:earlier:2m | Match |
+| REF-23 | Midnight New Year | 2020-01-01 00:10 | Varanasi, India (Asia/Kolkata, UTC+5:30) | Aquarius / Shatabhisha P4 / Virgo / Sun: Capricorn | Aquarius / Shatabhisha P4 / Virgo / Sun: Capricorn | M:1.81" S:-0.5" A:-0.01" | — | Match |
+| REF-24 | Leap Day Midnight | 2024-02-29 23:58 | Kochi, India (Asia/Kolkata, UTC+5:30) | Libra / Swati P3 / Scorpio / Sun: Pisces | Libra / Swati P3 / Scorpio / Sun: Pisces | M:0.12" S:0.23" A:-0.03" | — | Match |
+| REF-25 | Month Start Bug | 2024-03-01 00:04 | Kochi, India (Asia/Kolkata, UTC+5:30) | Libra / Swati P3 / Scorpio / Sun: Pisces | Libra / Swati P3 / Scorpio / Sun: Pisces | M:0.12" S:0.23" A:-0.03" | — | Match |
+| REF-26 | Month Start Bug | 2024-04-01 01:00 | Hyderabad, India (Asia/Kolkata, UTC+5:30) | Sagittarius / Mula P1 / Sagittarius / Sun: Aries | Sagittarius / Mula P1 / Sagittarius / Sun: Aries | M:0.08" S:-0.09" A:-0.05" | — | Match |
+| REF-27 | US Fall Back | 2023-11-05 01:30 | New York, USA (America/New_York, UTC-4:00) | Cancer / Ashlesha P1 / Leo / Sun: Scorpio | Cancer / Ashlesha P1 / Leo / Sun: Scorpio | M:1.58" S:-0.85" A:0" | — | Match |
+| REF-28 | 2026 Current | 2026-08-15 12:00 | Pune, India (Asia/Kolkata, UTC+5:30) | Virgo / Uttara Phalguni P2 / Libra / Sun: Leo | Virgo / Uttara Phalguni P2 / Libra / Sun: Leo | M:2.28" S:-0.89" A:0" | — | Match |
+| REF-29 | Boundary: Moon Sign | 2025-05-13 02:23 | New Delhi, India (Asia/Kolkata, UTC+5:30) | Libra / Vishakha P3 / Aquarius / Sun: Taurus | Libra / Vishakha P3 / Aquarius / Sun: Taurus | M:1.24" S:-0.74" A:-0.01" | rashi:later:4m, pada:later:4m | Match |
+| REF-30 | Boundary: Moon Sign | 2025-05-13 02:31 | New Delhi, India (Asia/Kolkata, UTC+5:30) | Scorpio / Vishakha P4 / Aquarius / Sun: Taurus | Scorpio / Vishakha P4 / Aquarius / Sun: Taurus | M:1.24" S:-0.74" A:-0.01" | rashi:earlier:4m, pada:earlier:4m | Match |
+| REF-31 | Boundary: Moon Sign | 1998-03-16 01:47 | Mumbai, India (Asia/Kolkata, UTC+5:30) | Virgo / Chitra P2 / Sagittarius / Sun: Pisces | Virgo / Chitra P2 / Sagittarius / Sun: Pisces | M:1.12" S:0.1" A:0.01" | rashi:later:3m, pada:later:3m | Match |
+| REF-32 | Boundary: Moon Sign | 1977-11-02 16:13 | London, United Kingdom (Europe/London, UTC+0:00) | Cancer / Punarvasu P4 / Aries / Sun: Scorpio | Cancer / Punarvasu P4 / Aries / Sun: Scorpio | M:-0.19" S:-0.07" A:0.15" | rashi:earlier:2m, pada:earlier:2m | Match |
+| REF-33 | Boundary: Moon Sign (DST) | 2012-08-19 14:25 | New York, USA (America/New_York, UTC-4:00) | Leo / Uttara Phalguni P1 / Scorpio / Sun: Leo | Leo / Uttara Phalguni P1 / Scorpio / Sun: Leo | M:0.73" S:0.35" A:-0.04" | rashi:later:5m, pada:later:5m | Match |
+| REF-34 | Boundary: Nakshatra | 1986-06-23 16:41 | Bengaluru, India (Asia/Kolkata, UTC+5:30) | Sagittarius / Purva Ashadha P4 / Scorpio / Sun: Cancer | Sagittarius / Purva Ashadha P4 / Scorpio / Sun: Cancer | M:0.28" S:0.07" A:0.08" | nakshatra:later:3m | Match |
+| REF-35 | Boundary: Nakshatra | 1986-06-23 16:47 | Bengaluru, India (Asia/Kolkata, UTC+5:30) | Sagittarius / Uttara Ashadha P1 / Scorpio / Sun: Cancer | Sagittarius / Uttara Ashadha P1 / Scorpio / Sun: Cancer | M:0.28" S:0.07" A:0.08" | nakshatra:earlier:3m | Match |
+| REF-36 | Boundary: Western Sun | 2026-03-20 23:41 | Tokyo, Japan (Asia/Tokyo, UTC+9:00) | Pisces / Revati P3 / Scorpio / Sun: Pisces | Pisces / Revati P3 / Scorpio / Sun: Pisces | M:2.64" S:0.92" A:-0.02" | westernSunSign:later:5m | Match |
+| REF-37 | Boundary: Western Sun | 2018-06-21 11:11 | London, United Kingdom (Europe/London, UTC+1:00) | Virgo / Hasta P3 / Leo / Sun: Cancer | Virgo / Hasta P3 / Leo / Sun: Cancer | M:-0.6" S:0.16" A:0.02" | westernSunSign:earlier:4m | Match |
+| REF-38 | Boundary: Lagna | 2020-04-10 06:12 | New Delhi, India (Asia/Kolkata, UTC+5:30) | Libra / Vishakha P2 / Pisces / Sun: Aries | Libra / Vishakha P2 / Pisces / Sun: Aries | M:1.94" S:-0.81" A:0" | lagna:later:3m | Match |
+
+*Columns: Expected/Our format is `Rashi / Nakshatra Pada / Lagna / Sun: Western Sun Sign`. `Δ Long` shows `ours − Swiss Ephemeris` in arcseconds (`M` = sidereal Moon, `S` = tropical Sun, `A` = sidereal Ascendant).*
+
+### 7.4 Known Limitations (Honest Disclosure)
+
+- `sweph-wasm` uses the Moshier analytical ephemeris (`SEFLG_MOSEPH`, ~0.1"–1" precision vs JPL DE431). Differences of 1–3" on the Moon arise from Moshier vs ELP2000-82 / VSOP87 formulations and remain ~1,000× smaller than any Pada (3°20' = 12,000") or boundary margin.
+- For ambiguous DST fall-back hours (e.g., `REF-27`, `2023-11-05 01:30 America/New_York`), the calculator defaults to the **first** occurrence (pre-fallback DST offset) and displays a prominent warning asking the visitor to confirm before/after the clock change.
+- For non-existent spring-forward times (e.g., `02:30` on spring-forward Sunday), the calculator warns the visitor that the local time did not exist and asks them to double-check the recorded time.

@@ -83,23 +83,33 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/moon-sign-calculator",
+        destination: "/know-your-rashi",
+        permanent: true,
+      },
+      {
+        source: "/sun-sign-calculator",
+        destination: "/know-your-rashi",
+        permanent: true,
+      },
+      {
         source: "/calculators/moon-sign",
-        destination: "/moon-sign-calculator",
+        destination: "/know-your-rashi",
         permanent: true,
       },
       {
         source: "/calculator/moon-sign",
-        destination: "/moon-sign-calculator",
+        destination: "/know-your-rashi",
         permanent: true,
       },
       {
         source: "/calculators/sun-sign",
-        destination: "/sun-sign-calculator",
+        destination: "/know-your-rashi",
         permanent: true,
       },
       {
         source: "/calculator/sun-sign",
-        destination: "/sun-sign-calculator",
+        destination: "/know-your-rashi",
         permanent: true,
       },
       {

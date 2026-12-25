@@ -212,16 +212,10 @@ export default function FlamesCalculatorPage() {
               ❤️ Love Calculator
             </Link>
             <Link
-              href="/moon-sign-calculator"
+              href="/know-your-rashi"
               className="px-4 py-2 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] hover:border-[#7B2D26] text-[#3B2A1E] font-semibold transition-all"
             >
-              🌙 Moon Sign Calculator
-            </Link>
-            <Link
-              href="/sun-sign-calculator"
-              className="px-4 py-2 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] hover:border-[#7B2D26] text-[#3B2A1E] font-semibold transition-all"
-            >
-              ☀️ Sun Sign Calculator
+              🌙 Know Your Rashi (Moon &amp; Sun)
             </Link>
             <Link
               href="/numerology-calculator"

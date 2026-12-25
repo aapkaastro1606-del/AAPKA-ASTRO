@@ -10,7 +10,6 @@ import {
   RefreshCw,
   Calendar,
   Phone,
-  Mail,
   MapPin,
   Clock,
   ShieldCheck,
@@ -18,12 +17,22 @@ import {
   User,
   ExternalLink,
   CheckCircle2,
-  XCircle,
-  FileSpreadsheet,
+  Moon,
+  Sparkles,
+  Filter,
 } from "lucide-react";
 import { DiyaIcon } from "@/components/ui/DiyaIcon";
 import { AdminHelpPanel } from "@/components/admin/AdminHelpPanel";
 import { DataStateTableRow, parseFetchError, DataStateError } from "@/components/admin/DataStateView";
+
+interface ToolHistoryItem {
+  tool: "KUNDLI" | "RASHI";
+  sourcePage: string;
+  usedAt: string;
+  rashi?: string | null;
+  nakshatra?: string | null;
+  lagna?: string | null;
+}
 
 interface KundliLeadItem {
   id: string;
@@ -33,10 +42,19 @@ interface KundliLeadItem {
   gender: string;
   dob: string;
   timeOfBirth: string;
+  timeUnknown?: boolean;
   placeOfBirth: string;
   latitude?: number | null;
   longitude?: number | null;
+  timezoneId?: string | null;
+  source?: string;
+  sources?: string[];
   sourcePage: string;
+  rashi?: string | null;
+  nakshatra?: string | null;
+  lagna?: string | null;
+  westernSunSign?: string | null;
+  toolHistory?: ToolHistoryItem[];
   userId?: string | null;
   consentGiven: boolean;
   consentText: string;
@@ -60,12 +78,13 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
   const [search, setSearch] = useState("");
+  const [sourceFilter, setSourceFilter] = useState<"ALL" | "KUNDLI" | "RASHI">("ALL");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalLeads, setTotalLeads] = useState(0);
-  const [stats, setStats] = useState({ total: 0, todayCount: 0 });
+  const [stats, setStats] = useState({ total: 0, todayCount: 0, kundliCount: 0, rashiCount: 0 });
   const [notice, setNotice] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   // Delete modal state
@@ -80,6 +99,7 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
     try {
       const params = new URLSearchParams();
       if (search.trim()) params.set("search", search.trim());
+      if (sourceFilter !== "ALL") params.set("source", sourceFilter);
       if (startDate) params.set("startDate", startDate);
       if (endDate) params.set("endDate", endDate);
       params.set("page", String(page));
@@ -103,7 +123,12 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
         setTotalLeads(data.total || 0);
         setTotalPages(data.totalPages || 1);
         if (data.stats) {
-          setStats(data.stats);
+          setStats({
+            total: data.stats.total || 0,
+            todayCount: data.stats.todayCount || 0,
+            kundliCount: data.stats.kundliCount || 0,
+            rashiCount: data.stats.rashiCount || 0,
+          });
         }
         setFetchError(null);
       } else {
@@ -112,14 +137,14 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
         setLeads([]);
         setNotice({ type: "error", text: data.message || "Failed to load leads." });
       }
-    } catch (err: any) {
+    } catch {
       setFetchError({ status: 500, message: "Could not load. Retry." });
       setLeads([]);
       setNotice({ type: "error", text: "Network error loading leads." });
     } finally {
       setLoading(false);
     }
-  }, [search, startDate, endDate, page]);
+  }, [search, sourceFilter, startDate, endDate, page]);
 
   useEffect(() => {
     fetchLeads();
@@ -129,9 +154,15 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
     setExporting(true);
     setNotice(null);
     try {
-      const res = await fetch("/api/admin/leads/export");
+      const params = new URLSearchParams();
+      if (sourceFilter !== "ALL") params.set("source", sourceFilter);
+      if (search.trim()) params.set("search", search.trim());
+      if (startDate) params.set("startDate", startDate);
+      if (endDate) params.set("endDate", endDate);
+
+      const res = await fetch(`/api/admin/leads/export?${params.toString()}`);
       if (!res.ok) {
-        const errData = await res.json();
+        const errData = await res.json().catch(() => ({}));
         throw new Error(errData.message || "Export failed");
       }
 
@@ -139,7 +170,7 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `aapka-astro-kundli-leads-${new Date().toISOString().split("T")[0]}.csv`;
+      a.download = `aapka-astro-leads-${sourceFilter.toLowerCase()}-${new Date().toISOString().split("T")[0]}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -181,7 +212,7 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
       } else {
         setNotice({ type: "error", text: data.message || "Failed to delete lead." });
       }
-    } catch (err: any) {
+    } catch {
       setNotice({ type: "error", text: "Network error deleting lead." });
     } finally {
       setDeleteLoading(false);
@@ -190,8 +221,9 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
 
   const buildWhatsAppConsultationUrl = (lead: KundliLeadItem) => {
     const cleanPhone = lead.phone.replace(/[^\d]/g, "");
+    const rashiNote = lead.rashi ? ` (Rashi: ${lead.rashi})` : "";
     const greeting = encodeURIComponent(
-      `Pranam ${lead.name} Ji! This is Acharya Niraj Kumar's sanctum desk (Aapka Astro). We noted your Janam Kundli calculated for ${lead.placeOfBirth}. How may Acharya Ji guide your life path or planetary remedies?`
+      `Pranam ${lead.name} Ji! This is Acharya Niraj Kumar's sanctum desk (Aapka Astro). We noted your calculation for ${lead.placeOfBirth}${rashiNote}. How may Acharya Ji assist you?`
     );
     return `https://wa.me/${cleanPhone}?text=${greeting}`;
   };
@@ -217,7 +249,7 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
               Staff Permissions
             </Link>
             <span className="text-[#C5A880]">&bull;</span>
-            <span className="text-xs font-bold text-[#7B2D26]">Free Kundli Leads</span>
+            <span className="text-xs font-bold text-[#7B2D26]">Kundli &amp; Rashi Leads</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -235,12 +267,11 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
               Owner Sanctum Vault
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold font-temple text-[#7B2D26]">
-              Free Kundli Leads &amp; Consents
+              Kundli &amp; Rashi Leads
             </h1>
             <p className="text-xs text-[#6E5545] max-w-2xl leading-relaxed">
-              Real-time directory of seekers who generated free Janam Kundlis with explicit opt-in
-              consent. Strictly for manual coordination by Acharya Ji&apos;s desk — zero automated
-              marketing messages.
+              Unified directory of seekers who used Free Janam Kundli or Know Your Rashi with explicit opt-in consent.
+              Same phone number maps to a single lead record with full tool usage history.
             </p>
           </div>
 
@@ -264,25 +295,25 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
           </div>
         </div>
 
-        {/* How-To Help Panel for Non-Technical Owner */}
+        {/* How-To Help Panel */}
         <AdminHelpPanel
-          title="How to manage and follow up with Kundli leads"
+          title="How to filter and follow up with Kundli & Rashi leads"
           steps={[
             {
-              title: "What are these leads?",
-              description: "These are seekers who generated a free Kundli chart on www.aapkaastro.com and opted in with their name, phone, and birth details.",
+              title: "Unified lead directory",
+              description: "Both Free Kundli and Know Your Rashi save into this single table. If the same phone uses both tools, you see one row showing both badges and the full history.",
             },
             {
-              title: "Export to CSV",
-              description: "Click 'Export Leads to CSV' at any time to download an Excel-compatible spreadsheet of phone numbers and birth charts.",
+              title: "Filter by source",
+              description: "Switch between All, Kundli, and Rashi filters, or search by seeker name, phone, email, city, Rashi, or Nakshatra.",
             },
             {
-              title: "Follow up with seekers",
-              description: "Acharya Ji's sanctum desk can message seekers via WhatsApp to offer personalized 1-on-1 consultations or gemstone recommendations.",
+              title: "Audit-logged CSV export",
+              description: "Click 'Export Leads to CSV' to download the filtered leads including Rashi, Nakshatra, Lagna, and consent timestamps. Every export is logged in AuditLog.",
             },
           ]}
-          tip="Lead details are protected. Only the Platform Owner can view or export seeker contact numbers."
-          defaultExpanded={true}
+          tip="Lead details are strictly owner-only. Staff and clients cannot view or export this table."
+          defaultExpanded={false}
         />
 
         {/* Status / Audit Notice */}
@@ -302,20 +333,17 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
               )}
               <span className="font-medium">{notice.text}</span>
             </div>
-            <button
-              onClick={() => setNotice(null)}
-              className="text-xs underline hover:opacity-80"
-            >
+            <button onClick={() => setNotice(null)} className="text-xs underline hover:opacity-80">
               Dismiss
             </button>
           </div>
         )}
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] shadow-xs">
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E5545]">
-              Total Leads Captured
+              Total Unique Leads
             </div>
             <div className="text-2xl font-bold font-temple text-[#7B2D26] mt-1">
               {stats.total.toLocaleString()}
@@ -325,82 +353,124 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
 
           <div className="p-4 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] shadow-xs">
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E5545]">
+              Rashi Tool Leads
+            </div>
+            <div className="text-2xl font-bold font-temple text-[#7B2D26] mt-1 flex items-center gap-1.5">
+              <Moon className="h-5 w-5 text-[#C1662F]" />
+              {stats.rashiCount.toLocaleString()}
+            </div>
+            <div className="text-[10px] text-[#6E5545] mt-0.5">Used /know-your-rashi</div>
+          </div>
+
+          <div className="p-4 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] shadow-xs">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E5545]">
+              Kundli Tool Leads
+            </div>
+            <div className="text-2xl font-bold font-temple text-[#7B2D26] mt-1 flex items-center gap-1.5">
+              <Sparkles className="h-5 w-5 text-[#E8A33D]" />
+              {stats.kundliCount.toLocaleString()}
+            </div>
+            <div className="text-[10px] text-[#6E5545] mt-0.5">Used /kundli-generator</div>
+          </div>
+
+          <div className="p-4 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] shadow-xs">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E5545]">
               Today&apos;s New Seekers
             </div>
-            <div className="text-2xl font-bold font-temple text-[#7B2D26] mt-1">
+            <div className="text-2xl font-bold font-temple text-[#2A4720] mt-1 flex items-center gap-1.5">
+              <ShieldCheck className="h-5 w-5 text-[#6B8E5A]" />
               {stats.todayCount.toLocaleString()}
             </div>
-            <div className="text-[10px] text-[#6B8E5A] mt-0.5">Vedic ephemeris requests</div>
-          </div>
-
-          <div className="p-4 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] shadow-xs">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E5545]">
-              Consent Standard
-            </div>
-            <div className="text-2xl font-bold font-temple text-[#2A4720] mt-1 flex items-center gap-1.5">
-              <ShieldCheck className="h-6 w-6 text-[#6B8E5A]" />
-              100% Opt-in
-            </div>
-            <div className="text-[10px] text-[#6E5545] mt-0.5">DPDPA 2023 &amp; GDPR compliant</div>
-          </div>
-
-          <div className="p-4 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] shadow-xs">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E5545]">
-              Spam Policy
-            </div>
-            <div className="text-2xl font-bold font-temple text-[#7B2D26] mt-1">
-              Zero Bots
-            </div>
-            <div className="text-[10px] text-[#6E5545] mt-0.5">Honeypot + velocity checked</div>
+            <div className="text-[10px] text-[#6E5545] mt-0.5">100% opt-in consent</div>
           </div>
         </div>
 
-        {/* Search & Filters */}
-        <div className="bg-[#FFFDF9] p-4 rounded-xl border border-[#E8D8C3] flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[240px]">
-            <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#6E5545]" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by seeker name, phone, email, or birthplace..."
-              className="w-full pl-9 pr-4 py-2 rounded-lg border border-[#E8D8C3] bg-[#FBF3E7] text-xs text-[#3B2A1E] focus:outline-none focus:border-[#7B2D26]"
-            />
+        {/* Source Filter Tabs + Search & Date Range */}
+        <div className="bg-[#FFFDF9] p-4 rounded-xl border border-[#E8D8C3] space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-[#6E5545] mr-1">
+              <Filter className="h-3.5 w-3.5" />
+              Source:
+            </span>
+            {(["ALL", "KUNDLI", "RASHI"] as const).map((src) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => {
+                  setSourceFilter(src);
+                  setPage(1);
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                  sourceFilter === src
+                    ? "bg-[#7B2D26] text-white border-[#7B2D26]"
+                    : "bg-[#FBF3E7] text-[#3B2A1E] border-[#E8D8C3] hover:border-[#7B2D26]"
+                }`}
+              >
+                {src === "ALL"
+                  ? `All Sources (${stats.total})`
+                  : src === "KUNDLI"
+                  ? `Kundli (${stats.kundliCount})`
+                  : `Rashi (${stats.rashiCount})`}
+              </button>
+            ))}
           </div>
 
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-[#6E5545] font-medium">From:</span>
-            <input
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-              className="py-2 px-3 rounded-lg border border-[#E8D8C3] bg-[#FBF3E7] text-xs text-[#3B2A1E] focus:outline-none focus:border-[#7B2D26]"
-            />
-          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative flex-1 min-w-[240px]">
+              <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#6E5545]" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+                placeholder="Search name, phone, email, city, Rashi, or Nakshatra..."
+                className="w-full pl-9 pr-4 py-2 rounded-lg border border-[#E8D8C3] bg-[#FBF3E7] text-xs text-[#3B2A1E] focus:outline-none focus:border-[#7B2D26]"
+              />
+            </div>
 
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-[#6E5545] font-medium">To:</span>
-            <input
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-              className="py-2 px-3 rounded-lg border border-[#E8D8C3] bg-[#FBF3E7] text-xs text-[#3B2A1E] focus:outline-none focus:border-[#7B2D26]"
-            />
-          </div>
+            <div className="flex items-center gap-2 text-xs">
+              <span className="text-[#6E5545] font-medium">From:</span>
+              <input
+                type="date"
+                value={startDate}
+                onChange={(e) => {
+                  setStartDate(e.target.value);
+                  setPage(1);
+                }}
+                className="py-2 px-3 rounded-lg border border-[#E8D8C3] bg-[#FBF3E7] text-xs text-[#3B2A1E] focus:outline-none focus:border-[#7B2D26]"
+              />
+            </div>
 
-          {(search || startDate || endDate) && (
-            <button
-              onClick={() => {
-                setSearch("");
-                setStartDate("");
-                setEndDate("");
-                setPage(1);
-              }}
-              className="text-xs text-[#7B2D26] underline hover:text-[#C1662F] cursor-pointer"
-            >
-              Reset Filters
-            </button>
-          )}
+            <div className="flex items-center gap-2 text-xs">
+              <span className="text-[#6E5545] font-medium">To:</span>
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => {
+                  setEndDate(e.target.value);
+                  setPage(1);
+                }}
+                className="py-2 px-3 rounded-lg border border-[#E8D8C3] bg-[#FBF3E7] text-xs text-[#3B2A1E] focus:outline-none focus:border-[#7B2D26]"
+              />
+            </div>
+
+            {(search || startDate || endDate || sourceFilter !== "ALL") && (
+              <button
+                onClick={() => {
+                  setSearch("");
+                  setSourceFilter("ALL");
+                  setStartDate("");
+                  setEndDate("");
+                  setPage(1);
+                }}
+                className="text-xs text-[#7B2D26] underline hover:text-[#C1662F] cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Leads Table */}
@@ -410,118 +480,186 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
               <thead className="bg-[#FBF3E7] border-b border-[#E8D8C3] text-[11px] font-bold uppercase tracking-wider text-[#6E5545]">
                 <tr>
                   <th className="py-3 px-4">Seeker</th>
+                  <th className="py-3 px-4">Source / History</th>
                   <th className="py-3 px-4">WhatsApp / Phone</th>
                   <th className="py-3 px-4">Birth Details</th>
-                  <th className="py-3 px-4">Consent Record</th>
+                  <th className="py-3 px-4">Rashi</th>
+                  <th className="py-3 px-4">Nakshatra</th>
+                  <th className="py-3 px-4">Consent</th>
                   <th className="py-3 px-4">Captured</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E8D8C3]">
                 <DataStateTableRow
-                  colSpan={6}
+                  colSpan={9}
                   loading={loading}
                   error={fetchError}
                   isEmpty={leads.length === 0}
                   onRetry={fetchLeads}
-                  loadingMessage="Loading verified Kundli leads from PostgreSQL database..."
+                  loadingMessage="Loading verified Kundli & Rashi leads from PostgreSQL..."
                   emptyView={
-                    <td colSpan={6} className="py-12 text-center text-xs text-[#6E5545]">
-                      No Kundli leads matching your filters.
+                    <td colSpan={9} className="py-12 text-center text-xs text-[#6E5545]">
+                      No leads matching your current filters.
                     </td>
                   }
                 >
-                  {leads.map((lead) => (
-                    <tr key={lead.id} className="hover:bg-[#FBF3E7]/40 transition-colors">
-                      {/* Seeker Name & Info */}
-                      <td className="py-3.5 px-4">
-                        <div className="font-bold text-[#7B2D26] flex items-center gap-1.5">
-                          <User className="h-3.5 w-3.5 text-[#C1662F]" />
-                          {lead.name}
-                        </div>
-                        <div className="text-[11px] text-[#6E5545] capitalize mt-0.5">
-                          {lead.gender} &bull; {lead.email || "No email provided"}
-                        </div>
-                        {lead.userId && (
-                          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-semibold bg-[#6B8E5A]/15 text-[#2A4720]">
-                            Registered Seeker
-                          </span>
-                        )}
-                      </td>
+                  {leads.map((lead) => {
+                    const toolBadges =
+                      Array.isArray(lead.sources) && lead.sources.length > 0
+                        ? lead.sources
+                        : [lead.source || "KUNDLI"];
+                    const historyCount = Array.isArray(lead.toolHistory)
+                      ? lead.toolHistory.length
+                      : 0;
 
-                      {/* Phone & Direct WhatsApp Action */}
-                      <td className="py-3.5 px-4">
-                        <div className="font-mono font-bold text-[#3B2A1E]">
-                          {lead.phone}
-                        </div>
-                        <a
-                          href={buildWhatsAppConsultationUrl(lead)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6B8E5A] hover:text-[#2A4720] mt-1"
-                        >
-                          <Phone className="h-3 w-3" />
-                          <span>Message on WhatsApp</span>
-                          <ExternalLink className="h-2.5 w-2.5" />
-                        </a>
-                      </td>
+                    return (
+                      <tr key={lead.id} className="hover:bg-[#FBF3E7]/40 transition-colors">
+                        {/* Seeker Name */}
+                        <td className="py-3.5 px-4">
+                          <div className="font-bold text-[#7B2D26] flex items-center gap-1.5">
+                            <User className="h-3.5 w-3.5 text-[#C1662F]" />
+                            {lead.name}
+                          </div>
+                          <div className="text-[11px] text-[#6E5545] mt-0.5">
+                            {lead.email || "No email"}
+                          </div>
+                        </td>
 
-                      {/* Birth Details */}
-                      <td className="py-3.5 px-4 text-[#6E5545]">
-                        <div className="flex items-center gap-1 text-[11px]">
-                          <Calendar className="h-3 w-3 text-[#A3681F]" />
-                          <span>{new Date(lead.dob).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
-                          <span className="text-[#C5A880]">&bull;</span>
-                          <Clock className="h-3 w-3 text-[#A3681F]" />
-                          <span>{lead.timeOfBirth}</span>
-                        </div>
-                        <div className="flex items-center gap-1 text-[11px] text-[#3B2A1E] font-medium mt-1 truncate max-w-[220px]">
-                          <MapPin className="h-3 w-3 text-[#7B2D26] shrink-0" />
-                          <span className="truncate">{lead.placeOfBirth}</span>
-                        </div>
-                      </td>
+                        {/* Source & History */}
+                        <td className="py-3.5 px-4">
+                          <div className="flex flex-wrap gap-1">
+                            {toolBadges.map((src) => (
+                              <span
+                                key={src}
+                                className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                                  src === "RASHI"
+                                    ? "bg-indigo-100 text-indigo-800 border border-indigo-200"
+                                    : "bg-amber-100 text-amber-900 border border-amber-200"
+                                }`}
+                              >
+                                {src}
+                              </span>
+                            ))}
+                          </div>
+                          {historyCount > 1 && (
+                            <div className="text-[10px] text-[#6E5545] mt-1">
+                              {historyCount} tool uses logged
+                            </div>
+                          )}
+                        </td>
 
-                      {/* Consent Record */}
-                      <td className="py-3.5 px-4 text-[#6E5545]">
-                        <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2A4720]">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#6B8E5A]" />
-                          <span>Consent Given ({lead.consentVersion})</span>
-                        </div>
-                        <div className="text-[10px] text-[#6E5545] mt-0.5">
-                          {new Date(lead.consentTimestamp).toLocaleString("en-IN", {
-                            dateStyle: "short",
-                            timeStyle: "short",
-                          })}
-                        </div>
-                      </td>
+                        {/* Phone */}
+                        <td className="py-3.5 px-4">
+                          <div className="font-mono font-bold text-[#3B2A1E]">{lead.phone}</div>
+                          <a
+                            href={buildWhatsAppConsultationUrl(lead)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6B8E5A] hover:text-[#2A4720] mt-1"
+                          >
+                            <Phone className="h-3 w-3" />
+                            <span>WhatsApp</span>
+                            <ExternalLink className="h-2.5 w-2.5" />
+                          </a>
+                        </td>
 
-                      {/* Created At */}
-                      <td className="py-3.5 px-4 text-[11px] text-[#6E5545]">
-                        <div>
-                          {new Date(lead.createdAt).toLocaleDateString("en-IN", {
-                            day: "2-digit",
-                            month: "short",
-                            year: "numeric",
-                          })}
-                        </div>
-                        <div className="text-[10px] text-[#A3681F]">
-                          {lead.sourcePage}
-                        </div>
-                      </td>
+                        {/* Birth Details */}
+                        <td className="py-3.5 px-4 text-[#6E5545]">
+                          <div className="flex items-center gap-1 text-[11px] whitespace-nowrap">
+                            <Calendar className="h-3 w-3 text-[#A3681F]" />
+                            <span>
+                              {new Date(lead.dob).toLocaleDateString("en-IN", {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                              })}
+                            </span>
+                            <span className="text-[#C5A880]">&bull;</span>
+                            <Clock className="h-3 w-3 text-[#A3681F]" />
+                            <span>{lead.timeUnknown ? "Unknown" : lead.timeOfBirth}</span>
+                          </div>
+                          <div className="flex items-center gap-1 text-[11px] text-[#3B2A1E] font-medium mt-1 max-w-[190px]">
+                            <MapPin className="h-3 w-3 text-[#7B2D26] shrink-0" />
+                            <span className="truncate">{lead.placeOfBirth}</span>
+                          </div>
+                          {lead.timezoneId && (
+                            <div className="text-[10px] font-mono text-[#6E5545] mt-0.5">
+                              {lead.timezoneId}
+                            </div>
+                          )}
+                        </td>
 
-                      {/* Actions */}
-                      <td className="py-3.5 px-4 text-right">
-                        <button
-                          onClick={() => setDeletingLead(lead)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E0A899] text-[#7B2D26] hover:bg-[#FDF2F0] text-[11px] font-semibold transition-colors cursor-pointer"
-                          title="Seeker Right to Erasure / Delete Lead"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                          <span>Delete</span>
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                        {/* Rashi Column */}
+                        <td className="py-3.5 px-4">
+                          {lead.rashi ? (
+                            <div className="space-y-0.5">
+                              <div className="font-bold text-[#7B2D26]">{lead.rashi}</div>
+                              {lead.lagna && (
+                                <div className="text-[10px] text-[#6E5545]">
+                                  Lagna: {lead.lagna}
+                                </div>
+                              )}
+                              {lead.westernSunSign && (
+                                <div className="text-[10px] text-slate-600">
+                                  Sun (West): {lead.westernSunSign}
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="text-[#A8988B]">—</span>
+                          )}
+                        </td>
+
+                        {/* Nakshatra Column */}
+                        <td className="py-3.5 px-4">
+                          {lead.nakshatra ? (
+                            <span className="font-semibold text-[#3B2A1E]">{lead.nakshatra}</span>
+                          ) : (
+                            <span className="text-[#A8988B]">—</span>
+                          )}
+                        </td>
+
+                        {/* Consent Record */}
+                        <td className="py-3.5 px-4 text-[#6E5545]">
+                          <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2A4720] whitespace-nowrap">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[#6B8E5A]" />
+                            <span>{lead.consentVersion}</span>
+                          </div>
+                          <div className="text-[10px] text-[#6E5545] mt-0.5 whitespace-nowrap">
+                            {new Date(lead.consentTimestamp).toLocaleString("en-IN", {
+                              dateStyle: "short",
+                              timeStyle: "short",
+                            })}
+                          </div>
+                        </td>
+
+                        {/* Created At */}
+                        <td className="py-3.5 px-4 text-[11px] text-[#6E5545] whitespace-nowrap">
+                          <div>
+                            {new Date(lead.createdAt).toLocaleDateString("en-IN", {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                            })}
+                          </div>
+                          <div className="text-[10px] text-[#A3681F]">{lead.sourcePage}</div>
+                        </td>
+
+                        {/* Actions */}
+                        <td className="py-3.5 px-4 text-right">
+                          <button
+                            onClick={() => setDeletingLead(lead)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E0A899] text-[#7B2D26] hover:bg-[#FDF2F0] text-[11px] font-semibold transition-colors cursor-pointer"
+                            title="Seeker Right to Erasure / Delete Lead"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            <span>Delete</span>
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </DataStateTableRow>
               </tbody>
             </table>
@@ -572,7 +710,7 @@ export default function LeadsManagerClient({ userEmail }: LeadsManagerClientProp
 
             <div className="text-xs text-[#6E5545] space-y-2 bg-[#FBF3E7] p-3.5 rounded-xl border border-[#E8D8C3]">
               <p>
-                You are permanently deleting all stored coordinates for seeker:{" "}
+                You are permanently deleting all stored details for seeker:{" "}
                 <strong className="text-[#7B2D26]">{deletingLead.name}</strong> ({deletingLead.phone}).
               </p>
               <p className="text-[11px] text-[#A3681F]">

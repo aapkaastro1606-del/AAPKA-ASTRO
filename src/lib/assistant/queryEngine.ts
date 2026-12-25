@@ -1142,7 +1142,7 @@ export function queryKnowledgeBase(
   ) {
     if (lang === "hi") {
       return {
-        answer: "आप हमारी वेबसाइट पर निम्नलिखित वैदिक साधन 100% मुफ़्त उपयोग कर सकते हैं:\n\n• **मुफ़्त जन्म कुंडली निर्माण:** /kundli-generator\n• **36 गुण कुंडली मिलान (Kundli Milan):** /kundli-matching\n• **आज का पंचांग (सूर्योदय, तिथि, नक्षत्र, राहुकाल):** /panchang\n• **दैनिक राशिफल (12 राशियां):** /horoscope\n• **अंक ज्योतिष व चंद्र राशि कैलकुलेटर:** /numerology-calculator",
+        answer: "आप हमारी वेबसाइट पर निम्नलिखित वैदिक साधन 100% मुफ़्त उपयोग कर सकते हैं:\n\n• **मुफ़्त जन्म कुंडली निर्माण:** /kundli-generator\n• **अपनी राशि जानें (वैदिक चन्द्र राशि, नक्षत्र, लग्न व पाश्चात्य सूर्य राशि):** /know-your-rashi\n• **36 गुण कुंडली मिलान (Kundli Milan):** /kundli-matching\n• **आज का पंचांग (सूर्योदय, तिथि, नक्षत्र, राहुकाल):** /panchang\n• **दैनिक राशिफल (12 राशियां):** /horoscope\n• **अंक ज्योतिष कैलकुलेटर:** /numerology-calculator",
         language: "hi",
         intent: "free_tools",
         confidence: "high",
@@ -1152,7 +1152,7 @@ export function queryKnowledgeBase(
 
     if (lang === "hinglish") {
       return {
-        answer: "Aap hamari website par ye sabhi Vedic tools 100% FREE use kar sakte hain:\n\n• **Free Janam Kundli Generator:** /kundli-generator\n• **36 Gun Kundli Milan (Horoscope Matching):** /kundli-matching\n• **Aaj Ka Hindu Panchang (Tithi, Nakshatra, Rahukaal):** /panchang\n• **Daily Rashifal (12 Rashi):** /horoscope\n• **Ank Jyotish & Moon Sign Calculator:** /numerology-calculator",
+        answer: "Aap hamari website par ye sabhi Vedic tools 100% FREE use kar sakte hain:\n\n• **Free Janam Kundli Generator:** /kundli-generator\n• **Know Your Rashi (Vedic Moon Sign, Nakshatra & Western Sun Sign):** /know-your-rashi\n• **36 Gun Kundli Milan (Horoscope Matching):** /kundli-matching\n• **Aaj Ka Hindu Panchang (Tithi, Nakshatra, Rahukaal):** /panchang\n• **Daily Rashifal (12 Rashi):** /horoscope\n• **Ank Jyotish Calculator:** /numerology-calculator",
         language: "hinglish",
         intent: "free_tools",
         confidence: "high",
@@ -1161,7 +1161,7 @@ export function queryKnowledgeBase(
     }
 
     return {
-      answer: "You can access the following authentic Vedic tools 100% FREE on our website:\n\n• **Free Janam Kundli Generator:** /kundli-generator\n• **Kundli Milan (36 Guna Horoscope Matching):** /kundli-matching\n• **Daily Hindu Panchang (Tithi, Nakshatra, Rahukaal):** /panchang\n• **Daily Horoscope (All 12 Zodiac Signs):** /horoscope\n• **Moon Sign & Numerology Calculators:** /moon-sign-calculator",
+      answer: "You can access the following authentic Vedic tools 100% FREE on our website:\n\n• **Free Janam Kundli Generator:** /kundli-generator\n• **Know Your Rashi (Moon Sign, Nakshatra & Western Sun Sign):** /know-your-rashi\n• **Kundli Milan (36 Guna Horoscope Matching):** /kundli-matching\n• **Daily Hindu Panchang (Tithi, Nakshatra, Rahukaal):** /panchang\n• **Daily Horoscope (All 12 Zodiac Signs):** /horoscope\n• **Numerology Calculator:** /numerology-calculator",
       language: "en",
       intent: "free_tools",
       confidence: "high",

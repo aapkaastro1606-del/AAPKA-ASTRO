@@ -158,21 +158,12 @@ export default function ZodiacSignsIndexPage() {
             </Link>
 
             <Link
-              href="/moon-sign-calculator"
+              href="/know-your-rashi"
               className="p-3.5 rounded-xl bg-[#FFFDF9] border border-[#E8D8C3] text-center hover:border-[#C1662F] hover:shadow-md transition-all group"
             >
               <Compass className="h-5 w-5 text-[#3B6E8C] mx-auto mb-1.5 group-hover:scale-110 transition-transform" />
-              <div className="text-xs font-bold text-[#7B2D26]">Moon Sign</div>
-              <div className="text-[10px] text-[#A89080]">Vedic Rashi</div>
-            </Link>
-
-            <Link
-              href="/sun-sign-calculator"
-              className="p-3.5 rounded-xl bg-[#FFFDF9] border border-[#E8D8C3] text-center hover:border-[#C1662F] hover:shadow-md transition-all group"
-            >
-              <Sparkles className="h-5 w-5 text-[#E8A33D] mx-auto mb-1.5 group-hover:scale-110 transition-transform" />
-              <div className="text-xs font-bold text-[#7B2D26]">Sun Sign</div>
-              <div className="text-[10px] text-[#A89080]">Western Zodiac</div>
+              <div className="text-xs font-bold text-[#7B2D26]">Know Your Rashi</div>
+              <div className="text-[10px] text-[#A89080]">Moon, Nakshatra &amp; Sun</div>
             </Link>
 
             <Link

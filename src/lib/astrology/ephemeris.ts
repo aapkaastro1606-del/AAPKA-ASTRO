@@ -11,49 +11,51 @@
 
 import * as Astronomy from "astronomy-engine";
 
-export const RASHI_NAMES: { [key: number]: { en: string; hi: string; lord: string } } = {
-  1: { en: "Aries", hi: "मेष", lord: "Mars" },
-  2: { en: "Taurus", hi: "वृषभ", lord: "Venus" },
-  3: { en: "Gemini", hi: "मिथुन", lord: "Mercury" },
-  4: { en: "Cancer", hi: "कर्क", lord: "Moon" },
-  5: { en: "Leo", hi: "सिंह", lord: "Sun" },
-  6: { en: "Virgo", hi: "कन्या", lord: "Mercury" },
-  7: { en: "Libra", hi: "तुला", lord: "Venus" },
-  8: { en: "Scorpio", hi: "वृश्चिक", lord: "Mars" },
-  9: { en: "Sagittarius", hi: "धनु", lord: "Jupiter" },
-  10: { en: "Capricorn", hi: "मकर", lord: "Saturn" },
-  11: { en: "Aquarius", hi: "कुम्भ", lord: "Saturn" },
-  12: { en: "Pisces", hi: "मीन", lord: "Jupiter" },
+export const RASHI_NAMES: {
+  [key: number]: { en: string; hi: string; sanskrit: string; lord: string; symbol: string; element: "Fire" | "Earth" | "Air" | "Water" };
+} = {
+  1: { en: "Aries", hi: "मेष", sanskrit: "Mesha", lord: "Mars", symbol: "♈", element: "Fire" },
+  2: { en: "Taurus", hi: "वृषभ", sanskrit: "Vrishabha", lord: "Venus", symbol: "♉", element: "Earth" },
+  3: { en: "Gemini", hi: "मिथुन", sanskrit: "Mithuna", lord: "Mercury", symbol: "♊", element: "Air" },
+  4: { en: "Cancer", hi: "कर्क", sanskrit: "Karka", lord: "Moon", symbol: "♋", element: "Water" },
+  5: { en: "Leo", hi: "सिंह", sanskrit: "Simha", lord: "Sun", symbol: "♌", element: "Fire" },
+  6: { en: "Virgo", hi: "कन्या", sanskrit: "Kanya", lord: "Mercury", symbol: "♍", element: "Earth" },
+  7: { en: "Libra", hi: "तुला", sanskrit: "Tula", lord: "Venus", symbol: "♎", element: "Air" },
+  8: { en: "Scorpio", hi: "वृश्चिक", sanskrit: "Vrishchika", lord: "Mars", symbol: "♏", element: "Water" },
+  9: { en: "Sagittarius", hi: "धनु", sanskrit: "Dhanu", lord: "Jupiter", symbol: "♐", element: "Fire" },
+  10: { en: "Capricorn", hi: "मकर", sanskrit: "Makara", lord: "Saturn", symbol: "♑", element: "Earth" },
+  11: { en: "Aquarius", hi: "कुम्भ", sanskrit: "Kumbha", lord: "Saturn", symbol: "♒", element: "Air" },
+  12: { en: "Pisces", hi: "मीन", sanskrit: "Meena", lord: "Jupiter", symbol: "♓", element: "Water" },
 };
 
 export const NAKSHATRAS = [
-  { name: "Ashwini", lord: "Ketu", deity: "Ashwini Kumaras" },
-  { name: "Bharani", lord: "Venus", deity: "Yama" },
-  { name: "Krittika", lord: "Sun", deity: "Agni" },
-  { name: "Rohini", lord: "Moon", deity: "Brahma" },
-  { name: "Mrigashira", lord: "Mars", deity: "Soma" },
-  { name: "Ardra", lord: "Rahu", deity: "Rudra" },
-  { name: "Punarvasu", lord: "Jupiter", deity: "Aditi" },
-  { name: "Pushya", lord: "Saturn", deity: "Brihaspati" },
-  { name: "Ashlesha", lord: "Mercury", deity: "Nagas" },
-  { name: "Magha", lord: "Ketu", deity: "Pitris" },
-  { name: "Purva Phalguni", lord: "Venus", deity: "Bhaga" },
-  { name: "Uttara Phalguni", lord: "Sun", deity: "Aryaman" },
-  { name: "Hasta", lord: "Moon", deity: "Savitar" },
-  { name: "Chitra", lord: "Mars", deity: "Tvashtar" },
-  { name: "Swati", lord: "Rahu", deity: "Vayu" },
-  { name: "Vishakha", lord: "Jupiter", deity: "Indragni" },
-  { name: "Anuradha", lord: "Saturn", deity: "Mitra" },
-  { name: "Jyeshtha", lord: "Mercury", deity: "Indra" },
-  { name: "Mula", lord: "Ketu", deity: "Nirriti" },
-  { name: "Purva Ashadha", lord: "Venus", deity: "Apas" },
-  { name: "Uttara Ashadha", lord: "Sun", deity: "Vishwadevas" },
-  { name: "Shravana", lord: "Moon", deity: "Vishnu" },
-  { name: "Dhanishta", lord: "Mars", deity: "Vasus" },
-  { name: "Shatabhisha", lord: "Rahu", deity: "Varuna" },
-  { name: "Purva Bhadrapada", lord: "Jupiter", deity: "Aja Ekapada" },
-  { name: "Uttara Bhadrapada", lord: "Saturn", deity: "Ahirbudhnya" },
-  { name: "Revati", lord: "Mercury", deity: "Pushan" },
+  { name: "Ashwini", hi: "अश्विनी", lord: "Ketu", deity: "Ashwini Kumaras" },
+  { name: "Bharani", hi: "भरणी", lord: "Venus", deity: "Yama" },
+  { name: "Krittika", hi: "कृत्तिका", lord: "Sun", deity: "Agni" },
+  { name: "Rohini", hi: "रोहिणी", lord: "Moon", deity: "Brahma" },
+  { name: "Mrigashira", hi: "मृगशिरा", lord: "Mars", deity: "Soma" },
+  { name: "Ardra", hi: "आर्द्रा", lord: "Rahu", deity: "Rudra" },
+  { name: "Punarvasu", hi: "पुनर्वसु", lord: "Jupiter", deity: "Aditi" },
+  { name: "Pushya", hi: "पुष्य", lord: "Saturn", deity: "Brihaspati" },
+  { name: "Ashlesha", hi: "आश्लेषा", lord: "Mercury", deity: "Nagas" },
+  { name: "Magha", hi: "मघा", lord: "Ketu", deity: "Pitris" },
+  { name: "Purva Phalguni", hi: "पूर्वाफाल्गुनी", lord: "Venus", deity: "Bhaga" },
+  { name: "Uttara Phalguni", hi: "उत्तराफाल्गुनी", lord: "Sun", deity: "Aryaman" },
+  { name: "Hasta", hi: "हस्त", lord: "Moon", deity: "Savitar" },
+  { name: "Chitra", hi: "चित्रा", lord: "Mars", deity: "Tvashtar" },
+  { name: "Swati", hi: "स्वाति", lord: "Rahu", deity: "Vayu" },
+  { name: "Vishakha", hi: "विशाखा", lord: "Jupiter", deity: "Indragni" },
+  { name: "Anuradha", hi: "अनुराधा", lord: "Saturn", deity: "Mitra" },
+  { name: "Jyeshtha", hi: "ज्येष्ठा", lord: "Mercury", deity: "Indra" },
+  { name: "Mula", hi: "मूल", lord: "Ketu", deity: "Nirriti" },
+  { name: "Purva Ashadha", hi: "पूर्वाषाढ़ा", lord: "Venus", deity: "Apas" },
+  { name: "Uttara Ashadha", hi: "उत्तराषाढ़ा", lord: "Sun", deity: "Vishwadevas" },
+  { name: "Shravana", hi: "श्रवण", lord: "Moon", deity: "Vishnu" },
+  { name: "Dhanishta", hi: "धनिष्ठा", lord: "Mars", deity: "Vasus" },
+  { name: "Shatabhisha", hi: "शतभिषा", lord: "Rahu", deity: "Varuna" },
+  { name: "Purva Bhadrapada", hi: "पूर्वाभाद्रपद", lord: "Jupiter", deity: "Aja Ekapada" },
+  { name: "Uttara Bhadrapada", hi: "उत्तराभाद्रपद", lord: "Saturn", deity: "Ahirbudhnya" },
+  { name: "Revati", hi: "रेवती", lord: "Mercury", deity: "Pushan" },
 ];
 
 export const VIMSHOTTARI_LORDS_ORDER = [
@@ -105,14 +107,18 @@ export function getJulianDay(year: number, month: number, day: number, utcHour: 
   return JD;
 }
 
-// Chitra Paksha Lahiri Ayanamsa calculation (Indian Calendar Reform Committee standard)
+// Chitra Paksha True Lahiri Ayanamsa calculation (Indian Calendar Reform Committee / Swiss Ephemeris SE_SIDM_LAHIRI standard)
+// Includes nutation in longitude (dpsi) so that apparent tropical longitude minus ayanamsa
+// agrees with Swiss Ephemeris SEFLG_SIDEREAL to sub-arcsecond precision.
 export function getLahiriAyanamsa(jd: number): number {
   const daysFromJ2000 = jd - 2451545.0;
-  // Standard Lahiri: 23°51'25.53" at J2000 with 50.290966" precession rate
-  return 23.85709167 + (daysFromJ2000 * 50.290966) / (365.25 * 3600);
+  // Standard mean Lahiri: 23°51'25.53" at J2000 with 50.290966"/yr precession rate
+  const meanLahiri = 23.85709167 + (daysFromJ2000 * 50.290966) / (365.25 * 3600);
+  const tilt = Astronomy.e_tilt(new Astronomy.AstroTime(daysFromJ2000));
+  return meanLahiri + tilt.dpsi / 3600.0;
 }
 
-// Greenwich Mean Sidereal Time (GMST) in degrees
+// Greenwich Apparent Sidereal Time (GAST) in degrees
 export function getGMST(jd: number): number {
   const time = new Astronomy.AstroTime(jd - 2451545.0);
   const gastHours = Astronomy.SiderealTime(time);
@@ -131,8 +137,8 @@ export function getAscendant(
   const lastHours = (gastHours + longitude / 15.0 + 24) % 24;
   const ramcDeg = lastHours * 15.0; // Right Ascension of Midheaven in degrees
 
-  // True Obliquity of the Ecliptic
-  const obl = 23.4392911 - 0.0130042 * (time.ut / 36525.0);
+  // True Obliquity of the Ecliptic (matches apparent GAST nutation)
+  const obl = Astronomy.e_tilt(time).tobl;
 
   const ramcRad = degToRad(ramcDeg);
   const oblRad = degToRad(obl);

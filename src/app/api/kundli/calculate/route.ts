@@ -15,6 +15,7 @@ const KundliInputSchema = z.object({
   latitude: z.number().min(-90).max(90),
   longitude: z.number().min(-180).max(180),
   timezone: z.number().min(-12).max(14).default(5.5),
+  timezoneId: z.string().trim().min(1).max(100).optional(),
 });
 
 const KundliCalculateRequestSchema = z.object({

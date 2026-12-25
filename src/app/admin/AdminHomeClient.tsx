@@ -50,6 +50,8 @@ export interface AdminHomeClientProps {
   };
   pendingApprovalsCount: number;
   unansweredChatCount: number;
+  leadsCount?: number;
+  rashiLeadsCount?: number;
   recentActivity: ActivityItem[];
 }
 
@@ -70,6 +72,8 @@ export default function AdminHomeClient({
   user,
   pendingApprovalsCount,
   unansweredChatCount,
+  leadsCount = 0,
+  rashiLeadsCount = 0,
   recentActivity,
 }: AdminHomeClientProps) {
   // Master list of plain-language tiles
@@ -189,10 +193,15 @@ export default function AdminHomeClient({
     },
     {
       id: "leads",
-      title: "View seeker leads & Kundlis",
-      helpText: "See visitors who generated free Kundlis, filter phone numbers, and download CSV.",
+      title: "View seeker leads (Kundli & Rashi)",
+      helpText: "Filter free Kundli and Know Your Rashi leads by source, view Rashi & Nakshatra, and export CSV.",
       href: "/admin/leads",
       icon: Users,
+      count: leadsCount,
+      badge:
+        leadsCount > 0
+          ? `${leadsCount} Lead${leadsCount === 1 ? "" : "s"}${rashiLeadsCount > 0 ? ` (${rashiLeadsCount} Rashi)` : ""}`
+          : "0 Leads",
       section: "leads",
       ownerOnly: true,
       accent: "blue",

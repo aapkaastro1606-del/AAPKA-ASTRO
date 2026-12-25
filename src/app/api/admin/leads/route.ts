@@ -23,6 +23,11 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const search = searchParams.get("search") || undefined;
+    const sourceParam = (searchParams.get("source") || "ALL").toUpperCase();
+    const source =
+      sourceParam === "KUNDLI" || sourceParam === "RASHI"
+        ? (sourceParam as "KUNDLI" | "RASHI")
+        : "ALL";
     const startDate = searchParams.get("startDate") || undefined;
     const endDate = searchParams.get("endDate") || undefined;
     const page = Number(searchParams.get("page")) || 1;
@@ -30,6 +35,7 @@ export async function GET(req: NextRequest) {
 
     const result = await KundliLeadService.getLeads({
       search,
+      source,
       startDate,
       endDate,
       page,

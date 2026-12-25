@@ -186,6 +186,26 @@ export function trackFreeKundliGenerated(hasDasha: boolean = true) {
 }
 
 /**
+ * Aapka Astro: Know Your Rashi calculated (strictly NO personal data passed)
+ */
+export function trackRashiGenerated(meta: {
+  timeUnknown: boolean;
+  hasLagna: boolean;
+  rashiUncertain: boolean;
+  hasBoundaryWarning: boolean;
+  language: "en" | "hi";
+}) {
+  return trackEvent("rashi_generated", {
+    calculation_engine: "vedic_ephemeris",
+    time_unknown: Boolean(meta.timeUnknown),
+    has_lagna: Boolean(meta.hasLagna),
+    rashi_uncertain: Boolean(meta.rashiUncertain),
+    has_boundary_warning: Boolean(meta.hasBoundaryWarning),
+    language: meta.language,
+  });
+}
+
+/**
  * Aapka Astro: Consultation booking started (modal opened or format picked)
  */
 export function trackBookingStarted(productType: "astro" | "vaastu", format: string = "STANDARD") {

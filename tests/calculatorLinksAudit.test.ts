@@ -48,7 +48,7 @@ describe("Calculator Routes & Internal Link Integrity Audit", () => {
     );
   });
 
-  it("verifies Horoscope index and per-sign views link to /moon-sign-calculator", () => {
+  it("verifies Horoscope index and per-sign views link to /know-your-rashi", () => {
     const horoscopeIndexPath = path.join(
       rootDir,
       "src/components/horoscope/HoroscopeIndexView.tsx"
@@ -56,12 +56,16 @@ describe("Calculator Routes & Internal Link Integrity Audit", () => {
     const horoscopeIndexContent = fs.readFileSync(horoscopeIndexPath, "utf-8");
 
     assert.ok(
-      horoscopeIndexContent.includes('href="/moon-sign-calculator"'),
-      "HoroscopeIndexView must link to /moon-sign-calculator"
+      horoscopeIndexContent.includes('href="/know-your-rashi"'),
+      "HoroscopeIndexView must link to /know-your-rashi"
     );
     assert.ok(
       !horoscopeIndexContent.includes('href="/calculators/moon-sign"'),
       "HoroscopeIndexView must NOT link to /calculators/moon-sign"
+    );
+    assert.ok(
+      !horoscopeIndexContent.includes('href="/moon-sign-calculator"'),
+      "HoroscopeIndexView must NOT link to legacy /moon-sign-calculator"
     );
 
     const signHoroscopePath = path.join(
@@ -71,17 +75,22 @@ describe("Calculator Routes & Internal Link Integrity Audit", () => {
     const signHoroscopeContent = fs.readFileSync(signHoroscopePath, "utf-8");
 
     assert.ok(
-      signHoroscopeContent.includes('href="/moon-sign-calculator"'),
-      "SignHoroscopeView must link to /moon-sign-calculator"
+      signHoroscopeContent.includes('href="/know-your-rashi"'),
+      "SignHoroscopeView must link to /know-your-rashi"
     );
     assert.ok(
       !signHoroscopeContent.includes('href="/calculators/moon-sign"'),
       "SignHoroscopeView must NOT link to /calculators/moon-sign"
     );
+    assert.ok(
+      !signHoroscopeContent.includes('href="/moon-sign-calculator"'),
+      "SignHoroscopeView must NOT link to legacy /moon-sign-calculator"
+    );
   });
 
   it("verifies all calculator routes exist on disk as real pages", () => {
     const requiredCalculators = [
+      "src/app/know-your-rashi/page.tsx",
       "src/app/moon-sign-calculator/page.tsx",
       "src/app/sun-sign-calculator/page.tsx",
       "src/app/love-calculator/page.tsx",
@@ -109,6 +118,14 @@ describe("Calculator Routes & Internal Link Integrity Audit", () => {
     const sources = redirects.map((r) => r.source);
 
     assert.ok(
+      sources.includes("/moon-sign-calculator"),
+      "Must redirect /moon-sign-calculator"
+    );
+    assert.ok(
+      sources.includes("/sun-sign-calculator"),
+      "Must redirect /sun-sign-calculator"
+    );
+    assert.ok(
       sources.includes("/calculators/moon-sign"),
       "Must redirect /calculators/moon-sign"
     );
@@ -116,12 +133,27 @@ describe("Calculator Routes & Internal Link Integrity Audit", () => {
       sources.includes("/calculator/moon-sign"),
       "Must redirect /calculator/moon-sign"
     );
-
-    const moonRedirect = redirects.find(
-      (r) => r.source === "/calculators/moon-sign"
+    assert.ok(
+      sources.includes("/calculators/sun-sign"),
+      "Must redirect /calculators/sun-sign"
     );
-    assert.equal(moonRedirect?.destination, "/moon-sign-calculator");
-    assert.equal(moonRedirect?.permanent, true);
+    assert.ok(
+      sources.includes("/calculator/sun-sign"),
+      "Must redirect /calculator/sun-sign"
+    );
+
+    for (const legacySrc of [
+      "/moon-sign-calculator",
+      "/sun-sign-calculator",
+      "/calculators/moon-sign",
+      "/calculator/moon-sign",
+      "/calculators/sun-sign",
+      "/calculator/sun-sign",
+    ]) {
+      const r = redirects.find((item) => item.source === legacySrc);
+      assert.equal(r?.destination, "/know-your-rashi", `${legacySrc} must redirect to /know-your-rashi`);
+      assert.equal(r?.permanent, true, `${legacySrc} must be permanent`);
+    }
 
     const kundliRedirect = redirects.find((r) => r.source === "/kundli");
     assert.ok(kundliRedirect, "Must redirect /kundli");

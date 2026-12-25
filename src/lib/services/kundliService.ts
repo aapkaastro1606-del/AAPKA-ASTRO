@@ -24,6 +24,7 @@ export interface KundliCalculationInput {
   latitude: number;
   longitude: number;
   timezone: number;
+  timezoneId?: string;
   phone?: string;
   email?: string;
   relation?: string;
@@ -111,7 +112,7 @@ export class KundliService {
             placeOfBirth: input.birthPlace,
             latitude: input.latitude,
             longitude: input.longitude,
-            timezone: input.timezone,
+            timezone: chart.timezone,
             chartDataJson: chart as any,
             isFreeChart: true,
           },

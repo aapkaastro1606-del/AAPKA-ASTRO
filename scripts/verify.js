@@ -100,6 +100,7 @@ async function runSmokeTests() {
       { path: "/about", desc: "About Us" },
       { path: "/services", desc: "Services Directory" },
       { path: "/consult", desc: "Consultation Booking Desk" },
+      { path: "/know-your-rashi", desc: "Know Your Rashi Calculator" },
       { path: "/contact", desc: "Contact Page" },
       { path: "/privacy-policy", desc: "Privacy Policy" },
       { path: "/terms", desc: "Terms & Conditions" },
@@ -129,7 +130,24 @@ async function runSmokeTests() {
       }
     }
 
-    // 2. Verify /admin redirects when logged out
+    // 2. Verify legacy calculator permanent redirects to /know-your-rashi
+    for (const legacyPath of ["/moon-sign-calculator", "/sun-sign-calculator", "/calculators/moon-sign", "/calculators/sun-sign"]) {
+      try {
+        const r = await fetch(`${BASE_URL}${legacyPath}`, { redirect: "manual" });
+        const loc = r.headers.get("location") || "";
+        if ((r.status === 301 || r.status === 308) && loc.includes("/know-your-rashi")) {
+          console.log(`  ✔ [REDIRECT ${r.status}] ${legacyPath} -> ${loc}`);
+        } else {
+          console.error(`  ❌ [FAIL] ${legacyPath} returned ${r.status} -> ${loc} (expected permanent redirect to /know-your-rashi)`);
+          failures++;
+        }
+      } catch (err) {
+        console.error(`  ❌ [ERROR] ${legacyPath} redirect check error:`, err?.message || err);
+        failures++;
+      }
+    }
+
+    // 3. Verify /admin redirects when logged out
     try {
       const adminRes = await fetch(`${BASE_URL}/admin`, { redirect: "manual" });
       const status = adminRes.status;

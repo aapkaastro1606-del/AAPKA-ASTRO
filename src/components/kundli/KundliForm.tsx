@@ -91,10 +91,14 @@ export const KundliForm: React.FC<KundliFormProps> = ({ onCalculated, className 
       latitude: selectedLocation.latitude,
       longitude: selectedLocation.longitude,
       timezone: selectedLocation.timezone,
+      timezoneId: selectedLocation.timezoneId,
       phone: trimmedPhone,
       email: email.trim() || undefined,
       userId: user?.id || undefined,
     };
+
+    // Pre-compute signs using exact same engine & historical IANA timezone so lead records match
+    const kundliPreview = calculateKundli(calculationInput);
 
     try {
       // 3. Capture Free Kundli Lead with consent and anti-spam verification
@@ -111,8 +115,13 @@ export const KundliForm: React.FC<KundliFormProps> = ({ onCalculated, className 
           birthPlace: calculationInput.birthPlace,
           latitude: calculationInput.latitude,
           longitude: calculationInput.longitude,
-          timezone: calculationInput.timezone,
+          timezone: kundliPreview.timezone,
+          timezoneId: calculationInput.timezoneId,
+          source: "KUNDLI",
           sourcePage: typeof window !== "undefined" ? window.location.pathname : "/kundli-generator",
+          rashi: kundliPreview.moonSign,
+          nakshatra: `${kundliPreview.nakshatra} (Pada ${kundliPreview.charanPada})`,
+          lagna: kundliPreview.ascendant.rashiName,
           userId: calculationInput.userId || null,
           consentGiven: true,
           consentText:
@@ -133,17 +142,16 @@ export const KundliForm: React.FC<KundliFormProps> = ({ onCalculated, className 
         return;
       }
 
-      // 4. Compute astronomical chart and deliver to parent component
-      const kundli = calculateKundli(calculationInput);
-      onCalculated(kundli);
+      // 4. Deliver calculated astronomical chart to parent component
+      onCalculated(kundliPreview);
 
       // Save calculated snapshot to DB in background
       fetch("/api/kundli/calculate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          input: calculationInput,
-          chartData: kundli,
+          input: { ...calculationInput, timezone: kundliPreview.timezone },
+          chartData: kundliPreview,
           action: "save",
           tier: "free",
         }),

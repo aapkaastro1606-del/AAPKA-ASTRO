@@ -158,7 +158,7 @@ Executive Leadership Experience:
 - Kundli Milan / 36 Guna Matching (/kundli-matching): Marriage compatibility scoring.
 - Daily Hindu Panchang (/panchang) & Tomorrow's Panchang (/panchang/tomorrow): Tithi, Nakshatra, Yoga, Karana, Rahu Kaal, and Shubh Muhurat.
 - Daily Rashifal / Horoscope (/horoscope): Daily Vedic forecasts for all 12 moon signs.
-- Free Calculators: Moon Sign (/moon-sign-calculator), Sun Sign (/sun-sign-calculator), Numerology (/numerology-calculator), Love Compatibility (/love-calculator), and 12 Zodiac Signs Guide (/zodiac-signs).`
+- Free Calculators: Know Your Rashi — Moon Sign, Nakshatra, Lagna & Western Sun Sign (/know-your-rashi), Numerology (/numerology-calculator), Love Compatibility (/love-calculator), and 12 Zodiac Signs Guide (/zodiac-signs).`
   },
 
   // --------------------------------------------------------------------------

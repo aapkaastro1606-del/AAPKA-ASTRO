@@ -207,13 +207,8 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/moon-sign-calculator" className="hover:text-[#E8A33D] transition-colors">
-                  Moon Sign (चन्द्र राशि)
-                </Link>
-              </li>
-              <li>
-                <Link href="/sun-sign-calculator" className="hover:text-[#E8A33D] transition-colors">
-                  Sun Sign (Surya Rashi)
+                <Link href="/know-your-rashi" className="hover:text-[#E8A33D] transition-colors">
+                  Know Your Rashi (Moon &amp; Sun Sign)
                 </Link>
               </li>
               <li>

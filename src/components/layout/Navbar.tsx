@@ -176,20 +176,12 @@ export const Navbar: React.FC = () => {
       icon: Star,
     },
     {
-      label: isHi ? "चन्द्र राशि कैलकुलेटर" : "Moon Sign Calculator",
+      label: isHi ? "अंक ज्योतिष कैलकुलेटर" : "Numerology Calculator",
       desc: isHi
-        ? "जन्म विवरण से अपनी सटीक वैदिक जन्म राशि और नक्षत्र जानें"
-        : "Find your exact Vedic Chandra Rashi & Nakshatra from birth details",
-      href: "/moon-sign-calculator",
-      icon: Moon,
-    },
-    {
-      label: isHi ? "सूर्य राशि एवं अंक ज्योतिष" : "Sun Sign & Numerology Calculators",
-      desc: isHi
-        ? "सूर्य राशि एवं मूलांक-भाग्यांक गणना"
-        : "Calculate your Surya Rashi & Vedic Numerology life path",
-      href: "/sun-sign-calculator",
-      icon: Sun,
+        ? "मूलांक एवं भाग्यांक की गणना"
+        : "Calculate your Vedic Numerology life path & destiny numbers",
+      href: "/numerology-calculator",
+      icon: Calculator,
     },
   ];
 
@@ -202,6 +194,14 @@ export const Navbar: React.FC = () => {
         : "Full Lagna chart, Navamsha, planetary degrees & Dasha periods",
       href: "/kundli-generator",
       icon: FileText,
+    },
+    {
+      label: isHi ? "अपनी राशि जानें (चन्द्र व सूर्य)" : "Know Your Rashi (Moon & Sun)",
+      desc: isHi
+        ? "वैदिक चन्द्र राशि, नक्षत्र, लग्न और पाश्चात्य सूर्य राशि की वास्तविक गणना"
+        : "Vedic Rashi, Nakshatra, Lagna & Western Sun Sign via Lahiri ephemeris",
+      href: "/know-your-rashi",
+      icon: Moon,
     },
     {
       label: isHi ? "कुंडली मिलान" : "Kundli Matching (Guna Milan)",
@@ -296,12 +296,11 @@ export const Navbar: React.FC = () => {
   const isHoroscopeActive =
     pathname?.includes("/horoscope") ||
     pathname?.startsWith("/zodiac-signs") ||
-    pathname === "/moon-sign-calculator" ||
-    pathname === "/sun-sign-calculator" ||
     pathname === "/numerology-calculator";
 
   const isKundliActive =
     pathname?.startsWith("/kundli") ||
+    pathname === "/know-your-rashi" ||
     pathname === "/love-calculator" ||
     pathname === "/flames-calculator";
 

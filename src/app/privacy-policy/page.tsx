@@ -254,26 +254,32 @@ export default function PrivacyPolicyPage() {
             </ul>
           </section>
 
-          {/* Section 5: Free Kundli Leads & Astrological Coordinates */}
+          {/* Section 5: Free Kundli & Know Your Rashi Leads */}
           <section className="bg-[#FFFDF9] p-6 rounded-2xl border border-[#E8D8C3] shadow-xs space-y-3">
             <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
-              5. Free Kundli Leads &amp; Astrological Birth Coordinates
+              5. Free Kundli &amp; Know Your Rashi Leads (Birth Coordinates &amp; Tool History)
             </h2>
             <p>
-              When you generate a Janam Kundli, Kundli Milan, or astrological report, we collect your birth details to run our high-precision astronomical ephemeris calculations:
+              When you generate a Janam Kundli (<code>/kundli-generator</code>), Kundli Milan, or use our Know Your Rashi calculator (<code>/know-your-rashi</code>), we collect your details to perform real astronomical ephemeris calculations using historical IANA timezones and Lahiri ayanamsa:
             </p>
             <ul className="list-disc pl-5 space-y-2 text-xs text-[#6E5545]">
               <li>
-                <strong>Data Collected:</strong> Name, WhatsApp telephone number, gender, date of birth, exact time of birth, and birth place coordinates (city, latitude, longitude, and timezone).
+                <strong>Data Collected:</strong> Name, phone or WhatsApp number, optional email, date of birth, time of birth (or an &quot;unknown birth time&quot; indicator), birth place coordinates (city, latitude, longitude, and IANA timezone ID), source tool (<code>KUNDLI</code> or <code>RASHI</code>), and calculated astronomical results (Rashi / Moon sign, Nakshatra, Lagna when birth time is known, and Western tropical Sun sign).
               </li>
               <li>
-                <strong>Strict Purpose Limitation:</strong> Collected solely to calculate your Nirayana planetary positions, divisional charts (D1 to D12), and Ashtakoot guna scores, and to allow Acharya Ji&apos;s desk to coordinate scheduled consultations.
+                <strong>Single Unified Lead Record:</strong> Submissions from the same phone number are consolidated into a single lead record with a tool usage history, rather than creating duplicate contact entries.
+              </li>
+              <li>
+                <strong>Strict Purpose Limitation:</strong> Collected solely to deliver accurate astronomical calculations and, with your explicit consent, to allow Acharya Ji&apos;s desk to coordinate consultations you request.
               </li>
               <li>
                 <strong>Zero Automated Marketing Guarantee:</strong> We maintain a strict prohibition against automated robocalls, blast SMS campaigns, and third-party promotional syndication.
               </li>
               <li>
-                <strong>Consent &amp; Revocation:</strong> Lead submissions record explicit user consent with timestamp. You may withdraw your consent at any time to request immediate data erasure.
+                <strong>Explicit Consent, 18+ Confirmation &amp; Withdrawal:</strong> The Know Your Rashi tool requires an unticked opt-in checkbox confirming you are 18 years or older, agree to be contacted about consultations, and understand you may withdraw consent at any time. We record the exact consent text version (<code>rashi-v1.0</code>) and timestamp. You may withdraw consent and request permanent erasure at any time via WhatsApp or email.
+              </li>
+              <li>
+                <strong>Analytics Privacy:</strong> If you separately grant analytics consent, we record only an anonymous <code>rashi_generated</code> usage event (no name, phone, email, date of birth, time, or place).
               </li>
             </ul>
           </section>

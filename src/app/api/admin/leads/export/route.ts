@@ -21,11 +21,22 @@ export async function GET(req: NextRequest) {
       );
     }
 
+    const { searchParams } = new URL(req.url);
+    const sourceParam = (searchParams.get("source") || "ALL").toUpperCase();
+    const source =
+      sourceParam === "KUNDLI" || sourceParam === "RASHI"
+        ? (sourceParam as "KUNDLI" | "RASHI")
+        : "ALL";
+    const search = searchParams.get("search") || undefined;
+    const startDate = searchParams.get("startDate") || undefined;
+    const endDate = searchParams.get("endDate") || undefined;
+
     const csvContent = await KundliLeadService.exportLeadsCsv(
-      auth.email || getOwnerEmail()
+      auth.email || getOwnerEmail(),
+      { source, search, startDate, endDate }
     );
 
-    const filename = `aapka-astro-kundli-leads-${new Date().toISOString().split("T")[0]}.csv`;
+    const filename = `aapka-astro-leads-${source.toLowerCase()}-${new Date().toISOString().split("T")[0]}.csv`;
 
     return new NextResponse(csvContent, {
       status: 200,

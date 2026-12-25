@@ -46,6 +46,11 @@ import { calculateAllDivisionalCharts } from "./divisionalCharts";
 import { calculateAshtakvarga } from "./ashtakvarga";
 import { calculateShadbala } from "./shadbala";
 import { calculateKpSystem } from "./kpSystem";
+import {
+  isValidIanaTimeZone,
+  localDateTimeToUtcMs,
+  utcMsToJulianDay,
+} from "./timezone";
 
 // Format degrees into XX° YY'
 export function formatDegrees(deg: number): string {
@@ -517,45 +522,36 @@ export function calculateKundli(params: {
   name: string;
   gender: "male" | "female" | "other";
   birthDate: string; // YYYY-MM-DD
-  birthTime: string; // HH:MM
+  birthTime: string; // HH:MM or HH:MM:SS
   birthPlace: string;
   latitude: number;
   longitude: number;
-  timezone: number; // e.g. 5.5 for IST
+  timezone: number; // e.g. 5.5 for IST (fallback when timezoneId is omitted)
+  timezoneId?: string; // IANA timezone ID (uses historical DST rules on birthDate)
 }): KundliData {
   const [yearStr, monthStr, dayStr] = params.birthDate.split("-");
-  const [hourStr, minStr] = params.birthTime.split(":");
+  const [hourStr, minStr, secStr] = params.birthTime.split(":");
 
   const year = parseInt(yearStr, 10);
   const month = parseInt(monthStr, 10);
   const day = parseInt(dayStr, 10);
   const hour = parseInt(hourStr, 10);
   const min = parseInt(minStr, 10);
+  const sec = secStr ? parseInt(secStr, 10) : 0;
 
-  // Convert local time to UTC decimal hour
-  const localDecimalHour = hour + min / 60;
-  let utcDecimalHour = localDecimalHour - params.timezone;
-  let adjustedDay = day;
-  let adjustedMonth = month;
-  let adjustedYear = year;
-
-  if (utcDecimalHour < 0) {
-    utcDecimalHour += 24;
-    adjustedDay -= 1;
-    if (adjustedDay <= 0) {
-      adjustedMonth -= 1;
-      if (adjustedMonth <= 0) {
-        adjustedMonth = 12;
-        adjustedYear -= 1;
-      }
-      adjustedDay = 28; // safe boundary
-    }
-  } else if (utcDecimalHour >= 24) {
-    utcDecimalHour -= 24;
-    adjustedDay += 1;
+  // Convert local birth date/time to exact UTC Julian Day.
+  // Uses historical IANA timezone rules when timezoneId is provided; otherwise
+  // uses exact Date.UTC arithmetic (eliminates the old month-boundary day=28 bug).
+  let jd: number;
+  let effectiveTimezone = params.timezone;
+  if (params.timezoneId && isValidIanaTimeZone(params.timezoneId)) {
+    const resolved = localDateTimeToUtcMs(year, month, day, hour, min, sec, params.timezoneId);
+    jd = utcMsToJulianDay(resolved.utcMs);
+    effectiveTimezone = resolved.offsetHours;
+  } else {
+    const utcMs = Date.UTC(year, month - 1, day, hour, min, sec) - params.timezone * 3600 * 1000;
+    jd = utcMsToJulianDay(utcMs);
   }
-
-  const jd = getJulianDay(adjustedYear, adjustedMonth, adjustedDay, utcDecimalHour);
   const ayanamsa = getLahiriAyanamsa(jd);
 
   // High-precision Geocentric Coordinates and Retrograde details
@@ -715,7 +711,7 @@ export function calculateKundli(params: {
     birthPlace: params.birthPlace,
     latitude: params.latitude,
     longitude: params.longitude,
-    timezone: params.timezone,
+    timezone: effectiveTimezone,
     ayanamsa,
     ascendant: ascendantPos,
     planets: allPlanets,

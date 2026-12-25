@@ -499,6 +499,8 @@ model AuditLog {
 
 // ------------------------------------------------------------------------------
 // 17. KundliLead (Pre-chart generation lead capture with GDPR/DPDP explicit consent)
+// Unified lead table for both Free Kundli (source="KUNDLI") and Know Your Rashi
+// (source="RASHI"). Same phone number = one row with toolHistory.
 // ------------------------------------------------------------------------------
 model KundliLead {
   id               String    @id @default(cuid())
@@ -508,11 +510,20 @@ model KundliLead {
   gender           String    @default("male") @map("gender")
   dob              DateTime  @map("dob")
   timeOfBirth      String    @map("time_of_birth")
+  timeUnknown      Boolean   @default(false) @map("time_unknown")
   placeOfBirth     String    @map("place_of_birth")
   latitude         Float?    @map("latitude")
   longitude        Float?    @map("longitude")
   timezone         Float?    @map("timezone")
+  timezoneId       String?   @map("timezone_id")
+  source           String    @default("KUNDLI") @map("source") // "KUNDLI" | "RASHI"
+  sources          String[]  @default(["KUNDLI"]) @map("sources")
   sourcePage       String    @default("/kundli-generator") @map("source_page")
+  rashi            String?   @map("rashi")
+  nakshatra        String?   @map("nakshatra")
+  lagna            String?   @map("lagna")
+  westernSunSign   String?   @map("western_sun_sign")
+  toolHistory      Json      @default("[]") @map("tool_history")
   userId           String?   @map("user_id")
   user             User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
   consentGiven     Boolean   @default(true) @map("consent_given")
@@ -526,6 +537,7 @@ model KundliLead {
 
   @@index([phone])
   @@index([email])
+  @@index([source])
   @@index([userId])
   @@index([consentTimestamp])
   @@index([createdAt])
