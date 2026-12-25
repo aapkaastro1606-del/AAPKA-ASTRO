@@ -20,7 +20,7 @@ import { DashaTimeline } from "@/components/kundli/DashaTimeline";
 import { DoshaAnalysis } from "@/components/kundli/DoshaAnalysis";
 import { calculateKundli } from "@/lib/astrology/chartCalculations";
 import { KundliData } from "@/lib/astrology/types";
-import { PhoneCall, ArrowRight } from "lucide-react";
+import { PhoneCall, ArrowRight, Moon, Sun, Compass, Sparkles, Clock } from "lucide-react";
 import { DiyaIcon } from "@/components/ui/DiyaIcon";
 import { MandalaDivider } from "@/components/ui/MandalaDivider";
 import { PLACEHOLDER_ASTROLOGER, ADMIN_CONFIGURABLE_PRICING } from "@/config/placeholderContent";
@@ -56,30 +56,6 @@ export default function HomePage() {
       {/* 2. Free Janam Kundli Lead Section */}
       <section className="border-t border-[#E8D8C3] bg-[#FFFDF9] py-16 lg:py-24 mandala-bg">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Know Your Rashi Highlight Card */}
-          <div className="mb-12 rounded-3xl border-2 border-[#E8A33D] bg-gradient-to-r from-[#FBF3E7] via-[#FFFDF9] to-[#FBF3E7] p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#7B2D26] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFE29A] font-temple">
-                <DiyaIcon size={12} />
-                <span>Free Astronomical Tool • Lahiri Ayanamsa</span>
-              </div>
-              <h2 className="font-temple text-2xl sm:text-3xl font-bold text-[#7B2D26]">
-                Know Your Rashi, Nakshatra &amp; Western Sun Sign
-              </h2>
-              <p className="text-xs sm:text-sm text-[#6E5545] leading-relaxed">
-                Find your exact Vedic Moon Sign (Chandra Rashi), Nakshatra &amp; Pada, Lagna (when birth time is known), and Western tropical Sun Sign from real planetary positions — including honest handling when birth time is unknown or near a sign change.
-              </p>
-            </div>
-            <Link
-              href="/know-your-rashi"
-              data-testid="home-know-your-rashi-card"
-              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B2D26] hover:bg-[#64221C] px-6 py-3.5 text-sm font-bold text-[#FFFDF9] shadow-md transition-all"
-            >
-              <span>Know Your Rashi Now</span>
-              <ArrowRight className="h-4 w-4 text-[#E8A33D]" />
-            </Link>
-          </div>
-
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FBF3E7] px-3.5 py-1 text-xs font-bold text-[#7B2D26] mb-3">
               <DiyaIcon size={14} />
@@ -273,7 +249,108 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Daily Vedic Panchang Alignment */}
+      {/* 2.5 Know Your Rashi Section (below Janam Kundli, above Dainik Vedic Panchang) */}
+      <section
+        id="know-your-rashi-section"
+        aria-labelledby="home-rashi-heading"
+        className="border-y border-[#E8D8C3] bg-[#FBF3E7] py-14 lg:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border-2 border-[#E8A33D] bg-gradient-to-br from-[#FFFDF9] via-[#FBF3E7] to-[#FFFDF9] p-6 sm:p-10 shadow-sm">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#E8D8C3] pb-7">
+              <div className="space-y-2.5 max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#7B2D26] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFE29A] font-temple">
+                  <DiyaIcon size={12} />
+                  <span>Free Astronomical Calculator • Lahiri Ayanamsa</span>
+                </div>
+                <h2
+                  id="home-rashi-heading"
+                  className="font-temple text-2xl sm:text-3xl lg:text-4xl font-bold text-[#7B2D26] tracking-tight"
+                >
+                  Know Your Rashi, Nakshatra &amp; Western Sun Sign
+                </h2>
+                <p className="text-xs sm:text-sm text-[#6E5545] leading-relaxed">
+                  Calculated from the real astronomical positions of the Moon and Sun at your birth using the same ephemeris and Lahiri ayanamsa as our Janam Kundli generator — with historical IANA timezone rules and honest handling when birth time is unknown or near a sign change.
+                </p>
+              </div>
+              <Link
+                href="/know-your-rashi"
+                data-testid="home-know-your-rashi-card"
+                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B2D26] hover:bg-[#64221C] px-7 py-3.5 text-sm font-bold text-[#FFFDF9] shadow-md transition-all"
+              >
+                <Moon className="h-4 w-4 text-[#E8A33D]" />
+                <span>Know Your Rashi Now</span>
+                <ArrowRight className="h-4 w-4 text-[#E8A33D]" />
+              </Link>
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFFDF9] p-4 space-y-1.5">
+                <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#7B2D26]/10 text-[#7B2D26]">
+                  <Moon className="h-4 w-4" />
+                </div>
+                <h3 className="font-temple text-sm font-bold text-[#7B2D26]">
+                  Vedic Rashi (Moon Sign)
+                </h3>
+                <p className="text-[#6E5545] leading-relaxed">
+                  Sanskrit, Hindi &amp; English names computed from the Moon&apos;s sidereal longitude.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFFDF9] p-4 space-y-1.5">
+                <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E8A33D]/20 text-[#7B2D26]">
+                  <Sparkles className="h-4 w-4 text-[#C1662F]" />
+                </div>
+                <h3 className="font-temple text-sm font-bold text-[#7B2D26]">
+                  Nakshatra &amp; Pada
+                </h3>
+                <p className="text-[#6E5545] leading-relaxed">
+                  Shows exact Nakshatra &amp; Pada — or both with the change time if birth time is unknown.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFFDF9] p-4 space-y-1.5">
+                <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#7B2D26]/10 text-[#7B2D26]">
+                  <Compass className="h-4 w-4" />
+                </div>
+                <h3 className="font-temple text-sm font-bold text-[#7B2D26]">
+                  Lagna (Ascendant)
+                </h3>
+                <p className="text-[#6E5545] leading-relaxed">
+                  Displayed only when exact birth time is known, with boundary warnings if close to a change.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFFDF9] p-4 space-y-1.5">
+                <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+                  <Sun className="h-4 w-4 text-amber-600" />
+                </div>
+                <h3 className="font-temple text-sm font-bold text-[#3B2A1E]">
+                  Western Sun Sign
+                </h3>
+                <p className="text-[#6E5545] leading-relaxed">
+                  Clearly labelled tropical system from the Sun&apos;s actual position — not fixed date ranges.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#6E5545]">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-[#C1662F]" />
+                <span>English &amp; Hindi • Historical DST &amp; Timezone Rules • Unknown Birth Time Supported</span>
+              </span>
+              <Link
+                href="/know-your-rashi"
+                className="font-bold text-[#7B2D26] hover:text-[#C1662F] underline underline-offset-4"
+              >
+                Open /know-your-rashi &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Daily Vedic Panchang Alignment */}
       <PanchangWidget />
 
       {/* 3. Offerings Grid */}
