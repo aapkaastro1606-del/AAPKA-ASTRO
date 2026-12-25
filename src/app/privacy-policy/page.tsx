@@ -60,6 +60,10 @@ export default function PrivacyPolicyPage() {
               <Lock className="h-3.5 w-3.5" />
               Data Protection &amp; Confidentiality
             </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F7F2] border border-[#6B8E5A]/50 text-[#2A4720] text-xs font-bold uppercase tracking-wider">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#6B8E5A]" />
+              Approved by Acharya Niraj Kumar
+            </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider">
               <AlertCircle className="h-3.5 w-3.5 text-amber-700" />
               Pending Lawyer Review
@@ -69,17 +73,17 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-xs text-[#6E5545] mt-2">
-            Effective Date: March 2026 &bull; Status: Draft Version Pending Formal Legal Counsel Review &bull; Committed to 100% Confidentiality &amp; Zero Commercial Data Monetization
+            Effective Date: March 2026 &bull; Reviewed &amp; Approved by Acharya Niraj Kumar: 25 December 2026 &bull; Pending Formal Legal Counsel Review &bull; Committed to 100% Confidentiality &amp; Zero Commercial Data Monetization
           </p>
         </header>
 
-        {/* Legal Advisory Notice */}
+        {/* Review Status Notice */}
         <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start gap-3">
           <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <strong className="block font-bold">Pending Lawyer Review Notice:</strong>
+            <strong className="block font-bold">Owner Approved &bull; Pending Lawyer Review Notice:</strong>
             <p className="text-[#6E5545]">
-              This policy document outlines the architectural data flows, storage practices, and third-party data processors utilized by Aapka Astro (www.aapkaastro.com). This document is marked as <strong>Pending Lawyer Review</strong> while undergoing final regulatory sign-off in accordance with the Digital Personal Data Protection Act (DPDPA), 2023, and applicable Indian IT laws.
+              This policy document has been reviewed and approved by <strong>Acharya Niraj Kumar</strong> (25 December 2026) and outlines the architectural data flows, storage practices, and third-party data processors utilized by Aapka Astro (www.aapkaastro.com), including the Know Your Rashi tool. Formal external sign-off remains marked as <strong>Pending Lawyer Review</strong> for compliance with the Digital Personal Data Protection Act (DPDPA), 2023, and applicable Indian IT laws.
             </p>
           </div>
         </div>
