@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ClerkProvider as RealClerkProvider,
   UserButton as RealUserButton,
@@ -34,6 +35,11 @@ export const AstroClerkProvider: React.FC<{
   signUpFallbackRedirectUrl?: string;
   appearance?: any;
 }> = (props) => {
+  const pathname = usePathname();
+  // Corporate & Industrial Vastu requires no login — skip loading Clerk browser SDK on that route only
+  if (pathname?.startsWith("/corporate-industrial-vastu-consultancy")) {
+    return <>{props.children}</>;
+  }
   return (
     <RealClerkProvider {...props}>
       <ClerkRoleBridge>{props.children}</ClerkRoleBridge>

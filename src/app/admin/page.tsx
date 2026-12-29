@@ -48,10 +48,22 @@ export default async function AdminHomePage() {
     console.error("AdminHome error counting pending sessions:", err);
   }
 
-  // 2. Fetch unanswered chatbot questions count & leads count (Owner only)
+  // 2. Fetch unanswered chatbot questions count, leads count (Owner only), & corporate enquiries count
   let unansweredChatCount = 0;
   let leadsCount = 0;
   let rashiLeadsCount = 0;
+  let corporateNewCount = 0;
+  if (auth.isOwner || auth.permissions.includes("corporate")) {
+    try {
+      if (prisma && prisma.corporateVastuEnquiry) {
+        corporateNewCount = await prisma.corporateVastuEnquiry.count({
+          where: { status: "NEW" },
+        });
+      }
+    } catch (err) {
+      console.error("AdminHome error counting corporate enquiries:", err);
+    }
+  }
   if (auth.isOwner) {
     try {
       if (prisma && prisma.unansweredQuestion) {
@@ -112,6 +124,7 @@ export default async function AdminHomePage() {
       unansweredChatCount={unansweredChatCount}
       leadsCount={leadsCount}
       rashiLeadsCount={rashiLeadsCount}
+      corporateNewCount={corporateNewCount}
       recentActivity={recentActivity}
     />
   );

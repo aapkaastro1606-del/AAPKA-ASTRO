@@ -35,6 +35,107 @@ type DropdownKey = "horoscope" | "kundli" | "panchang" | "content" | null;
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
+  if (pathname?.startsWith("/corporate-industrial-vastu-consultancy")) {
+    return <CorporateNavbar />;
+  }
+  return <MainSiteNavbar />;
+};
+
+const CorporateNavbar: React.FC = () => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { language, setLanguage } = useLanguage();
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/services", label: "Services" },
+    { href: "/corporate-industrial-vastu-consultancy", label: "Corporate Vastu", active: true },
+    { href: "/about", label: "About Us" },
+    { href: "/contact", label: "Contact Us" },
+  ];
+  return (
+    <header className="sticky top-0 z-40 border-b border-[#E8D8C3] bg-[#FFFDF9]/95 backdrop-blur-md shadow-[0_2px_10px_rgba(59,42,30,0.05)]">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 gap-2">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <img
+            src="/images/corporate/logo-nav.png"
+            alt="Aapka Astro - Aligning Your Destiny"
+            width={92}
+            height={120}
+            className="h-8 sm:h-10 w-auto object-contain shrink-0"
+          />
+          <div className="hidden sm:flex flex-col leading-tight">
+            <span className="text-xs font-bold text-[#0B1B32] tracking-wide">AapkaAstro</span>
+            <span className="text-[11px] text-[#526074]">Corporate Vastu Advisory</span>
+          </div>
+        </Link>
+
+        <nav aria-label="Main Navigation" className="hidden xl:flex items-center gap-5 shrink-0">
+          {navLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`text-sm py-1.5 border-b-2 transition-colors whitespace-nowrap ${
+                l.active
+                  ? "border-[#0B1B32] font-semibold text-[#0B1B32]"
+                  : "border-transparent font-medium text-[#4A3525] hover:text-[#0B1B32]"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => setLanguage(language === "en" ? "hi" : "en")}
+            className="inline-flex items-center gap-1 rounded-full border border-[#E8D8C3] bg-[#FBF3E7] px-2.5 py-1 text-[11px] font-bold text-[#0B1B32] cursor-pointer whitespace-nowrap"
+            title="Switch Language (English / हिन्दी)"
+          >
+            <Globe className="h-3 w-3 text-[#7D5F24] shrink-0" aria-hidden="true" />
+            <span className="font-hindi leading-none">{language === "en" ? "हिन्दी" : "EN"}</span>
+          </button>
+          <a
+            href="#corporate-enquiry-form"
+            data-testid="primary-consult-cta"
+            className="inline-flex items-center rounded-sm bg-[#0B1B32] hover:bg-[#162E52] text-[#FAF8F4] border border-[#C5A059] px-3 sm:px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0"
+          >
+            <span className="sm:hidden">Enquire</span>
+            <span className="hidden sm:inline">Schedule Consultation</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle Menu"
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#D8CEBC] bg-[#FAF8F4] text-[#0B1B32] xl:hidden cursor-pointer shrink-0"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {mobileMenuOpen && (
+        <div className="border-t border-[#D8CEBC] bg-[#FAF8F4] px-4 py-3 xl:hidden space-y-2 shadow-lg">
+          {navLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block rounded-sm px-3.5 py-2.5 text-sm font-semibold ${
+                l.active ? "bg-[#0B1B32] text-[#FAF8F4]" : "text-[#0B1B32] hover:bg-white"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </header>
+  );
+};
+
+const MainSiteNavbar: React.FC = () => {
+  const pathname = usePathname();
   const { language, setLanguage, t } = useLanguage();
   const { isAstrologer } = useCurrentUserRole();
   const { isLoaded, isSignedIn, user } = useUser();
@@ -127,6 +228,9 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     setMounted(true);
+    if (pathname?.startsWith("/corporate-industrial-vastu-consultancy")) {
+      return;
+    }
     syncState();
     window.addEventListener("astro_state_changed", syncState);
     const interval = setInterval(syncState, 10000);
@@ -134,7 +238,7 @@ export const Navbar: React.FC = () => {
       window.removeEventListener("astro_state_changed", syncState);
       clearInterval(interval);
     };
-  }, []);
+  }, [pathname]);
 
   // Close dropdowns when navigating
   useEffect(() => {
@@ -308,6 +412,9 @@ export const Navbar: React.FC = () => {
     pathname?.includes("/panchang") || pathname?.startsWith("/festivals");
 
   const isServicesActive = pathname?.startsWith("/services");
+  const isCorporateVastuPage = Boolean(
+    pathname?.startsWith("/corporate-industrial-vastu-consultancy")
+  );
   const isAboutActive = pathname === "/about" || pathname === "/about-us";
   const isContactActive = pathname === "/contact" || pathname === "/contact-us";
 
@@ -406,7 +513,8 @@ export const Navbar: React.FC = () => {
         ref={navRef}
         className="sticky top-0 z-40 border-b border-[#E8D8C3] bg-[#FFFDF9]/95 backdrop-blur-md shadow-[0_2px_10px_rgba(59,42,30,0.05)]"
       >
-        {/* Slim Offer-Only Utility Strip (Flat-Fee Pay-Per-Booking Consultation Offer) */}
+        {/* Slim Offer-Only Utility Strip (Hidden on Corporate & Industrial Vastu page) */}
+        {!isCorporateVastuPage && (
         <div className="bg-[#7B2D26] px-3 py-1 text-center text-[10px] sm:text-[11px] font-medium text-[#FBF3E7]">
           <Link
             href="/consult"
@@ -429,14 +537,17 @@ export const Navbar: React.FC = () => {
             <span className="font-bold text-[#E8A33D] shrink-0">&rarr;</span>
           </Link>
         </div>
+        )}
 
         <div className="mx-auto flex max-w-7xl items-center justify-between px-2 sm:px-4 lg:px-6 2xl:px-8 py-2.5 sm:py-3 gap-1.5 sm:gap-2.5 2xl:gap-4">
           {/* 1. Left: Brand Identity + Single Compact "Online" Indicator (Shown Once) */}
           <div className="flex items-center shrink-0 min-w-0">
             <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
               <img
-                src="/images/logo.png"
+                src={isCorporateVastuPage ? "/images/corporate/logo-nav.png" : "/images/logo.png"}
                 alt="Aapka Astro - Aligning Your Destiny"
+                width={isCorporateVastuPage ? 92 : undefined}
+                height={isCorporateVastuPage ? 120 : undefined}
                 className="h-8 sm:h-10 w-auto max-w-[140px] sm:max-w-[170px] object-contain shrink-0 group-hover:scale-[1.02] transition-transform"
               />
               <div className="flex flex-col gap-0.5 min-w-0">
@@ -499,7 +610,7 @@ export const Navbar: React.FC = () => {
           {/* 2. Center: Primary Top-Level Navigation Items (Collapsed into Hamburger below xl/1280px) */}
           <nav
             aria-label="Main Navigation"
-            className="hidden xl:flex items-center gap-2.5 2xl:gap-5 shrink-0"
+            className="hidden xl:flex items-center gap-2 2xl:gap-4 shrink-0"
           >
             {/* Group 1: Horoscope (Dropdown) */}
             {renderDesktopDropdown(
@@ -535,6 +646,18 @@ export const Navbar: React.FC = () => {
               }`}
             >
               {isHi ? "सेवाएँ" : "Services"}
+            </Link>
+
+            {/* Direct Link: Corporate Vastu */}
+            <Link
+              href="/corporate-industrial-vastu-consultancy"
+              className={`text-xs 2xl:text-sm py-1.5 border-b-2 transition-colors whitespace-nowrap ${
+                isCorporateVastuPage
+                  ? "border-[#0B1B32] font-semibold text-[#0B1B32]"
+                  : "border-transparent font-medium text-[#4A3525] hover:text-[#7B2D26]"
+              }`}
+            >
+              Corporate Vastu
             </Link>
 
             {/* Direct Link: About Us */}
@@ -637,8 +760,17 @@ export const Navbar: React.FC = () => {
               </Link>
             )}
 
-            {/* CONSULT — Always Visible in Both Desktop and Collapsed Mobile State (Never Buried in Hamburger) */}
-            {status !== "OFFLINE" ? (
+            {/* CONSULT — Always Visible in Both Desktop and Collapsed Mobile State (No ₹ price on Corporate Vastu page) */}
+            {isCorporateVastuPage ? (
+              <a
+                href="#corporate-enquiry-form"
+                data-testid="primary-consult-cta"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[#0B1B32] hover:bg-[#162E52] text-[#FAF8F4] border border-[#C5A059] px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold tracking-wide transition-colors whitespace-nowrap shrink-0"
+              >
+                <span className="sm:hidden">Enquire</span>
+                <span className="hidden sm:inline">Schedule Consultation</span>
+              </a>
+            ) : status !== "OFFLINE" ? (
               <Link
                 href="/consult"
                 data-testid="primary-consult-cta"
@@ -795,6 +927,20 @@ export const Navbar: React.FC = () => {
             >
               <span>{isHi ? "वैदिक सेवाएँ एवं पूजा" : "Services (Puja, Vastu & Remedies)"}</span>
               <span className="text-[#7B2D26] font-bold">&rarr;</span>
+            </Link>
+
+            {/* Direct Link — Corporate Vastu */}
+            <Link
+              href="/corporate-industrial-vastu-consultancy"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-xs font-bold transition-colors ${
+                isCorporateVastuPage
+                  ? "border-[#0B1B32] bg-[#0B1B32] text-[#FAF8F4]"
+                  : "border-[#C5A059]/60 bg-[#0B1B32]/5 text-[#0B1B32] hover:bg-[#0B1B32]/10"
+              }`}
+            >
+              <span>Corporate Vastu</span>
+              <span className={isCorporateVastuPage ? "text-[#C5A059]" : "text-[#0B1B32]"}>&rarr;</span>
             </Link>
 
             {/* Direct Link — About Us */}

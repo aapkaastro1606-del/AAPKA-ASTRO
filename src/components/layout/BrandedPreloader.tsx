@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export const PRELOADER_SESSION_KEY = "aapka_preloader_session_seen";
 export const PRELOADER_MIN_DISPLAY_MS = 1400;
@@ -30,9 +31,17 @@ declare global {
  *    and inner Sri Yantra ring (`1.35s`) each complete at least one full cycle inside the `1400ms` window.
  */
 export const BrandedPreloader: React.FC = () => {
+  const pathname = usePathname();
+  const isCorporateVastu = Boolean(
+    pathname?.startsWith("/corporate-industrial-vastu-consultancy")
+  );
   const [phase, setPhase] = useState<"active" | "fading" | "hidden">("active");
 
   useEffect(() => {
+    if (isCorporateVastu) {
+      setPhase("hidden");
+      return;
+    }
     let cancelled = false;
     let unmountTimer: number | undefined;
 
@@ -82,9 +91,9 @@ export const BrandedPreloader: React.FC = () => {
       cancelled = true;
       if (unmountTimer) window.clearTimeout(unmountTimer);
     };
-  }, []);
+  }, [isCorporateVastu]);
 
-  if (phase === "hidden") {
+  if (isCorporateVastu || phase === "hidden") {
     return null;
   }
 

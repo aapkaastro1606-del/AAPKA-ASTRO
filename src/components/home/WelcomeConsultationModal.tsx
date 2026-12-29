@@ -33,7 +33,8 @@ export function isRouteExcludedFromWelcomeModal(pathname: string | null): boolea
     normalized.startsWith("/consult") ||
     normalized.startsWith("/login") ||
     normalized.startsWith("/signup") ||
-    normalized.startsWith("/sso-callback")
+    normalized.startsWith("/sso-callback") ||
+    normalized.startsWith("/corporate-industrial-vastu-consultancy")
   );
 }
 

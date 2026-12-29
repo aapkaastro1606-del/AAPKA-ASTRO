@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="Modern corporate headquarters architectural line drawing with directional orientation grid">
+  <defs>
+    <linearGradient id="navyBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A182E"/>
+      <stop offset="100%" stop-color="#132A4A"/>
+    </linearGradient>
+    <pattern id="bpGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#C5A059" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="560" fill="url(#navyBg)"/>
+  <rect width="800" height="560" fill="url(#bpGrid)"/>
+
+  <!-- Subtle architectural orientation arcs -->
+  <circle cx="400" cy="300" r="210" fill="none" stroke="#C5A059" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 6"/>
+  <circle cx="400" cy="300" r="155" fill="none" stroke="#C5A059" stroke-opacity="0.12" stroke-width="1"/>
+  <line x1="400" y1="45" x2="400" y2="515" stroke="#C5A059" stroke-opacity="0.20" stroke-width="1"/>
+  <line x1="120" y1="300" x2="680" y2="300" stroke="#C5A059" stroke-opacity="0.20" stroke-width="1"/>
+
+  <!-- Cardinal markers -->
+  <text x="400" y="36" fill="#C5A059" font-family="Georgia, serif" font-size="12" letter-spacing="3" text-anchor="middle" opacity="0.85">N</text>
+  <text x="400" y="534" fill="#C5A059" font-family="Georgia, serif" font-size="12" letter-spacing="3" text-anchor="middle" opacity="0.65">S</text>
+  <text x="694" y="304" fill="#C5A059" font-family="Georgia, serif" font-size="12" letter-spacing="3" text-anchor="start" opacity="0.85">E</text>
+  <text x="106" y="304" fill="#C5A059" font-family="Georgia, serif" font-size="12" letter-spacing="3" text-anchor="end" opacity="0.65">W</text>
+
+  <!-- Modern glass tower 1 (main corporate HQ) -->
+  <polygon points="310,420 310,155 430,115 430,420" fill="#102542" stroke="#C5A059" stroke-width="1.6"/>
+  <polygon points="430,420 430,115 510,150 510,420" fill="#0B1B32" stroke="#C5A059" stroke-width="1.4" stroke-opacity="0.85"/>
+  <!-- Horizontal floor plates -->
+  <g stroke="#C5A059" stroke-opacity="0.45" stroke-width="1">
+    <line x1="310" y1="190" x2="430" y2="154"/>
+    <line x1="310" y1="225" x2="430" y2="192"/>
+    <line x1="310" y1="260" x2="430" y2="230"/>
+    <line x1="310" y1="295" x2="430" y2="268"/>
+    <line x1="310" y1="330" x2="430" y2="306"/>
+    <line x1="310" y1="365" x2="430" y2="344"/>
+    <line x1="310" y1="400" x2="430" y2="382"/>
+    <line x1="430" y1="154" x2="510" y2="184"/>
+    <line x1="430" y1="192" x2="510" y2="218"/>
+    <line x1="430" y1="230" x2="510" y2="252"/>
+    <line x1="430" y1="268" x2="510" y2="286"/>
+    <line x1="430" y1="306" x2="510" y2="320"/>
+    <line x1="430" y1="344" x2="510" y2="354"/>
+    <line x1="430" y1="382" x2="510" y2="388"/>
+  </g>
+  <!-- Vertical mullions -->
+  <g stroke="#FAF8F4" stroke-opacity="0.22" stroke-width="0.9">
+    <line x1="340" y1="416" x2="340" y2="145"/>
+    <line x1="370" y1="418" x2="370" y2="135"/>
+    <line x1="400" y1="419" x2="400" y2="125"/>
+    <line x1="460" y1="420" x2="460" y2="128"/>
+    <line x1="485" y1="420" x2="485" y2="139"/>
+  </g>
+
+  <!-- Modern campus wing (left) -->
+  <polygon points="185,420 185,295 310,275 310,420" fill="#0E213B" stroke="#C5A059" stroke-width="1.3" stroke-opacity="0.9"/>
+  <g stroke="#C5A059" stroke-opacity="0.35" stroke-width="0.9">
+    <line x1="185" y1="325" x2="310" y2="309"/>
+    <line x1="185" y1="355" x2="310" y2="343"/>
+    <line x1="185" y1="385" x2="310" y2="377"/>
+    <line x1="225" y1="420" x2="225" y2="289"/>
+    <line x1="268" y1="420" x2="268" y2="282"/>
+  </g>
+
+  <!-- Industrial annex (right) -->
+  <polygon points="510,420 510,320 620,320 620,420" fill="#0D1E36" stroke="#C5A059" stroke-width="1.3" stroke-opacity="0.85"/>
+  <polyline points="510,320 538,298 538,320 566,298 566,320 594,298 594,320 620,320" fill="none" stroke="#C5A059" stroke-width="1.2" stroke-opacity="0.85"/>
+  <rect x="536" y="370" width="26" height="50" fill="none" stroke="#FAF8F4" stroke-opacity="0.35" stroke-width="1"/>
+  <rect x="578" y="370" width="26" height="50" fill="none" stroke="#FAF8F4" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Ground datum line -->
+  <line x1="90" y1="420" x2="710" y2="420" stroke="#C5A059" stroke-width="1.8"/>
+  <line x1="140" y1="432" x2="660" y2="432" stroke="#C5A059" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Architectural corner ticks -->
+  <g stroke="#C5A059" stroke-width="1.2" fill="none" stroke-opacity="0.7">
+    <path d="M 28 52 L 28 28 L 52 28"/>
+    <path d="M 748 28 L 772 28 L 772 52"/>
+    <path d="M 28 508 L 28 532 L 52 532"/>
+    <path d="M 748 532 L 772 532 L 772 508"/>
+  </g>
+</svg>

@@ -54,7 +54,8 @@ export type StaffSection =
   | "bookings"
   | "leads"
   | "content"
-  | "knowledge";
+  | "knowledge"
+  | "corporate";
 
 export type AccessLevel = "VIEW" | "MANAGE";
 
@@ -139,6 +140,14 @@ export const MASTER_SECTIONS: readonly StaffSectionMeta[] = [
     name: "Content Studio",
     path: "/admin/content",
     description: "Edit FAQs, contact details, social links, hero announcements, and seeker testimonials without coding.",
+    area: "CONTENT_AND_EDITORIAL",
+    ownerOnly: false,
+  },
+  {
+    id: "corporate",
+    name: "Corporate Vastu",
+    path: "/admin/corporate-vastu",
+    description: "Manage Corporate & Industrial Vastu enquiries, statuses, private notes, CSV export, and page content.",
     area: "CONTENT_AND_EDITORIAL",
     ownerOnly: false,
   },
@@ -549,11 +558,27 @@ export function canAccessRoute(
     };
   }
 
+  if (normPath.startsWith("/admin/corporate-vastu")) {
+    const allowed = canAccessSection(auth, "corporate", "VIEW");
+    return {
+      allowed,
+      isForbidden: !allowed,
+      sectionTitle: "Corporate & Industrial Vastu",
+      reason: allowed
+        ? undefined
+        : "You don't have access to this section. Your account requires the 'corporate' permission.",
+      returnUrl: fallback.returnUrl,
+      returnLabel: fallback.returnLabel,
+    };
+  }
+
   // Base /admin hub check
   if (normPath === "/admin" || normPath === "/admin/") {
-    // Owner or staff with content/knowledge permissions can view admin hub
+    // Owner or staff with content/knowledge/corporate permissions can view admin hub
     const hasAdminSection =
-      canAccessSection(auth, "content", "VIEW") || canAccessSection(auth, "knowledge", "VIEW");
+      canAccessSection(auth, "content", "VIEW") ||
+      canAccessSection(auth, "knowledge", "VIEW") ||
+      canAccessSection(auth, "corporate", "VIEW");
     const allowed = Boolean(auth?.isOwner || hasAdminSection);
     return {
       allowed,
@@ -676,6 +701,18 @@ export function canAccessApiRoute(
       allowed: false,
       status: 403,
       message: `Forbidden: '${requiredLevel}' permission for 'reels' is required.`,
+    };
+  }
+
+  if (normPath.startsWith("/api/admin/corporate-vastu")) {
+    const requiredLevel = isManage ? "MANAGE" : "VIEW";
+    if (canAccessSection(auth, "corporate", requiredLevel)) {
+      return { allowed: true, status: 200 };
+    }
+    return {
+      allowed: false,
+      status: 403,
+      message: `Forbidden: '${requiredLevel}' permission for 'corporate' is required.`,
     };
   }
 

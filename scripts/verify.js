@@ -101,6 +101,7 @@ async function runSmokeTests() {
       { path: "/services", desc: "Services Directory" },
       { path: "/consult", desc: "Consultation Booking Desk" },
       { path: "/know-your-rashi", desc: "Know Your Rashi Calculator" },
+      { path: "/corporate-industrial-vastu-consultancy", desc: "Corporate & Industrial Vastu Consultancy" },
       { path: "/contact", desc: "Contact Page" },
       { path: "/privacy-policy", desc: "Privacy Policy" },
       { path: "/terms", desc: "Terms & Conditions" },
@@ -147,22 +148,24 @@ async function runSmokeTests() {
       }
     }
 
-    // 3. Verify /admin redirects when logged out
-    try {
-      const adminRes = await fetch(`${BASE_URL}/admin`, { redirect: "manual" });
-      const status = adminRes.status;
-      const location = adminRes.headers.get("location") || "";
-      const isRedirect = (status >= 300 && status <= 308) || status === 401;
+    // 3. Verify /admin and /admin/corporate-vastu redirect when logged out
+    for (const protectedPath of ["/admin", "/admin/corporate-vastu"]) {
+      try {
+        const adminRes = await fetch(`${BASE_URL}${protectedPath}`, { redirect: "manual" });
+        const status = adminRes.status;
+        const location = adminRes.headers.get("location") || "";
+        const isRedirect = (status >= 300 && status <= 308) || status === 401;
 
-      if (isRedirect && (location.includes("/login") || location.includes("/account") || status === 401)) {
-        console.log(`  ✔ [REDIRECT] /admin redirects when unauthenticated (Status: ${status}, Location: ${location || "N/A"})`);
-      } else {
-        console.error(`  ❌ [FAIL] /admin did NOT redirect when unauthenticated! Status: ${status}, Location: ${location}`);
+        if (isRedirect && (location.includes("/login") || location.includes("/account") || status === 401)) {
+          console.log(`  ✔ [REDIRECT] ${protectedPath} redirects when unauthenticated (Status: ${status}, Location: ${location || "N/A"})`);
+        } else {
+          console.error(`  ❌ [FAIL] ${protectedPath} did NOT redirect when unauthenticated! Status: ${status}, Location: ${location}`);
+          failures++;
+        }
+      } catch (err) {
+        console.error(`  ❌ [ERROR] ${protectedPath} redirect check error:`, err?.message || err);
         failures++;
       }
-    } catch (err) {
-      console.error(`  ❌ [ERROR] /admin redirect check error:`, err?.message || err);
-      failures++;
     }
 
     // 3. Verify /api/health is healthy

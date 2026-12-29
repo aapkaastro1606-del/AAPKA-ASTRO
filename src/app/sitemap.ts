@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/kundli-generator",
     "/kundli-matching",
     "/know-your-rashi",
+    "/corporate-industrial-vastu-consultancy",
     "/love-calculator",
     "/flames-calculator",
     "/numerology-calculator",

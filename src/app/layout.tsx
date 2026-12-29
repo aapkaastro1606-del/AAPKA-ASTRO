@@ -27,6 +27,7 @@ const notoSerifDevanagari = Noto_Serif_Devanagari({
   variable: "--font-devanagari",
   subsets: ["devanagari"],
   display: "swap",
+  preload: false,
   weight: ["400", "600", "700", "900"],
 });
 
