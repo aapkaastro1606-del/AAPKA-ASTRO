@@ -28,6 +28,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const saved = localStorage.getItem("aapka_astro_lang");
       if (saved === "en" || saved === "hi") {
         setLanguageState(saved);
+        document.documentElement.lang = saved;
       }
     } catch {
       // Ignore localStorage access issues

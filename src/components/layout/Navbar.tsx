@@ -447,8 +447,8 @@ const MainSiteNavbar: React.FC = () => {
           type="button"
           onClick={() => setOpenDropdown(isOpen ? null : key)}
           aria-expanded={isOpen}
-          className={`flex items-center gap-0.5 xl:gap-1 py-1.5 border-b-2 transition-colors cursor-pointer ${
-            isSecondary ? "text-xs 2xl:text-[13px]" : "text-xs 2xl:text-sm"
+          className={`flex items-center gap-0.5 xl:gap-1 py-1.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+            isSecondary ? "text-xs 2xl:text-[13px]" : "text-xs 2xl:text-[13px]"
           } ${
             isActive || isOpen
               ? "border-[#7B2D26] font-semibold text-[#7B2D26]"
@@ -539,7 +539,7 @@ const MainSiteNavbar: React.FC = () => {
         </div>
         )}
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-2 sm:px-4 lg:px-6 2xl:px-8 py-2.5 sm:py-3 gap-1.5 sm:gap-2.5 2xl:gap-4">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between px-2.5 sm:px-4 lg:px-6 2xl:px-8 py-2.5 sm:py-3 gap-2 sm:gap-3 2xl:gap-4">
           {/* 1. Left: Brand Identity + Single Compact "Online" Indicator (Shown Once) */}
           <div className="flex items-center shrink-0 min-w-0">
             <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
@@ -600,8 +600,8 @@ const MainSiteNavbar: React.FC = () => {
                       : "Offline"}
                   </span>
                 </span>
-                <div className="hidden sm:block text-[11px] text-[#6E5545] font-medium tracking-wide truncate">
-                  Niraj Kumar &bull; Jyotish Acharya &amp; Vastu
+                <div className="hidden sm:block max-w-[145px] min-[1400px]:max-w-none text-[10px] min-[1400px]:text-[11px] text-[#6E5545] font-medium tracking-wide truncate">
+                  {isHi ? "नीरज कुमार • ज्योतिष आचार्य एवं वास्तु" : "Niraj Kumar • Jyotish Acharya & Vastu"}
                 </div>
               </div>
             </Link>
@@ -610,7 +610,11 @@ const MainSiteNavbar: React.FC = () => {
           {/* 2. Center: Primary Top-Level Navigation Items (Collapsed into Hamburger below xl/1280px) */}
           <nav
             aria-label="Main Navigation"
-            className="hidden xl:flex items-center gap-2 2xl:gap-4 shrink-0"
+            className={`hidden xl:flex items-center shrink-0 ${
+              isHi
+                ? "gap-3 min-[1340px]:gap-4 min-[1440px]:gap-5"
+                : "gap-2.5 min-[1360px]:gap-3.5 min-[1440px]:gap-4 2xl:gap-4"
+            }`}
           >
             {/* Group 1: Horoscope (Dropdown) */}
             {renderDesktopDropdown(
@@ -639,7 +643,7 @@ const MainSiteNavbar: React.FC = () => {
             {/* Group 4: Services (Direct Link) */}
             <Link
               href="/services"
-              className={`text-xs 2xl:text-sm py-1.5 border-b-2 transition-colors whitespace-nowrap ${
+              className={`text-xs 2xl:text-[13px] py-1.5 border-b-2 transition-colors whitespace-nowrap ${
                 isServicesActive
                   ? "border-[#7B2D26] font-semibold text-[#7B2D26]"
                   : "border-transparent font-medium text-[#4A3525] hover:text-[#7B2D26]"
@@ -651,10 +655,10 @@ const MainSiteNavbar: React.FC = () => {
             {/* Direct Link: Corporate Vastu */}
             <Link
               href="/corporate-industrial-vastu-consultancy"
-              className={`text-xs 2xl:text-sm py-1.5 border-b-2 transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] 2xl:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 isCorporateVastuPage
-                  ? "border-[#0B1B32] font-semibold text-[#0B1B32]"
-                  : "border-transparent font-medium text-[#4A3525] hover:text-[#7B2D26]"
+                  ? "border-[#0B1B32] bg-[#0B1B32] text-[#FAF8F4]"
+                  : "border-[#C5A059]/80 bg-[#0B1B32]/5 text-[#0B1B32] hover:bg-[#0B1B32] hover:text-[#FAF8F4] hover:border-[#0B1B32]"
               }`}
             >
               Corporate Vastu
@@ -663,7 +667,7 @@ const MainSiteNavbar: React.FC = () => {
             {/* Direct Link: About Us */}
             <Link
               href="/about"
-              className={`text-xs 2xl:text-sm py-1.5 border-b-2 transition-colors whitespace-nowrap ${
+              className={`text-xs 2xl:text-[13px] py-1.5 border-b-2 transition-colors whitespace-nowrap ${
                 isAboutActive
                   ? "border-[#7B2D26] font-semibold text-[#7B2D26]"
                   : "border-transparent font-medium text-[#4A3525] hover:text-[#7B2D26]"
@@ -675,7 +679,7 @@ const MainSiteNavbar: React.FC = () => {
             {/* Direct Link: Contact Us */}
             <Link
               href="/contact"
-              className={`text-xs 2xl:text-sm py-1.5 border-b-2 transition-colors whitespace-nowrap ${
+              className={`text-xs 2xl:text-[13px] py-1.5 border-b-2 transition-colors whitespace-nowrap ${
                 isContactActive
                   ? "border-[#7B2D26] font-semibold text-[#7B2D26]"
                   : "border-transparent font-medium text-[#4A3525] hover:text-[#7B2D26]"
@@ -685,7 +689,7 @@ const MainSiteNavbar: React.FC = () => {
             </Link>
 
             {/* Subtle vertical divider before lightweight Content dropdown */}
-            <span className="h-3.5 w-px bg-[#E8D8C3]" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-[#E8D8C3] mx-0.5 shrink-0" aria-hidden="true" />
 
             {/* Group 5: Content (Collapsed Blog, Reels, Vastu & Gemstones — Lightweight Secondary Dropdown) */}
             {renderDesktopDropdown(
@@ -774,7 +778,7 @@ const MainSiteNavbar: React.FC = () => {
               <Link
                 href="/consult"
                 data-testid="primary-consult-cta"
-                className="inline-flex items-center gap-1 sm:gap-1.5 2xl:gap-2 rounded-xl bg-[#7B2D26] hover:bg-[#5E201A] text-[#FFFDF9] border-2 border-[#E8A33D] px-2 sm:px-3 2xl:px-4 py-1.5 sm:py-2 text-xs 2xl:text-sm font-extrabold tracking-wide shadow-[0_4px_14px_rgba(123,45,38,0.28)] hover:shadow-[0_6px_18px_rgba(123,45,38,0.38)] transition-all whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 sm:gap-1.5 2xl:gap-2 rounded-xl bg-[#7B2D26] hover:bg-[#5E201A] text-[#FFFDF9] border-2 border-[#E8A33D] px-2 sm:px-3 2xl:px-3.5 py-1.5 sm:py-2 text-xs 2xl:text-[13px] font-extrabold tracking-wide shadow-[0_4px_14px_rgba(123,45,38,0.28)] hover:shadow-[0_6px_18px_rgba(123,45,38,0.38)] transition-all whitespace-nowrap shrink-0"
               >
                 <PhoneCall className="h-3.5 w-3.5 2xl:h-4 2xl:w-4 text-[#E8A33D] shrink-0" />
                 {isEligibleForDiscount ? (
@@ -784,7 +788,14 @@ const MainSiteNavbar: React.FC = () => {
                       <span>₹1,051</span>
                     </span>
                     <span className="hidden sm:inline">
-                      {isHi ? "परामर्श " : "Book Consultation "}
+                      {isHi ? (
+                        "परामर्श "
+                      ) : (
+                        <>
+                          <span className="hidden min-[1400px]:inline">Book Consultation </span>
+                          <span className="min-[1400px]:hidden">Consult </span>
+                        </>
+                      )}
                       <span className="line-through text-red-200 font-bold decoration-red-300 mr-1">₹2,100</span>
                       <span className="text-[#FFE29A]">➔ ₹1,051</span>
                     </span>
@@ -805,7 +816,7 @@ const MainSiteNavbar: React.FC = () => {
                 type="button"
                 data-testid="primary-consult-cta"
                 onClick={() => setCallbackModalOpen(true)}
-                className="inline-flex items-center gap-1 sm:gap-1.5 2xl:gap-2 rounded-xl bg-[#7B2D26] hover:bg-[#5E201A] text-[#FFFDF9] border-2 border-[#E8A33D] px-2 sm:px-3 2xl:px-4 py-1.5 sm:py-2 text-xs 2xl:text-sm font-extrabold tracking-wide shadow-[0_4px_14px_rgba(123,45,38,0.28)] transition-all cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 sm:gap-1.5 2xl:gap-2 rounded-xl bg-[#7B2D26] hover:bg-[#5E201A] text-[#FFFDF9] border-2 border-[#E8A33D] px-2 sm:px-3 2xl:px-3.5 py-1.5 sm:py-2 text-xs 2xl:text-[13px] font-extrabold tracking-wide shadow-[0_4px_14px_rgba(123,45,38,0.28)] transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
                 <PhoneCall className="h-3.5 w-3.5 2xl:h-4 2xl:w-4 text-[#E8A33D] shrink-0" />
                 {isEligibleForDiscount ? (
@@ -815,7 +826,14 @@ const MainSiteNavbar: React.FC = () => {
                       <span>₹1,051</span>
                     </span>
                     <span className="hidden sm:inline">
-                      {isHi ? "परामर्श " : "Book Consultation "}
+                      {isHi ? (
+                        "परामर्श "
+                      ) : (
+                        <>
+                          <span className="hidden min-[1400px]:inline">Book Consultation </span>
+                          <span className="min-[1400px]:hidden">Consult </span>
+                        </>
+                      )}
                       <span className="line-through text-red-200 font-bold decoration-red-300 mr-1">₹2,100</span>
                       <span className="text-[#FFE29A]">➔ ₹1,051</span>
                     </span>

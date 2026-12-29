@@ -175,7 +175,7 @@ export function GoogleAnalytics() {
         <aside
           role="dialog"
           aria-label="Cookie consent banner"
-          className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-50 rounded-2xl border border-[#E8D8C3] bg-[#FFFDF9] p-4 sm:p-5 shadow-2xl text-[#3B2A1E] animate-in fade-in slide-in-from-bottom-4 duration-300"
+          className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-[45] rounded-2xl border border-[#E8D8C3] bg-[#FFFDF9] p-4 sm:p-5 shadow-2xl text-[#3B2A1E] animate-in fade-in slide-in-from-bottom-4 duration-300"
         >
           <div className="flex items-start gap-3">
             <div className="rounded-xl bg-[#7B2D26]/10 p-2 text-[#7B2D26] shrink-0">
