@@ -2,6 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import { PanchangView } from "@/components/panchang/PanchangView";
 import { getPanchangForCity } from "@/lib/store/panchangStore";
+import { getTomorrowCivilDateInZone } from "@/lib/astrology/realtimePanchang";
 
 export const dynamic = "force-dynamic";
 
@@ -29,11 +30,7 @@ export const metadata: Metadata = {
 };
 
 function getTomorrowIsoDate(): string {
-  const d = new Date(Date.now() + 24 * 60 * 60 * 1000);
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  return getTomorrowCivilDateInZone("Asia/Kolkata");
 }
 
 export default function HindiTomorrowPanchangPage() {

@@ -40,6 +40,7 @@ import {
   PLACEHOLDER_CONTACT_INFO,
   CONSULTATION_PRODUCTS,
   FLAT_CONSULTATION_PRICING,
+  CONSULTATION_DURATION_COPY,
 } from "@/config/placeholderContent";
 import {
   ConsultationBookingService,
@@ -427,7 +428,7 @@ export default function ConsultPage() {
                           First Consultation Offer
                         </span>
                         <span className="rounded-full bg-[#6B8E5A]/20 px-2 py-0.5 text-[11px] font-bold text-[#2A4720]">
-                          50% Savings
+                          Save ₹1,049
                         </span>
                       </div>
 
@@ -440,12 +441,20 @@ export default function ConsultPage() {
                           <span className="text-xs font-bold text-[#7B2D26] uppercase">Now:</span>
                           <span className="font-temple text-2xl sm:text-3xl font-black text-[#7B2D26]">₹1,051/-</span>
                         </div>
-                        <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">50% Off First Booking</span>
+                        <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">Save ₹1,049 (approx. 50%)</span>
                       </div>
 
                       <p className="mt-2 text-xs text-[#6E5545] leading-relaxed font-body">
-                        A comprehensive 1-on-1 personal reading covering all your questions. Pay once per booking with zero surprise per-minute debits.
+                        {CONSULTATION_DURATION_COPY.en.summary}
                       </p>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {CONSULTATION_DURATION_COPY.en.badges.map((b) => (
+                          <span key={b} className="inline-flex items-center gap-1 rounded-full bg-[#FFFDF9] border border-[#E8D8C3] px-2.5 py-0.5 text-[10px] font-bold text-[#7B2D26]">
+                            <CheckCircle2 className="h-3 w-3 text-[#6B8E5A]" />
+                            {b}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   ) : (
                     <div className="mt-5 rounded-2xl border border-[#E8D8C3] bg-gradient-to-br from-[#FAF1E4] to-[#FFFDF9] p-5 shadow-xs">
@@ -463,11 +472,11 @@ export default function ConsultPage() {
                           <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#6E5545]">Consultation Fee:</span>
                           <span className="font-temple text-2xl sm:text-3xl font-black text-[#7B2D26]">₹2,100/-</span>
                         </div>
-                        <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">Dedicated 1-on-1 Session</span>
+                        <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">No Fixed Time Limit</span>
                       </div>
 
                       <p className="mt-2 text-xs text-[#6E5545] leading-relaxed font-body">
-                        Welcome back! A comprehensive continuing consultation with Acharya Niraj Kumar. Flat ₹2,100/- per session with zero surprise per-minute debits.
+                        Welcome back! Detailed personal consultation with Acharya Niraj Kumar at a flat ₹2,100/- fee — no preset time limit and no per-minute charges.
                       </p>
                     </div>
                   )
@@ -475,7 +484,7 @@ export default function ConsultPage() {
                   <div className="mt-5 rounded-2xl border border-[#C1662F] bg-gradient-to-br from-[#FAF1E4] to-[#FFFDF9] p-5 shadow-xs">
                     <div className="flex items-center justify-between">
                       <span className="rounded-full bg-[#7B2D26] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white font-temple">
-                        Devta Vaastu Consultation
+                        Comprehensive Vastu
                       </span>
                       <span className="rounded-full bg-[#6B8E5A]/20 px-2 py-0.5 text-[11px] font-bold text-[#2A4720]">
                         Flat ₹10,000 Off
@@ -495,7 +504,8 @@ export default function ConsultPage() {
                     </div>
 
                     <p className="mt-2 text-xs text-[#6E5545] leading-relaxed font-body">
-                      Authentic Devta Vaastu spatial analysis for residence, office, or industrial site. Complete 16-zone review with non-demolition remedies.
+                      Separate comprehensive Devta Vaastu evaluation (16-zone review with non-demolition remedies). Looking for Residential (₹2,499), Corporate &amp; Retail (₹4,999), or Industrial &amp; Factory (₹9,999) Vastu?{" "}
+                      <Link href="/vastu" className="text-[#7B2D26] font-bold underline">View all Vastu packages &rarr;</Link>
                     </p>
                   </div>
                 )}
@@ -583,7 +593,7 @@ export default function ConsultPage() {
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-temple font-bold text-sm text-[#7B2D26]">Vaastu Consultation</span>
+                      <span className="font-temple font-bold text-sm text-[#7B2D26]">Comprehensive Vastu</span>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#6B8E5A] text-white">
                         ₹10,000 OFF
                       </span>
@@ -593,10 +603,14 @@ export default function ConsultPage() {
                       <span className="font-temple font-black text-lg text-[#7B2D26]">Now ₹15,000</span>
                     </div>
                     <span className="text-[10px] text-[#6E5545] block mt-1">
-                      Home, Office &amp; Site Energy Audit
+                      16-Zone Comprehensive Audit (other tiers on /vastu)
                     </span>
                   </button>
                 </div>
+                <p className="mt-2 text-[11px] text-[#6E5545]">
+                  Looking for Residential (₹2,499), Corporate &amp; Retail (₹4,999), or Industrial &amp; Factory (₹9,999) Vastu?{" "}
+                  <Link href="/vastu" className="text-[#7B2D26] font-bold underline">Select a separate Vastu audit &rarr;</Link>
+                </p>
               </div>
 
               <div className="flex items-center gap-3 mb-6">
@@ -863,8 +877,8 @@ export default function ConsultPage() {
                       <div className="flex items-center justify-between text-xs text-[#6B8E5A]">
                         <span>
                           {isAstro
-                            ? "First Consultation Special Discount (50% Off):"
-                            : "Vaastu Standing Promotional Discount:"}
+                            ? "First Consultation Savings (approx. 50%):"
+                            : "Comprehensive Vastu Offer Discount:"}
                         </span>
                         <span className="font-bold">-₹{discountAmount.toLocaleString("en-IN")}</span>
                       </div>
@@ -879,7 +893,9 @@ export default function ConsultPage() {
                     <div>
                       <span className="text-sm font-bold text-[#3B2A1E] font-temple">Net Amount Payable:</span>
                       <span className="block text-[10px] text-[#7D6B5D]">
-                        Inclusive of statutory taxes &bull; Single upfront payment (No per-minute billing)
+                        {isAstro
+                          ? "Inclusive of statutory taxes • One fixed fee • No fixed time limit • No per-minute charges"
+                          : "Inclusive of statutory taxes • Single upfront payment (No per-minute billing)"}
                       </span>
                     </div>
                     <span className="font-temple text-2xl font-black text-[#7B2D26]">
@@ -955,7 +971,7 @@ export default function ConsultPage() {
                         ? "Astro Consultation (Regular ₹2,100 ➔ Now Flat ₹1,051)"
                         : "Astro Consultation (Flat ₹2,100)"}
                     </option>
-                    <option value="vaastu">Vaastu Consultation (Regular ₹25,000 ➔ Now Flat ₹15,000)</option>
+                    <option value="vaastu">Comprehensive Vastu Consultation (Regular ₹25,000 ➔ Now Flat ₹15,000)</option>
                   </select>
                 </div>
 

@@ -32,7 +32,7 @@ export const STRUCTURED_SITE_KNOWLEDGE: KnowledgeSection[] = [
       "birth chart", "janam kundli", "d9", "navamsha", "d10", "dashamsha", "remedies",
       "career", "marriage", "finance", "health", "call", "video", "chat", "whatsapp", "meet"
     ],
-    content: `Vedic Astro Consultation is a comprehensive 1-on-1 personal session directly with Acharya Niraj Kumar.
+    content: `Vedic Astro Consultation is a detailed 1-on-1 personal session directly with Acharya Niraj Kumar. Each individual booked consultation has no predetermined time limit and no per-minute charges (flat fee per booked consultation).
 Formats available: Voice Call, Video Call, or Live Chat via WhatsApp Call or Google Meet.
 Deliverables:
 - Deep examination of D1 Janam Kundli, D9 Navamsha, and D10 Dashamsha divisional charts.
@@ -44,17 +44,17 @@ Deliverables:
   {
     id: "service-vaastu-consultation",
     category: "services",
-    title: "Devta Vaastu Consultation (Zero Demolition)",
+    title: "Four Separate Vastu & Devta Vaastu Consultation Services",
     keywords: [
       "vaastu", "vastu", "devta", "energy", "zones", "16 zones", "demolition", "zero demolition",
       "home", "office", "factory", "architectural", "floorplan", "pancha tattva", "remedies"
     ],
-    content: `Devta Vaastu Consultation is an architectural and spatial energy evaluation of residential homes, corporate offices, or factories using authentic 16-zone Devta Vaastu principles without any structural demolition.
-Deliverables:
-- 16-zone directional energy mapping based on the building's exact cardinal orientation.
-- Strategic audit of main entrance, kitchen (Agni zone), master bedroom, puja room, and executive workspace.
-- Balancing of the Pancha Tattva (Five Elements: Earth, Water, Fire, Air, Space).
-- Zero-demolition remedial treatments: metallic tapes, pyramid energy balancers, directional colors, and elemental corrections.`
+    content: `Aapka Astro offers four separate Vastu consultation services with distinct fees:
+- Residential Vastu Shastra (enquiry on /vastu) — Apartments, Villas, Independent Houses, Duplexes.
+- Corporate & Retail Vastu (enquiry on /vastu) — Offices, Showrooms, Clinics, Retail Outlets.
+- Industrial & Factory Vastu (enquiry on /vastu) — Manufacturing Plants, Warehouses, Processing Units.
+- Comprehensive Vastu Consultation (booking on /consult?product=vaastu) — Separate 16-zone Devta Vaastu & Energy Vaastu evaluation without structural demolition.
+Custom Corporate & Industrial Vastu advisory enquiries are submitted separately at /corporate-industrial-vastu-consultancy with no fee on enquiry submission.`
   },
   {
     id: "service-kundli-pdf",
@@ -174,8 +174,9 @@ Executive Leadership Experience:
     ],
     content: `Aapka Astro's official Refund and Cancellation Policy:
 - Strict No-Cancellation Policy: Once a consultation is booked, cancellations for refunds are not permitted — seekers must attend their scheduled session.
-- Emergency Rescheduling: You may reschedule your session for free with at least 2 hours prior notice via WhatsApp (+91 93112 15564).
-- Missed by Astrologer Guarantee: If Acharya Niraj Kumar is unable to attend the scheduled consultation, a 100% full refund is credited back to your original bank account within 2-3 business days.
+- Free Rescheduling: You may reschedule your session at no extra charge with at least 4 hours prior notice via WhatsApp (+91 93112 15564) or Email.
+- Standard Eligible Verified UPI Refund: Processed directly via UPI within 1-2 business days (including verified duplicate payments).
+- Service-Specific Exceptions: Acharya Ji emergency reschedule offers priority rescheduling or 100% refund; prolonged network disconnection refunds within 24-48 business hours; unresolvable Kundli PDF technical error refunds within 24 hours; consecrated gemstones/yantras are non-returnable after puja/shipping except transit damage with unboxing video proof; Vastu audits cannot be cancelled once analysis begins (updated blueprints accepted within 12 hours). Full terms: /refund-policy.
 - Concluded Sessions: Once a 1-on-1 consultation has concluded, no refunds are issued as professional time has been rendered.`
   },
   {

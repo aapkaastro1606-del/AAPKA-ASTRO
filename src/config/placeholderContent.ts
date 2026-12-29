@@ -107,6 +107,127 @@ export const OFFICIAL_GALLERY_IMAGES = [
   },
 ];
 
+// ============================================================================
+// AUTHORITATIVE VASTU SERVICES (4 DISTINCT SERVICES — DO NOT MERGE OR OVERWRITE)
+// ============================================================================
+export interface VastuServiceTier {
+  id: "residential" | "commercial" | "industrial" | "comprehensive";
+  name: string;
+  hindi: string;
+  price: number;
+  standardPrice?: number;
+  currency: string;
+  workflow: "enquiry" | "checkout";
+  href: string;
+  idealFor: string;
+  idealForHi: string;
+  highlights: string[];
+}
+
+export const VASTU_SERVICES: VastuServiceTier[] = [
+  {
+    id: "residential",
+    name: "Residential Vastu Shastra",
+    hindi: "आवासीय वास्तु परामर्श",
+    price: 2499,
+    currency: "₹",
+    workflow: "enquiry",
+    href: "/vastu?package=residential",
+    idealFor: "Apartments, Villas, Independent Houses, Duplexes",
+    idealForHi: "अपार्टमेंट, विला, स्वतंत्र मकान, डुप्लेक्स",
+    highlights: [
+      "Main Entrance (Simha Dwar) energy analysis",
+      "Kitchen (Agni Kon) & Master Bedroom (Nairutya Kon) balancing",
+      "Children study room & directional layout assessment",
+      "Zero-demolition non-invasive metallic strip & pyramid remedies",
+    ],
+  },
+  {
+    id: "commercial",
+    name: "Corporate & Retail Vastu",
+    hindi: "व्यावसायिक एवं कॉर्पोरेट वास्तु",
+    price: 4999,
+    currency: "₹",
+    workflow: "enquiry",
+    href: "/vastu?package=commercial",
+    idealFor: "Offices, Showrooms, Clinics, Retail Outlets",
+    idealForHi: "कार्यालय, शोरूम, क्लिनिक, रिटेल आउटलेट",
+    highlights: [
+      "Promoter / Director seating orientation for operational clarity",
+      "Cash counter & Accounts department directional placement",
+      "Workspace zoning and team environment alignment",
+      "Directional assessment for customer movement and commercial flow",
+    ],
+  },
+  {
+    id: "industrial",
+    name: "Industrial & Factory Vastu",
+    hindi: "औद्योगिक एवं फैक्ट्री वास्तु",
+    price: 9999,
+    currency: "₹",
+    workflow: "enquiry",
+    href: "/vastu?package=industrial",
+    idealFor: "Manufacturing Plants, Warehouses, Processing Units",
+    idealForHi: "विनिर्माण संयंत्र, वेयरहाउस, प्रोसेसिंग इकाइयाँ",
+    highlights: [
+      "Heavy machinery alignment in South-West stability zones",
+      "Transformer & Boiler placement in Fire sector considerations",
+      "Raw material vs Finished goods movement flow",
+      "Vastu-based assessment of work zones, machinery placement, and industrial layouts",
+    ],
+  },
+  {
+    id: "comprehensive",
+    name: "Comprehensive Vastu Consultation",
+    hindi: "संपूर्ण वास्तु परामर्श",
+    price: 15000,
+    standardPrice: 25000,
+    currency: "₹",
+    workflow: "checkout",
+    href: "/consult?product=vaastu",
+    idealFor: "Comprehensive 16-zone Devta Vaastu & Energy Vaastu evaluation",
+    idealForHi: "संपूर्ण 16-जोन देवता वास्तु एवं ऊर्जा वास्तु मूल्यांकन",
+    highlights: [
+      "16-zone directional energy mapping",
+      "Entrance, kitchen, bedroom, and workspace layout analysis",
+      "Elemental balancing (Earth, Water, Fire, Air, Space)",
+      "Zero-demolition remedial treatments & energy stabilizers",
+    ],
+  },
+];
+
+// Owner-approved flat-fee, no-fixed-duration consultation messaging (individual session only)
+export const CONSULTATION_DURATION_COPY = {
+  en: {
+    headline: "Detailed Personal Consultation. One Transparent Fee. No Per-Minute Charges.",
+    summary:
+      "Consult directly with Acharya Niraj Kumar for a detailed and personalized discussion of your concerns. Each individual consultation is offered at a fixed fee, without a preset time limit or additional per-minute charges.",
+    short: "One Consultation. One Fixed Fee. No Time Pressure.",
+    badges: [
+      "Detailed Consultation",
+      "No Fixed Time Limit",
+      "No Per-Minute Charges",
+    ],
+    faqQuestion: "Is there a fixed time limit for my consultation?",
+    faqAnswer:
+      "No. Aapka Astro offers detailed personal consultations without a predetermined time limit. You pay the applicable flat consultation fee, with no additional per-minute charges during your booked session.",
+  },
+  hi: {
+    headline: "विस्तृत व्यक्तिगत परामर्श। एक निर्धारित शुल्क। प्रति मिनट कोई अतिरिक्त शुल्क नहीं।",
+    summary:
+      "आचार्य नीरज कुमार जी से अपनी समस्याओं एवं जिज्ञासाओं पर विस्तृत व्यक्तिगत परामर्श प्राप्त करें। प्रत्येक परामर्श के लिए एक निर्धारित शुल्क है। परामर्श की कोई पूर्वनिर्धारित समय सीमा नहीं है और प्रति मिनट कोई अतिरिक्त शुल्क नहीं लिया जाता।",
+    short: "एक परामर्श। एक निर्धारित शुल्क। समय का कोई दबाव नहीं।",
+    badges: [
+      "विस्तृत व्यक्तिगत परामर्श",
+      "कोई निर्धारित समय सीमा नहीं",
+      "प्रति मिनट कोई शुल्क नहीं",
+    ],
+    faqQuestion: "क्या परामर्श के लिए कोई निर्धारित समय सीमा है?",
+    faqAnswer:
+      "नहीं। Aapka Astro में व्यक्तिगत परामर्श के लिए कोई पूर्वनिर्धारित समय सीमा नहीं है। आप अपने निर्धारित परामर्श का शुल्क एक बार देते हैं और परामर्श के दौरान प्रति मिनट कोई अतिरिक्त शुल्क नहीं लिया जाता।",
+  },
+} as const;
+
 // Two Flat-Fee Pay-Per-Booking Consultation Products (mirroring Viar one-time checkout pattern)
 export interface ConsultationProductConfig {
   id: "astro" | "vaastu";
@@ -126,16 +247,16 @@ export const CONSULTATION_PRODUCTS: Record<"astro" | "vaastu", ConsultationProdu
   astro: {
     id: "astro",
     name: "Astro Consultation",
-    tagline: "Comprehensive 1-on-1 Personal Vedic Jyotish Consultation",
-    badge: "50% Off First Consultation",
+    tagline: "Detailed Personal Consultation • No Fixed Time Limit • No Per-Minute Charges",
+    badge: "Save ₹1,049 on First Consultation",
     standardPrice: 2100,
     promoPrice: 1051,
     firstTimeOnly: true, // Gated per user ID server-side, one-time only
     currency: "₹",
-    description: "Detailed birth chart examination, planetary transits, dasha analysis, and customized Vedic remedies with Acharya Niraj Kumar.",
+    description: "Detailed birth chart examination, planetary transits, dasha analysis, and customized Vedic remedies with Acharya Niraj Kumar at a transparent flat fee.",
     deliverables: [
       "Full Janam Kundli & D10/D9 chart analysis",
-      "Career, business, marriage, and health predictions",
+      "Career, business, marriage, and personal guidance",
       "Dasha timeline & current Sade Sati/Rahu impacts",
       "Non-destructive remedial guidance & mantras",
     ],
@@ -143,14 +264,14 @@ export const CONSULTATION_PRODUCTS: Record<"astro" | "vaastu", ConsultationProdu
   },
   vaastu: {
     id: "vaastu",
-    name: "Vaastu Consultation",
-    tagline: "Authentic Devta Vaastu Architectural & Spatial Energy Alignment",
-    badge: "Standing Offer: Flat ₹10,000 Off",
+    name: "Comprehensive Vastu Consultation",
+    tagline: "Comprehensive Devta Vaastu Architectural & Spatial Energy Alignment",
+    badge: "Current Offer: ₹15,000 (Regular ₹25,000)",
     standardPrice: 25000,
     promoPrice: 15000,
     firstTimeOnly: false, // Standing price for everyone, NOT gated by first-time check
     currency: "₹",
-    description: "In-depth spatial and architectural evaluation of your residence, commercial office, or industrial site according to classical Devta Vaastu sans demolition.",
+    description: "Separate comprehensive spatial and architectural evaluation according to classical Devta Vaastu without demolition. Residential (₹2,499), Corporate & Retail (₹4,999), and Industrial & Factory (₹9,999) Vastu services are offered separately on /vastu.",
     deliverables: [
       "16-zone directional energy mapping",
       "Entrance, kitchen, bedroom, and workspace layout analysis",
@@ -191,10 +312,11 @@ export const FLAT_CONSULTATION_PRICING: FlatConsultationPricing = {
 export const FIRST_CONSULTATION_OFFER = {
   standardFee: 2100,
   promotionalFee: 1051,
+  discountAmount: 1049,
   discountPercentage: 50,
   code: "FIRST1051",
   promoCode: "FIRST1051",
-  description: "Astro Consultation: Flat ₹1,051/- for first consultation (Regular ₹2,100)",
+  description: "Regular ₹2,100 • First Consultation ₹1,051 (Save ₹1,049, approx. 50%)",
 };
 
 // Kundli Full PDF Report Product (₹501 One-Time Download)

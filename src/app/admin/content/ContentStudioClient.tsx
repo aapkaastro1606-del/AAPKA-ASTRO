@@ -2548,8 +2548,8 @@ export default function ContentStudioClient({
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
-                        Pending Lawyer Review Flag: Active
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-200">
+                        Public Review Label Removed (Owner Approved)
                       </span>
                       <a
                         href={doc.path}

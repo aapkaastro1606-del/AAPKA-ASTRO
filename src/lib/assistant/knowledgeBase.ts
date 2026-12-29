@@ -58,13 +58,14 @@ export const ASSISTANT_KNOWLEDGE = {
       hindiName: "वैदिक ज्योतिष परामर्श (1-on-1)",
       standardPrice: 2100,
       promoPrice: 1051,
-      discountNote: "50% Off First Consultation (Flat ₹1,051/- with code FIRST1051, Regular ₹2,100)",
+      discountNote: "Save ₹1,049 (approx. 50% off first consultation: Flat ₹1,051/- with code FIRST1051, Regular ₹2,100). No fixed time limit and no per-minute charges.",
       currency: "₹",
+      duration: "No fixed customer-facing time limit for the booked personal consultation (no per-minute billing)",
       formats: ["Voice Call", "Video Call", "Live Chat"],
-      description: "Direct 1-on-1 comprehensive personal Vedic Jyotish consultation with Acharya Niraj Kumar via WhatsApp Call or Google Meet.",
+      description: "Direct 1-on-1 detailed personal Vedic Jyotish consultation with Acharya Niraj Kumar via WhatsApp Call or Google Meet at a flat fee with no preset time limit.",
       deliverables: [
         "Full Janam Kundli, D9 Navamsha, and D10 Dashamsha analysis",
-        "Career, business, marriage, relationship, finance, and health guidance",
+        "Career, business, marriage, relationship, finance, and personal guidance",
         "Vimshottari Dasha timeline & transit analysis (Sade Sati, Rahu/Ketu transits)",
         "Non-destructive Vedic remedies, stotras, and personalized lifestyle adjustments",
       ],
@@ -73,14 +74,14 @@ export const ASSISTANT_KNOWLEDGE = {
 
     vaastu: {
       id: "vaastu",
-      name: "Devta Vaastu Consultation",
-      hindiName: "वैदिक एवं देवता वास्तु परामर्श",
+      name: "Comprehensive Vastu Consultation",
+      hindiName: "संपूर्ण वास्तु परामर्श",
       standardPrice: 25000,
       promoPrice: 15000,
-      discountNote: "Flat ₹10,000 Off Standing Offer (Now ₹15,000/- for all seekers, Regular ₹25,000)",
+      discountNote: "Current Offer ₹15,000/- | Regular ₹25,000/- (separate from Residential ₹2,499, Corporate & Retail ₹4,999, and Industrial & Factory ₹9,999 enquiry services on /vastu)",
       currency: "₹",
       formats: ["Video Call (Floorplan Review)", "Voice Call", "Digital Audit Report"],
-      description: "In-depth spatial and architectural evaluation of your residence, commercial office, or factory layout using classical 16-zone Devta Vaastu sans demolition.",
+      description: "Separate comprehensive 16-zone Devta Vaastu & Energy Vaastu evaluation sans demolition. Distinct from Residential Vastu Shastra (₹2,499), Corporate & Retail Vastu (₹4,999), and Industrial & Factory Vastu (₹9,999) available on /vastu.",
       deliverables: [
         "16-zone directional micro-energy mapping",
         "Entrance, master bedroom, kitchen, puja room, and workspace layout audit",
@@ -152,10 +153,10 @@ export const ASSISTANT_KNOWLEDGE = {
   },
 
   refundAndCancellation: {
-    noCancellationPolicy: "Strict no-cancellation policy: once a consultation is booked and paid for, you must attend your session. Bookings are non-cancellable and non-refundable.",
-    missedAppointment: "If Acharya Niraj Kumar is unable to attend the scheduled session, 100% of the consultation fee is refunded to your original bank account within 2-3 business days.",
-    rescheduling: "Free rescheduling is available with at least 2 hours prior notice via WhatsApp.",
-    cancellationWindow: "Strict no-cancellation policy applies once booked. Emergency rescheduling is accommodated with 2 hours prior notice. If Acharya Ji misses the session, 100% refund is processed within 2-3 business days.",
+    noCancellationPolicy: "Strict no-cancellation policy: once a consultation is booked and payment is verified, voluntary cancellations for refunds are not permitted.",
+    missedAppointment: "If Acharya Niraj Kumar must reschedule due to an emergency, priority rescheduling or a 100% full refund to your original UPI account is offered.",
+    rescheduling: "Free rescheduling is available with at least 4 hours prior notice via WhatsApp (+91 93112 15564) or Email.",
+    cancellationWindow: "Strict no-cancellation policy applies once payment is verified. Free rescheduling requires at least 4 hours prior notice via WhatsApp or Email. Standard verified eligible UPI refunds take 1-2 business days; prolonged network-drop refunds take 24-48 business hours; unresolvable Kundli PDF errors take 24 hours. See /refund-policy for complete terms including gemstone and Vastu exceptions.",
   },
 
   contact: {

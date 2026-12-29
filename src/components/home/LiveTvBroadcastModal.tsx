@@ -327,6 +327,7 @@ export function LiveTvBroadcastModal({
                   alt={`${astrologerTitle} on ${programmeTitle}, ${settings.channelName}`}
                   width={1024}
                   height={589}
+                  sizes="(max-width: 640px) 92vw, 520px"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   priority
                 />

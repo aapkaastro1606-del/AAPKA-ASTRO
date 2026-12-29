@@ -7,6 +7,9 @@ import { PLACEHOLDER_CONTACT_INFO, PLACEHOLDER_ASTROLOGER } from "@/config/place
 export const metadata: Metadata = {
   title: "Terms of Service & Consultation Agreement | Aapka Astro",
   description: "Official Terms and Conditions governing use of Aapka Astro, live consultations, and digital astrological tools.",
+  alternates: {
+    canonical: "https://www.aapkaastro.com/terms",
+  },
 };
 
 export default function TermsOfServicePage() {
@@ -37,18 +40,13 @@ export default function TermsOfServicePage() {
           </p>
         </header>
 
-        {/* Pending Lawyer Review Notice */}
-        <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
-            <div>
-              <strong className="block font-bold">Terms of Service &amp; Consultation Agreement:</strong>
-              By accessing aapkaastro.com, creating a seeker account, or booking a consultation with Acharya Niraj Kumar, you agree to abide by these terms. This document constitutes a binding electronic agreement.
-            </div>
+        {/* Terms Summary Notice */}
+        <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start gap-3">
+          <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
+          <div>
+            <strong className="block font-bold">Terms of Service &amp; Consultation Agreement:</strong>
+            By accessing aapkaastro.com, creating a seeker account, or booking a consultation with Acharya Niraj Kumar, you agree to abide by these terms. This document constitutes a binding electronic agreement.
           </div>
-          <span className="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#7B2D26]/10 text-[#7B2D26] border border-[#7B2D26]/20">
-            Pending Lawyer Review
-          </span>
         </div>
 
         {/* Terms Articles */}
@@ -111,9 +109,6 @@ export default function TermsOfServicePage() {
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
                 4. Direct UPI Payments, Manual Verification &amp; Pricing Rules
               </h2>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FBF3E7] text-[#C1662F] border border-[#E8A33D]/40">
-                Pending Lawyer Review
-              </span>
             </div>
             <ul className="list-disc pl-5 space-y-2">
               <li>
@@ -124,10 +119,10 @@ export default function TermsOfServicePage() {
               </li>
               <li>
                 <strong>First-Time Astro Consultation Rule (₹1,051 vs ₹2,100):</strong>
-                First-time seekers are eligible for our promotional introductory rate of Flat ₹1,051/- (50% discount on regular ₹2,100). Eligibility is strictly evaluated server-side: a user qualifies as a first-time client only if they have zero previously confirmed, scheduled, or completed Astro consultations. All subsequent Astro consultations are charged at the standard rate of Flat ₹2,100/-. Only one open Astro booking is permitted per user at a time.
+                First-time seekers are eligible for our promotional introductory rate of Flat ₹1,051/- (Regular ₹2,100 — save ₹1,049, approximately 50%). Eligibility is strictly evaluated server-side: a user qualifies as a first-time client only if they have zero previously confirmed, scheduled, or completed Astro consultations. All subsequent Astro consultations are charged at the standard rate of Flat ₹2,100/-. Individual personal consultations are conducted without a fixed customer-facing time limit or per-minute charges. Only one open Astro booking is permitted per user at a time.
               </li>
               <li>
-                <strong>Vaastu Consultation Pricing:</strong> Flat ₹15,000/- (discounted from ₹25,000) is the standing promotional fee for all residential, commercial, and industrial property audits, with no first-time restriction.
+                <strong>Four Distinct Vastu Consultation Services:</strong> Vastu consultation fees vary according to the selected service: Residential Vastu Shastra (₹2,499), Corporate &amp; Retail Vastu (₹4,999), Industrial &amp; Factory Vastu (₹9,999), and Comprehensive Vastu Consultation (Regular ₹25,000 | Current Offer ₹15,000, open to all clients with no first-time restriction). The applicable fee is displayed against each service before booking or submitting the relevant request.
               </li>
               <li>
                 <strong>Kundli Full PDF Report:</strong> Free online chart generation is permanently complimentary. Comprehensive, multi-page downloadable PDF reports are available for Flat ₹501/- one-time fee, unlocked following manual payment verification.
@@ -144,9 +139,6 @@ export default function TermsOfServicePage() {
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
                 5. Strict No-Cancellation, Rescheduling &amp; Consultation Delivery
               </h2>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FBF3E7] text-[#C1662F] border border-[#E8A33D]/40">
-                Pending Lawyer Review
-              </span>
             </div>
             <ul className="list-disc pl-5 space-y-2">
               <li>

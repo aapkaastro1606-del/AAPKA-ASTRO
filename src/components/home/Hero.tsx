@@ -3,9 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AstrologerStateStore, AstrologerStatus, QueueItem } from "@/lib/store/astrologerStore";
-import { PhoneCall, Star, ArrowRight, Award } from "lucide-react";
+import { PhoneCall, ArrowRight, Award } from "lucide-react";
 import { DiyaIcon } from "@/components/ui/DiyaIcon";
-import { PLACEHOLDER_ASTROLOGER, FIRST_CONSULTATION_OFFER, IRIW_SILVER_MEDAL } from "@/config/placeholderContent";
+import { PLACEHOLDER_ASTROLOGER, FIRST_CONSULTATION_OFFER, IRIW_SILVER_MEDAL, CONSULTATION_DURATION_COPY } from "@/config/placeholderContent";
 import { HeroImageCarousel } from "@/components/home/HeroImageCarousel";
 import { useLanguage } from "@/context/LanguageContext";
 import { HeroSlideData } from "@/config/heroSliderDefaults";
@@ -164,16 +164,23 @@ export const Hero: React.FC<HeroProps> = ({
                 : PLACEHOLDER_ASTROLOGER.bio}
             </p>
 
-            {/* First Consultation 50% Off Offer Pill */}
-            <div className="inline-flex items-center gap-2 rounded-xl border border-[#E8A33D]/50 bg-[#FAF1E4] px-3.5 py-2 text-xs font-bold text-[#7B2D26]">
-              <span className="rounded-md bg-[#7B2D26] px-2 py-0.5 text-[10px] uppercase text-white font-temple">
-                {isHi ? "प्रारंभिक छूट" : "Introductory Offer"}
-              </span>
-              <span>
+            {/* First Consultation Offer Pill & Flat-Fee Advantage */}
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#E8A33D]/50 bg-[#FAF1E4] px-3.5 py-2 text-xs font-bold text-[#7B2D26]">
+                <span className="rounded-md bg-[#7B2D26] px-2 py-0.5 text-[10px] uppercase text-white font-temple">
+                  {isHi ? "प्रारंभिक छूट" : "Introductory Offer"}
+                </span>
+                <span>
+                  {isHi
+                    ? "प्रथम ज्योतिष परामर्श: वास्तविक ₹2,100 • अब ₹1,051 (₹1,049 बचत, लगभग 50% छूट)"
+                    : FIRST_CONSULTATION_OFFER.description}
+                </span>
+              </div>
+              <p className="text-xs font-semibold text-[#5C4637]">
                 {isHi
-                  ? "प्रथम ज्योतिष परामर्श: वास्तविक ₹2,100/- के स्थान पर अब मात्र ₹1,051/- (50% छूट)"
-                  : FIRST_CONSULTATION_OFFER.description}
-              </span>
+                  ? `${CONSULTATION_DURATION_COPY.hi.short} प्रति मिनट कोई शुल्क नहीं।`
+                  : `${CONSULTATION_DURATION_COPY.en.short} No per-minute charges.`}
+              </p>
             </div>
 
             {/* CTAs */}
@@ -201,7 +208,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </span>
                 <span className="rounded-md bg-[#E8A33D] px-2 py-0.5 text-xs font-black text-[#3B2A1E] inline-flex items-center gap-1">
                   <span className="line-through decoration-red-700 decoration-2 text-red-900 font-black text-xs">₹2,100</span>
-                  <span>{isHi ? "मात्र ₹1,051 (50% छूट)" : "Now Flat ₹1,051 (50% Off)"}</span>
+                  <span>{isHi ? "₹1,051" : "₹1,051"}</span>
                 </span>
               </Link>
 

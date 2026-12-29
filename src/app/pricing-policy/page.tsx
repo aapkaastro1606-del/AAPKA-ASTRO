@@ -1,12 +1,15 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
-import { CreditCard, ArrowLeft, AlertCircle, ShieldCheck, CheckCircle2, PhoneCall, Mail, Sparkles } from "lucide-react";
-import { PLACEHOLDER_CONTACT_INFO, PLACEHOLDER_ASTROLOGER, ADMIN_CONFIGURABLE_PRICING, FIRST_CONSULTATION_OFFER } from "@/config/placeholderContent";
+import { CreditCard, ArrowLeft, AlertCircle, CheckCircle2, PhoneCall, Mail } from "lucide-react";
+import { PLACEHOLDER_CONTACT_INFO } from "@/config/placeholderContent";
 
 export const metadata: Metadata = {
   title: "Pricing Policy & Transparent Rates | Aapka Astro",
-  description: "Transparent, upfront pricing policy for 1-on-1 consultations with Acharya Niraj Kumar. No hidden platform charges or surge fees.",
+  description: "Transparent upfront flat-fee pricing policy for personal astrology consultations (₹1,051 first / ₹2,100 regular), four distinct Vastu services (₹2,499, ₹4,999, ₹9,999, and ₹15,000 Comprehensive), and Kundli PDF report (₹501).",
+  alternates: {
+    canonical: "https://www.aapkaastro.com/pricing-policy",
+  },
 };
 
 export default function PricingPolicyPage() {
@@ -37,18 +40,13 @@ export default function PricingPolicyPage() {
           </p>
         </header>
 
-        {/* Pending Lawyer Review Notice */}
-        <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
-            <div>
-              <strong className="block font-bold">Pricing Transparency &amp; Fee Policy:</strong>
-              Aapka Astro operates on a clear, upfront pay-per-booking flat-fee consultation model. For your first consultation, you enjoy a special promotional rate of Flat ₹1,051/- (Regular ₹2,100 — 50% discount). All rates published on this page are inclusive of statutory taxes. There are never surge fees, convenience markups, hidden per-minute debits, or surprise subscriptions.
-            </div>
+        {/* Pricing Policy Summary Notice */}
+        <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start gap-3">
+          <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
+          <div>
+            <strong className="block font-bold">Pricing Transparency &amp; Fee Policy:</strong>
+            Aapka Astro operates on a clear, upfront pay-per-booking flat-fee consultation model. For your first personal astrology consultation, you pay ₹1,051/- (Regular ₹2,100 — save ₹1,049, approximately 50%). Each individual personal consultation is offered without a fixed time limit or per-minute charges. Vastu consultation fees vary according to the selected service. The applicable fee is displayed against each service before booking or submitting the relevant request. All rates published on this page are inclusive of applicable statutory taxes.
           </div>
-          <span className="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#7B2D26]/10 text-[#7B2D26] border border-[#7B2D26]/20">
-            Pending Lawyer Review
-          </span>
         </div>
 
         {/* Active Consultation Rates Table */}
@@ -63,7 +61,7 @@ export default function PricingPolicyPage() {
               </span>
             </div>
             <p className="text-xs text-[#6E5545] mt-1">
-              Fixed, flat-fee pricing across all consultation services and reports. You pay once per booking with zero per-minute meter anxiety.
+              Fixed, flat-fee pricing across personal astrology consultations, four distinct Vastu services, and digital reports. Detailed personal consultations have no preset time limit and zero per-minute charges.
             </p>
           </div>
 
@@ -76,20 +74,20 @@ export default function PricingPolicyPage() {
                     Astro Consultation
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#7B2D26] text-[#FFFDF9] font-bold">
-                    PRODUCT 1
+                    PERSONAL
                   </span>
                 </div>
                 <div className="space-y-0.5">
                   <div className="flex items-baseline gap-2">
                     <span className="text-xl sm:text-2xl font-black font-temple text-red-700 line-through decoration-red-600 decoration-2">₹2,100</span>
-                    <span className="text-2xl font-bold font-temple text-[#7B2D26]">Now Flat ₹1,051</span>
+                    <span className="text-2xl font-bold font-temple text-[#7B2D26]">₹1,051</span>
                   </div>
                   <div className="text-xs text-[#6B8E5A] font-semibold">
-                    First-Time Clients: 50% Savings Applied
+                    First Consultation: Save ₹1,049 (approx. 50%)
                   </div>
                 </div>
                 <p className="text-xs text-[#6E5545] mt-2">
-                  1-on-1 personal reading covering career, marriage, health, and remedies directly with Acharya Niraj Kumar.
+                  Detailed personal reading covering career, marriage, and remedies directly with Acharya Niraj Kumar — no fixed time limit, no per-minute charges.
                 </p>
               </div>
               <ul className="text-xs text-[#6E5545] space-y-1 pt-2 border-t border-[#E8D8C3]">
@@ -100,34 +98,34 @@ export default function PricingPolicyPage() {
               </ul>
             </div>
 
-            {/* Product 2: Vaastu Consultation */}
+            {/* Product 2: Comprehensive Vastu Consultation */}
             <div className="p-5 rounded-xl bg-[#F4F9F2] border border-[#6B8E5A]/40 space-y-3 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-[#2A4720] uppercase tracking-wider">
-                    Vaastu Consultation
+                    Comprehensive Vastu Consultation
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#6B8E5A] text-[#FFFDF9] font-bold">
-                    PRODUCT 2
+                    COMPREHENSIVE
                   </span>
                 </div>
                 <div className="space-y-0.5">
                   <div className="flex items-baseline gap-2">
                     <span className="text-xl sm:text-2xl font-black font-temple text-red-700 line-through decoration-red-600 decoration-2">₹25,000</span>
-                    <span className="text-2xl font-bold font-temple text-[#2A4720]">Now Flat ₹15,000</span>
+                    <span className="text-2xl font-bold font-temple text-[#2A4720]">₹15,000</span>
                   </div>
                   <div className="text-xs text-[#6B8E5A] font-semibold">
-                    Standing Promotional Price for Everyone
+                    Current Offer ₹15,000 | Regular ₹25,000
                   </div>
                 </div>
                 <p className="text-xs text-[#6E5545] mt-2">
-                  Comprehensive Devta Vaastu &amp; Energy Vaastu audit for residential, corporate, or industrial properties.
+                  Separate comprehensive Devta Vaastu &amp; Energy Vaastu consultation (distinct from the three property-audit services listed below).
                 </p>
               </div>
               <ul className="text-xs text-[#6E5545] space-y-1 pt-2 border-t border-[#6B8E5A]/30">
-                <li>&bull; 100% non-demolition, practical remedies</li>
-                <li>&bull; Open to all seekers (not limited to first-time)</li>
-                <li>&bull; Digital layout analysis or on-site audit</li>
+                <li>&bull; 16-zone directional energy mapping</li>
+                <li>&bull; Zero-demolition, practical remedies</li>
+                <li>&bull; Open to all seekers (no first-time restriction)</li>
               </ul>
             </div>
 
@@ -155,11 +153,58 @@ export default function PricingPolicyPage() {
                 </p>
               </div>
               <ul className="text-xs text-[#6E5545] space-y-1 pt-2 border-t border-[#E8D8C3]">
-                <li>&bull; High-precision Swiss Ephemeris calculations</li>
+                <li>&bull; High-precision astronomical calculations</li>
                 <li>&bull; Download unlocked upon payment verification</li>
-                <li>&bull; Lifetime access in your client portal</li>
+                <li>&bull; Access in your client portal</li>
               </ul>
             </div>
+          </div>
+
+          {/* All Four Distinct Vastu Services Schedule */}
+          <div className="pt-4 border-t border-[#E8D8C3] space-y-4">
+            <div>
+              <h3 className="text-base font-bold font-temple text-[#7B2D26]">
+                Vastu Consultation Services &amp; Separate Approved Fees
+              </h3>
+              <p className="text-xs text-[#6E5545] mt-1">
+                Vastu consultation fees vary according to the selected service. The applicable fee is displayed against each service before booking or submitting the relevant request.
+                <span className="block mt-1 font-hindi">
+                  वास्तु परामर्श शुल्क चुनी गई सेवा के अनुसार भिन्न होते हैं। बुकिंग या अनुरोध जमा करने से पहले प्रत्येक सेवा का लागू शुल्क स्पष्ट रूप से दिखाया जाता है।
+                </span>
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+              <div className="p-4 rounded-xl border border-[#E8D8C3] bg-[#FBF3E7]/50 space-y-1">
+                <span className="font-bold text-[#7B2D26] block">Residential Vastu Shastra</span>
+                <span className="text-[11px] text-[#6E5545] block">आवासीय वास्तु परामर्श</span>
+                <div className="font-temple text-xl font-bold text-[#3B2A1E] pt-1">₹2,499</div>
+                <span className="text-[10px] text-[#6E5545] block">Enquiry workflow on /vastu</span>
+              </div>
+              <div className="p-4 rounded-xl border border-[#E8D8C3] bg-[#FBF3E7]/50 space-y-1">
+                <span className="font-bold text-[#7B2D26] block">Corporate &amp; Retail Vastu</span>
+                <span className="text-[11px] text-[#6E5545] block">व्यावसायिक एवं कॉर्पोरेट वास्तु</span>
+                <div className="font-temple text-xl font-bold text-[#3B2A1E] pt-1">₹4,999</div>
+                <span className="text-[10px] text-[#6E5545] block">Enquiry workflow on /vastu</span>
+              </div>
+              <div className="p-4 rounded-xl border border-[#E8D8C3] bg-[#FBF3E7]/50 space-y-1">
+                <span className="font-bold text-[#7B2D26] block">Industrial &amp; Factory Vastu</span>
+                <span className="text-[11px] text-[#6E5545] block">औद्योगिक एवं फैक्ट्री वास्तु</span>
+                <div className="font-temple text-xl font-bold text-[#3B2A1E] pt-1">₹9,999</div>
+                <span className="text-[10px] text-[#6E5545] block">Enquiry workflow on /vastu</span>
+              </div>
+              <div className="p-4 rounded-xl border border-[#6B8E5A]/50 bg-[#F4F9F2] space-y-1">
+                <span className="font-bold text-[#2A4720] block">Comprehensive Vastu Consultation</span>
+                <span className="text-[11px] text-[#6E5545] block">संपूर्ण वास्तु परामर्श</span>
+                <div className="pt-1 flex items-baseline gap-1.5 flex-wrap">
+                  <span className="text-xs line-through text-red-700 font-bold">₹25,000</span>
+                  <span className="font-temple text-xl font-bold text-[#2A4720]">₹15,000</span>
+                </div>
+                <span className="text-[10px] text-[#2A4720] block">Booking checkout on /consult?product=vaastu</span>
+              </div>
+            </div>
+            <p className="text-[11px] text-[#6E5545]">
+              Note: Custom Corporate &amp; Industrial Vastu Advisory and annual retainership enquiries submitted via <Link href="/corporate-industrial-vastu-consultancy" className="text-[#7B2D26] underline font-semibold">/corporate-industrial-vastu-consultancy</Link> operate as separate confidential enquiries with no payment required upon enquiry submission.
+            </p>
           </div>
         </section>
 
@@ -171,28 +216,25 @@ export default function PricingPolicyPage() {
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
                 1. Pay-Per-Booking Model &amp; First-Time Client Rules
               </h2>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FBF3E7] text-[#C1662F] border border-[#E8A33D]/40">
-                Pending Lawyer Review
-              </span>
             </div>
             <p>
-              Aapka Astro provides transparent, respectful consultations without the stress of per-minute meters:
+              Aapka Astro provides transparent, detailed personal consultations without per-minute meters:
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong>Unified Flat Fee:</strong> For Astro Consultations, whether you prefer Voice Call, Video Call, or Live Chat, the fee remains identical. You select your preferred format when booking.
+                <strong>Unified Flat Fee &amp; No Fixed Consultation Duration:</strong> For personal Astro Consultations, whether you prefer Voice Call, Video Call, or Live Chat, the fee remains identical. Each individual booked consultation has no predetermined customer-facing time limit and no additional per-minute charges. (This applies to the single booked consultation, not unlimited future sessions or follow-ups.)
               </li>
               <li>
-                <strong>First-Time Astro Consultation Rule (₹1,051 vs ₹2,100):</strong> First-time clients pay Flat ₹1,051/- (Regular ₹2,100 — 50% introductory discount). Our server strictly validates whether the authenticated account has any prior confirmed, scheduled, or completed consultations. All returning clients pay the standard Flat ₹2,100/-. Only one open Astro booking is allowed per user at a time.
+                <strong>First-Time Astro Consultation Rule (₹1,051 vs ₹2,100):</strong> First-time clients pay Flat ₹1,051/- (Regular ₹2,100 — save ₹1,049, approximately 50%). Our server strictly validates whether the authenticated account has any prior confirmed, scheduled, or completed consultations. All returning clients pay the standard Flat ₹2,100/-. Only one open Astro booking is allowed per user at a time.
               </li>
               <li>
-                <strong>Vaastu Consultation Pricing:</strong> Flat ₹15,000/- (discounted from ₹25,000) is the standing promotional price available to all clients (residential, commercial, or industrial) with no first-time restriction.
+                <strong>Four Separate Vastu Consultation Services:</strong> Vastu consultation fees vary according to the selected service: Residential Vastu Shastra (<strong>₹2,499</strong>), Corporate &amp; Retail Vastu (<strong>₹4,999</strong>), Industrial &amp; Factory Vastu (<strong>₹9,999</strong>), and Comprehensive Vastu Consultation (Regular <strong>₹25,000</strong> | Current Offer <strong>₹15,000</strong>, open to all clients with no first-time restriction). The applicable fee is displayed against each service before booking or submitting the relevant request.
               </li>
               <li>
                 <strong>Kundli Full PDF Report:</strong> Instant online chart viewing is permanently free. A comprehensive, formatted downloadable PDF report is available for a one-time fee of Flat ₹501/-.
               </li>
               <li>
-                <strong>No Surprise Meter Deductions:</strong> You pay a single flat fee upfront per booking. There are no sudden call cut-offs or hidden recurring deductions.
+                <strong>No Surprise Meter Deductions:</strong> You pay a single flat fee upfront per booking. There are no surprise meter deductions, no running consultation timers, and no per-minute billing.
               </li>
             </ul>
           </section>
@@ -239,9 +281,6 @@ export default function PricingPolicyPage() {
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
                 3. Direct UPI QR Payment &amp; Manual Bank Verification
               </h2>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FBF3E7] text-[#C1662F] border border-[#E8A33D]/40">
-                Pending Lawyer Review
-              </span>
             </div>
             <ul className="list-disc pl-5 space-y-2">
               <li>
@@ -265,9 +304,6 @@ export default function PricingPolicyPage() {
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
                 4. Cancellation, Rescheduling &amp; Refund Terms
               </h2>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FBF3E7] text-[#C1662F] border border-[#E8A33D]/40">
-                Pending Lawyer Review
-              </span>
             </div>
             <ul className="list-disc pl-5 space-y-2">
               <li>
