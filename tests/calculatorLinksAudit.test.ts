@@ -188,7 +188,7 @@ describe("Calculator Routes & Internal Link Integrity Audit", () => {
 
     // 3. Homepage Kundli Section 'Open Full Screen Detailed Kundli' points to /kundli-generator
     const homeContent = fs.readFileSync(
-      path.join(rootDir, "src/app/page.tsx"),
+      path.join(rootDir, "src/components/home/HomePageClient.tsx"),
       "utf-8"
     );
     assert.ok(

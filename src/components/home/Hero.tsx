@@ -5,15 +5,28 @@ import Link from "next/link";
 import { AstrologerStateStore, AstrologerStatus, QueueItem } from "@/lib/store/astrologerStore";
 import { PhoneCall, Star, ArrowRight, Award } from "lucide-react";
 import { DiyaIcon } from "@/components/ui/DiyaIcon";
-import { PLACEHOLDER_ASTROLOGER, ADMIN_CONFIGURABLE_PRICING, FIRST_CONSULTATION_OFFER } from "@/config/placeholderContent";
+import { PLACEHOLDER_ASTROLOGER, FIRST_CONSULTATION_OFFER, IRIW_SILVER_MEDAL } from "@/config/placeholderContent";
 import { HeroImageCarousel } from "@/components/home/HeroImageCarousel";
 import { useLanguage } from "@/context/LanguageContext";
+import { HeroSlideData } from "@/config/heroSliderDefaults";
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  slide?: HeroSlideData;
+  headingTag?: "h1" | "h2";
+  isSlideActive?: boolean;
+}
+
+export const Hero: React.FC<HeroProps> = ({
+  slide,
+  headingTag = "h1",
+  isSlideActive = true,
+}) => {
   const { language } = useLanguage();
   const isHi = language === "hi";
   const [status, setStatus] = useState<AstrologerStatus>("AVAILABLE");
   const [queue, setQueue] = useState<QueueItem[]>([]);
+  const HeadingTag = headingTag;
+  const tabIndex = isSlideActive ? 0 : -1;
 
   const sync = async () => {
     try {
@@ -40,85 +53,95 @@ export const Hero: React.FC = () => {
     };
   }, []);
 
-  const queueLength = queue.length;
-  const estimatedWait = (queueLength + 1) * 7;
+  const _queueLength = queue.length;
+  void _queueLength;
+
+  const eyebrowText = isHi
+    ? slide?.eyebrowHi || PLACEHOLDER_ASTROLOGER.taglineHi
+    : slide?.eyebrow || PLACEHOLDER_ASTROLOGER.tagline;
 
   return (
-    <section className="relative overflow-hidden bg-[#FBF3E7] pt-8 pb-16 lg:pt-14 lg:pb-24 mandala-bg">
+    <div className="relative overflow-hidden bg-[#FBF3E7] pt-8 pb-12 lg:pt-12 lg:pb-14 mandala-bg h-full min-h-[480px] sm:min-h-[520px] lg:min-h-[580px] flex items-start lg:items-center">
       {/* Subtle Warm Amber Glow Behind */}
       <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[500px] w-[500px] rounded-full bg-[#E8A33D]/10 blur-3xl" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Core Identity & Temple Callout */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Live Astrologer Presence Badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E8D8C3] bg-[#FFFDF9] px-4 py-1.5 text-xs font-semibold shadow-sm">
-              <DiyaIcon size={16} />
-              <div className="relative flex items-center">
-                {status === "AVAILABLE" && (
-                  <>
-                    <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#6B8E5A] opacity-75" />
-                    <span className="relative h-2 w-2 rounded-full bg-[#6B8E5A]" />
-                  </>
-                )}
-                {status === "BUSY" && (
-                  <>
-                    <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#E8A33D] opacity-75" />
-                    <span className="relative h-2 w-2 rounded-full bg-[#E8A33D]" />
-                  </>
-                )}
-                {(status === "BREAK" || status === "OFFLINE") && (
-                  <span className="relative h-2 w-2 rounded-full bg-[#A8988B]" />
-                )}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Live Astrologer Presence Badge + Small Silver Medallist Badge */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E8D8C3] bg-[#FFFDF9] px-4 py-1.5 text-xs font-semibold shadow-sm">
+                <DiyaIcon size={16} />
+                <div className="relative flex items-center">
+                  {status === "AVAILABLE" && (
+                    <>
+                      <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#3F6331] opacity-75" />
+                      <span className="relative h-2 w-2 rounded-full bg-[#3F6331]" />
+                    </>
+                  )}
+                  {status === "BUSY" && (
+                    <>
+                      <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#E8A33D] opacity-75" />
+                      <span className="relative h-2 w-2 rounded-full bg-[#E8A33D]" />
+                    </>
+                  )}
+                  {(status === "BREAK" || status === "OFFLINE") && (
+                    <span className="relative h-2 w-2 rounded-full bg-[#A8988B]" />
+                  )}
+                </div>
+
+                <span className="text-[#3B2A1E]">
+                  {status === "AVAILABLE" &&
+                    (isHi ? (
+                      <>
+                        <strong className="text-[#2D5020]">आचार्य नीरज कुमार ऑनलाइन हैं:</strong> 1-on-1 परामर्श के लिए उपलब्ध
+                      </>
+                    ) : (
+                      <>
+                        <strong className="text-[#2D5020]">{PLACEHOLDER_ASTROLOGER.displayName} is Online:</strong> Ready for 1-on-1 Consultation
+                      </>
+                    ))}
+                  {status === "BUSY" &&
+                    (isHi ? (
+                      <>
+                        <strong className="text-[#8F4216]">परामर्श में व्यस्त:</strong> आचार्य जी सत्र में हैं &bull; अगला स्लॉट शीघ्र उपलब्ध होगा
+                      </>
+                    ) : (
+                      <>
+                        <strong className="text-[#8F4216]">In Session:</strong> Acharya Ji is consulting &bull; Next slot opens shortly
+                      </>
+                    ))}
+                  {status === "BREAK" &&
+                    (isHi
+                      ? "आचार्य जी लघु विश्राम पर हैं • शीघ्र वापस लौटेंगे"
+                      : "Acharya Ji on brief break • Resumes shortly")}
+                  {status === "OFFLINE" &&
+                    (isHi
+                      ? "आचार्य जी ऑफलाइन हैं • अगला स्लॉट: कल सुबह 10 बजे"
+                      : "Acharya Ji is Offline • Next slot: Tomorrow 10 AM")}
+                </span>
               </div>
 
-              {/* PLACEHOLDER: replace with real content */}
-              <span className="text-[#3B2A1E]">
-                {status === "AVAILABLE" &&
-                  (isHi ? (
-                    <>
-                      <strong className="text-[#6B8E5A]">आचार्य नीरज कुमार ऑनलाइन हैं:</strong> 1-on-1 परामर्श के लिए उपलब्ध
-                    </>
-                  ) : (
-                    <>
-                      <strong className="text-[#6B8E5A]">{PLACEHOLDER_ASTROLOGER.displayName} is Online:</strong> Ready for 1-on-1 Consultation
-                    </>
-                  ))}
-                {status === "BUSY" &&
-                  (isHi ? (
-                    <>
-                      <strong className="text-[#C1662F]">परामर्श में व्यस्त:</strong> आचार्य जी सत्र में हैं &bull; अगला स्लॉट शीघ्र उपलब्ध होगा
-                    </>
-                  ) : (
-                    <>
-                      <strong className="text-[#C1662F]">In Session:</strong> Acharya Ji is consulting &bull; Next slot opens shortly
-                    </>
-                  ))}
-                {status === "BREAK" &&
-                  (isHi
-                    ? "आचार्य जी लघु विश्राम पर हैं • शीघ्र वापस लौटेंगे"
-                    : "Acharya Ji on brief break • Resumes shortly")}
-                {status === "OFFLINE" &&
-                  (isHi
-                    ? "आचार्य जी ऑफलाइन हैं • अगला स्लॉट: कल सुबह 10 बजे"
-                    : "Acharya Ji is Offline • Next slot: Tomorrow 10 AM")}
+              <span
+                data-testid="hero-silver-medal-badge"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A059] bg-[#FFFDF9] px-3 py-1.5 text-[11px] font-bold text-[#5C4415] shadow-2xs"
+              >
+                <Award className="h-3.5 w-3.5 text-[#7B2D26] shrink-0" aria-hidden="true" />
+                <span>{isHi ? IRIW_SILVER_MEDAL.badgeTextHi : IRIW_SILVER_MEDAL.badgeText}</span>
               </span>
             </div>
 
             {/* Main Headline & Tagline */}
-            {/* PLACEHOLDER: replace with real content */}
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#C1662F] font-temple mb-2">
-                {isHi
-                  ? "जहाँ आध्यात्मिक विज्ञान मिलता है कॉर्पोरेट अनुभव से"
-                  : PLACEHOLDER_ASTROLOGER.tagline}
+              <div className="text-xs font-bold uppercase tracking-wider text-[#8F4216] font-temple mb-2">
+                {eyebrowText}
               </div>
-              <h1 className="font-temple text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#7B2D26] leading-tight">
+              <HeadingTag className="font-temple text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#7B2D26] leading-tight">
                 {isHi ? (
                   <>
                     प्रामाणिक वैदिक मार्गदर्शन,{" "}
-                    <span className="text-[#C1662F] underline decoration-[#E8A33D] decoration-2 underline-offset-8">
+                    <span className="text-[#8F4216] underline decoration-[#E8A33D] decoration-2 underline-offset-8">
                       आचार्य नीरज कुमार
                     </span>{" "}
                     के साथ
@@ -126,24 +149,22 @@ export const Hero: React.FC = () => {
                 ) : (
                   <>
                     Sacred Vedic Wisdom, Guided by{" "}
-                    <span className="text-[#C1662F] underline decoration-[#E8A33D] decoration-2 underline-offset-8">
+                    <span className="text-[#8F4216] underline decoration-[#E8A33D] decoration-2 underline-offset-8">
                       {PLACEHOLDER_ASTROLOGER.displayName}
                     </span>
                   </>
                 )}
-              </h1>
+              </HeadingTag>
             </div>
 
-            {/* About / Bio Placeholder */}
-            {/* PLACEHOLDER: replace with real content */}
-            <p className="text-base sm:text-lg text-[#6E5545] leading-relaxed max-w-2xl font-body">
+            {/* About / Bio (concise on narrow mobile so CTAs fit above the fold; full bio on sm+) */}
+            <p className="text-sm sm:text-base text-[#5C4637] leading-relaxed max-w-2xl font-body line-clamp-5 sm:line-clamp-none">
               {isHi
                 ? "आपका एस्ट्रो का नेतृत्व आचार्य नीरज कुमार द्वारा किया जाता है, जो गहन पारंपरिक वैदिक ज्ञान और दो दशकों से अधिक के वरिष्ठ कॉर्पोरेट नेतृत्व अनुभव का अनूठा संगम प्रस्तुत करते हैं। भारतीय विद्या भवन (के.एन. राव संस्थान) से ज्योतिष आचार्य, इग्नू से एम.ए. ज्योतिष तथा 15,000+ कुंडलियों के अनुभव के साथ वे व्यवहारिक ज्योतिषीय और वास्तु मार्गदर्शन प्रदान करते हैं।"
                 : PLACEHOLDER_ASTROLOGER.bio}
             </p>
 
             {/* First Consultation 50% Off Offer Pill */}
-            {/* PLACEHOLDER: replace with real content */}
             <div className="inline-flex items-center gap-2 rounded-xl border border-[#E8A33D]/50 bg-[#FAF1E4] px-3.5 py-2 text-xs font-bold text-[#7B2D26]">
               <span className="rounded-md bg-[#7B2D26] px-2 py-0.5 text-[10px] uppercase text-white font-temple">
                 {isHi ? "प्रारंभिक छूट" : "Introductory Offer"}
@@ -156,24 +177,27 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
               <Link
-                href="/consult"
-                className="group flex items-center justify-center gap-3 rounded-xl bg-[#7B2D26] px-8 py-4 text-sm font-bold text-[#FBF3E7] shadow-md hover:bg-[#64221C] transition-all active:scale-[0.99]"
+                href={slide?.primaryCtaHref || "/consult"}
+                tabIndex={tabIndex}
+                className="group flex items-center justify-center gap-3 rounded-xl bg-[#7B2D26] px-7 py-3.5 text-sm font-bold text-[#FBF3E7] shadow-md hover:bg-[#64221C] transition-all active:scale-[0.99]"
               >
-                <PhoneCall className="h-4 w-4 text-[#E8A33D]" />
+                <PhoneCall className="h-4 w-4 text-[#F5C563]" />
                 <span>
                   {isHi
-                    ? status === "AVAILABLE"
-                      ? "लाइव परामर्श बुक करें"
-                      : status === "BUSY"
-                      ? "अगला सत्र बुक करें"
-                      : "प्राथमिक स्लॉट बुक करें"
-                    : status === "AVAILABLE"
-                    ? "Book Live Consultation"
-                    : status === "BUSY"
-                    ? "Book Next Session"
-                    : "Book Priority Slot"}
+                    ? slide?.primaryCtaLabelHi ||
+                      (status === "AVAILABLE"
+                        ? "लाइव परामर्श बुक करें"
+                        : status === "BUSY"
+                        ? "अगला सत्र बुक करें"
+                        : "प्राथमिक स्लॉट बुक करें")
+                    : slide?.primaryCtaLabel ||
+                      (status === "AVAILABLE"
+                        ? "Book Live Consultation"
+                        : status === "BUSY"
+                        ? "Book Next Session"
+                        : "Book Priority Slot")}
                 </span>
                 <span className="rounded-md bg-[#E8A33D] px-2 py-0.5 text-xs font-black text-[#3B2A1E] inline-flex items-center gap-1">
                   <span className="line-through decoration-red-700 decoration-2 text-red-900 font-black text-xs">₹2,100</span>
@@ -181,26 +205,38 @@ export const Hero: React.FC = () => {
                 </span>
               </Link>
 
-              <Link
-                href="/kundli-generator"
-                className="flex items-center justify-center gap-2 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] px-6 py-4 text-sm font-bold text-[#3B2A1E] hover:border-[#C1662F] hover:bg-[#FBF3E7] transition-all shadow-sm"
-              >
-                <span>{isHi ? "मुफ़्त जन्म कुंडली बनाएँ" : "Calculate Free Janam Kundli"}</span>
-                <ArrowRight className="h-4 w-4 text-[#C1662F]" />
-              </Link>
+              {slide?.secondaryCtaHref && slide.secondaryCtaHref !== "/kundli-generator" ? (
+                <Link
+                  href={slide.secondaryCtaHref}
+                  tabIndex={tabIndex}
+                  className="flex items-center justify-center gap-2 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] px-6 py-3.5 text-sm font-bold text-[#3B2A1E] hover:border-[#C1662F] hover:bg-[#FBF3E7] transition-all shadow-sm"
+                >
+                  <span>{isHi ? slide.secondaryCtaLabelHi || "मुफ़्त जन्म कुंडली बनाएँ" : slide.secondaryCtaLabel || "Calculate Free Janam Kundli"}</span>
+                  <ArrowRight className="h-4 w-4 text-[#8F4216]" />
+                </Link>
+              ) : (
+                <Link
+                  href="/kundli-generator"
+                  tabIndex={tabIndex}
+                  className="flex items-center justify-center gap-2 rounded-xl border border-[#E8D8C3] bg-[#FFFDF9] px-6 py-3.5 text-sm font-bold text-[#3B2A1E] hover:border-[#C1662F] hover:bg-[#FBF3E7] transition-all shadow-sm"
+                >
+                  <span>{isHi ? slide?.secondaryCtaLabelHi || "मुफ़्त जन्म कुंडली बनाएँ" : slide?.secondaryCtaLabel || "Calculate Free Janam Kundli"}</span>
+                  <ArrowRight className="h-4 w-4 text-[#8F4216]" />
+                </Link>
+              )}
             </div>
 
             {/* Trust Proof Points */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#E8D8C3] max-w-xl">
+            <div className="grid grid-cols-3 gap-6 pt-5 border-t border-[#E8D8C3] max-w-xl">
               <div>
                 <div className="font-temple text-2xl sm:text-3xl font-bold text-[#7B2D26]">20+</div>
-                <div className="text-xs text-[#6E5545] font-medium">
+                <div className="text-xs text-[#5C4637] font-medium">
                   {isHi ? "वर्षों का वैदिक अनुभव" : "Years Vedic Mastery"}
                 </div>
               </div>
               <div>
                 <div className="font-temple text-2xl sm:text-3xl font-bold text-[#7B2D26]">15,000+</div>
-                <div className="text-xs text-[#6E5545] font-medium">
+                <div className="text-xs text-[#5C4637] font-medium">
                   {isHi ? "पूर्ण परामर्श" : "Consultations Completed"}
                 </div>
               </div>
@@ -208,7 +244,7 @@ export const Hero: React.FC = () => {
                 <div className="font-temple text-xl sm:text-2xl font-bold text-[#7B2D26]">
                   {isHi ? "ज्योतिष आचार्य" : "Jyotish Acharya"}
                 </div>
-                <div className="text-xs text-[#6E5545] font-medium">
+                <div className="text-xs text-[#5C4637] font-medium">
                   {isHi ? "भारतीय विद्या भवन" : "Bhartiya Vidya Bhawan"}
                 </div>
               </div>
@@ -229,17 +265,17 @@ export const Hero: React.FC = () => {
               {/* Bio & Credentials */}
               <div className="space-y-3">
                 <div>
-                  <h3 className="font-temple text-xl font-bold text-[#7B2D26]">
+                  <h2 className="font-temple text-xl font-bold text-[#7B2D26]">
                     {isHi ? "आचार्य नीरज कुमार" : PLACEHOLDER_ASTROLOGER.displayName}
-                  </h3>
-                  <p className="text-xs font-bold text-[#C1662F] font-temple">
+                  </h2>
+                  <p className="text-xs font-bold text-[#8F4216] font-temple">
                     {isHi
-                      ? "जहाँ आध्यात्मिक विज्ञान मिलता है कॉर्पोरेट अनुभव से"
+                      ? PLACEHOLDER_ASTROLOGER.taglineHi
                       : PLACEHOLDER_ASTROLOGER.tagline}
                   </p>
                 </div>
 
-                <p className="text-xs text-[#6E5545] leading-relaxed line-clamp-3 font-body">
+                <p className="text-xs text-[#5C4637] leading-relaxed line-clamp-3 font-body">
                   {isHi
                     ? "भारतीय विद्या भवन, नई दिल्ली के ज्योतिष संस्थान से प्रमाणित ज्योतिष आचार्य और DivyVastu द्वारा प्रमाणित लॉजिकल वास्तु विशेषज्ञ। बिना तोड़-फोड़ के व्यावहारिक वैदिक और वास्तु उपाय।"
                     : "Certified Jyotish Acharya from the Institute of Astrology, Bharatiya Vidya Bhawan, New Delhi, and certified Logical Vastu™ Expert by DivyVastu. Direct, practical Vedic astrology and non-demolition space remedies."}
@@ -264,6 +300,7 @@ export const Hero: React.FC = () => {
                 <div className="pt-2">
                   <Link
                     href="/consult"
+                    tabIndex={tabIndex}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#7B2D26]/10 py-3 text-xs font-bold text-[#7B2D26] border border-[#7B2D26]/30 hover:bg-[#7B2D26] hover:text-[#FBF3E7] transition-all"
                   >
                     <span>
@@ -279,6 +316,6 @@ export const Hero: React.FC = () => {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };

@@ -13,6 +13,20 @@ export interface HeroCarouselSlide {
 
 export const HERO_SLIDES: HeroCarouselSlide[] = [
   {
+    src: "/gallery/convocation_2026_silver_medal.jpg",
+    alt: "Acharya Niraj Kumar receiving his Diploma in Astrology – Praveen (3rd Level) certificate while wearing the Silver Medal at the IRIW Convocation, 6 December 2026",
+    badge: "Silver Medallist, IRIW",
+    caption: "IRIW Convocation, 6 December 2026",
+    objectPosition: "object-[50%_22%]",
+  },
+  {
+    src: "/gallery/acharya_niraj_portrait_2026.jpg",
+    alt: "Portrait of Acharya Niraj Kumar, Vedic Astrologer and Vastu Consultant",
+    badge: "Jyotish Acharya & Vastu Expert",
+    caption: "Acharya Niraj Kumar — Vedic Astrologer",
+    objectPosition: "object-top",
+  },
+  {
     src: "/gallery/felicitation_pashupati_award.jpg",
     alt: "Acharya Niraj Kumar receiving felicitation honor and memento",
     badge: "Jyotish Acharya & Vastu Expert",
@@ -31,20 +45,6 @@ export const HERO_SLIDES: HeroCarouselSlide[] = [
     alt: "Acharya Niraj Kumar receiving floral greeting from senior dignitary",
     badge: "Jyotish Acharya & Vastu Expert",
     caption: "Stage Greeting by Senior Dignitaries",
-    objectPosition: "object-top",
-  },
-  {
-    src: "/gallery/Getting_Certificates.jpg",
-    alt: "Acharya Niraj Kumar at Live Vastu Workshop Haridwar",
-    badge: "Jyotish Acharya & Vastu Expert",
-    caption: "Live Vastu Workshop Felicitation",
-    objectPosition: "object-top",
-  },
-  {
-    src: "/gallery/Getting_Awards.jpg",
-    alt: "Acharya Niraj Kumar receiving stage award",
-    badge: "Jyotish Acharya & Vastu Expert",
-    caption: "Distinguished Service Award",
     objectPosition: "object-top",
   },
   {
@@ -137,6 +137,8 @@ export const HeroImageCarousel: React.FC = () => {
               <img
                 src={slide.src}
                 alt={slide.alt}
+                loading="lazy"
+                decoding="async"
                 className={`h-full w-full object-cover ${slide.objectPosition || "object-top"} filter contrast-[1.02] transition-transform duration-700 ease-out ${
                   isActive ? "scale-100" : "scale-[1.02]"
                 }`}
@@ -207,12 +209,16 @@ export const HeroImageCarousel: React.FC = () => {
                 aria-selected={isDotActive}
                 aria-label={`Show ${slide.badge} (${dotIdx + 1} of ${HERO_SLIDES.length})`}
                 onClick={() => setCurrentIndex(dotIdx)}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  isDotActive
-                    ? "w-5 bg-[#C1662F] shadow-xs"
-                    : "w-1.5 bg-[#E8D8C3] hover:bg-[#C1662F]/60"
-                }`}
-              />
+                className="inline-flex h-6 min-w-[24px] items-center justify-center px-0.5 cursor-pointer"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    isDotActive
+                      ? "w-5 bg-[#C1662F] shadow-xs"
+                      : "w-1.5 bg-[#E8D8C3] hover:bg-[#C1662F]/60"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

@@ -27,7 +27,7 @@ test("Trust Marks & Claims Audit: Unconfirmed '32 Countries' claim removed", () 
 });
 
 test("Homepage Sacred Action Banner: Reassurance bar retains client-confirmed claim without country metrics", () => {
-  const homePath = path.join(process.cwd(), "src/app/page.tsx");
+  const homePath = path.join(process.cwd(), "src/components/home/HomePageClient.tsx");
   const homeContent = fs.readFileSync(homePath, "utf-8");
 
   assert.ok(

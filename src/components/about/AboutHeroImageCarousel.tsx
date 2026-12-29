@@ -41,10 +41,10 @@ const SLIDES: CarouselSlide[] = [
     objectPosition: "object-center",
   },
   {
-    src: "/gallery/Awards_Receiving.jpg",
-    alt: "Acharya Niraj Kumar memento presentation",
-    badge: "Memento Presentation",
-    caption: "Memento presentation by state dignitary",
+    src: "/gallery/convocation_2026_silver_medal.jpg",
+    alt: "Acharya Niraj Kumar receiving his Diploma in Astrology – Praveen (3rd Level) certificate while wearing the Silver Medal at the IRIW Convocation, 6 December 2026",
+    badge: "IRIW Convocation 2026",
+    caption: "Silver Medal & Diploma certificate presentation at IRIW Convocation, 6 December 2026",
     objectPosition: "object-top",
   },
 ];

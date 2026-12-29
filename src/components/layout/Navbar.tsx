@@ -616,6 +616,19 @@ const MainSiteNavbar: React.FC = () => {
                 : "gap-2.5 min-[1360px]:gap-3.5 min-[1440px]:gap-4 2xl:gap-4"
             }`}
           >
+            {/* First Item: Corporate Vastu */}
+            <Link
+              href="/corporate-industrial-vastu-consultancy"
+              data-testid="desktop-nav-corporate-vastu"
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] 2xl:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                isCorporateVastuPage
+                  ? "border-[#0B1B32] bg-[#0B1B32] text-[#FAF8F4]"
+                  : "border-[#C5A059]/80 bg-[#0B1B32]/5 text-[#0B1B32] hover:bg-[#0B1B32] hover:text-[#FAF8F4] hover:border-[#0B1B32]"
+              }`}
+            >
+              Corporate Vastu
+            </Link>
+
             {/* Group 1: Horoscope (Dropdown) */}
             {renderDesktopDropdown(
               "horoscope",
@@ -650,18 +663,6 @@ const MainSiteNavbar: React.FC = () => {
               }`}
             >
               {isHi ? "सेवाएँ" : "Services"}
-            </Link>
-
-            {/* Direct Link: Corporate Vastu */}
-            <Link
-              href="/corporate-industrial-vastu-consultancy"
-              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] 2xl:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                isCorporateVastuPage
-                  ? "border-[#0B1B32] bg-[#0B1B32] text-[#FAF8F4]"
-                  : "border-[#C5A059]/80 bg-[#0B1B32]/5 text-[#0B1B32] hover:bg-[#0B1B32] hover:text-[#FAF8F4] hover:border-[#0B1B32]"
-              }`}
-            >
-              Corporate Vastu
             </Link>
 
             {/* Direct Link: About Us */}
@@ -867,6 +868,21 @@ const MainSiteNavbar: React.FC = () => {
         {/* Mobile/Tablet Menu Drawer — Preserves Exact Grouped Structure with Tap-to-Expand Sections */}
         {mobileMenuOpen && (
           <div className="border-t border-[#E8D8C3] bg-[#FFFDF9] px-4 py-4 xl:hidden max-h-[82vh] overflow-y-auto space-y-2.5 shadow-xl">
+            {/* First Item — Corporate Vastu */}
+            <Link
+              href="/corporate-industrial-vastu-consultancy"
+              data-testid="mobile-nav-corporate-vastu"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-xs font-bold transition-colors ${
+                isCorporateVastuPage
+                  ? "border-[#0B1B32] bg-[#0B1B32] text-[#FAF8F4]"
+                  : "border-[#C5A059]/70 bg-[#0B1B32] text-[#FAF8F4] hover:bg-[#162E52]"
+              }`}
+            >
+              <span className="whitespace-nowrap">Corporate Vastu</span>
+              <span className="text-[#C5A059]">&rarr;</span>
+            </Link>
+
             {/* Expandable Dropdown Groups (1: Horoscope, 2: Kundli & Matching, 3: Panchang & Festivals) */}
             {(
               [
@@ -945,20 +961,6 @@ const MainSiteNavbar: React.FC = () => {
             >
               <span>{isHi ? "वैदिक सेवाएँ एवं पूजा" : "Services (Puja, Vastu & Remedies)"}</span>
               <span className="text-[#7B2D26] font-bold">&rarr;</span>
-            </Link>
-
-            {/* Direct Link — Corporate Vastu */}
-            <Link
-              href="/corporate-industrial-vastu-consultancy"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-xs font-bold transition-colors ${
-                isCorporateVastuPage
-                  ? "border-[#0B1B32] bg-[#0B1B32] text-[#FAF8F4]"
-                  : "border-[#C5A059]/60 bg-[#0B1B32]/5 text-[#0B1B32] hover:bg-[#0B1B32]/10"
-              }`}
-            >
-              <span>Corporate Vastu</span>
-              <span className={isCorporateVastuPage ? "text-[#C5A059]" : "text-[#0B1B32]"}>&rarr;</span>
             </Link>
 
             {/* Direct Link — About Us */}

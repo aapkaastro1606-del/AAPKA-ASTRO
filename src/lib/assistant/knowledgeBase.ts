@@ -25,7 +25,7 @@ export interface ServiceDetail {
 export const ASSISTANT_KNOWLEDGE = {
   brand: {
     name: "Aapka Astro",
-    tagline: "Where Spiritual Science Meets Corporate Insight",
+    tagline: "Aligning Business Spaces with Vision, Growth & Harmony",
     founder: "Acharya Niraj Kumar",
     lineage: "Baidyanath Dham, Deoghar • Late Guru Shri B. B. Tiwari • Bhartiya Vidya Bhawan (K.N. Rao Institute)",
     websiteUrl: "https://www.aapkaastro.com",
@@ -41,6 +41,7 @@ export const ASSISTANT_KNOWLEDGE = {
       "Jyotish Acharya — Bharatiya Vidya Bhawan (Institute of Astrology, New Delhi)",
       "M.A. in Jyotish (IGNOU, 2024)",
       "Nadi Parveen — Indian Council of Astrological Sciences (ICAS)",
+      "Silver Medal, Diploma in Astrology – Praveen (3rd Level), one-year course, 2022–2023, 89% marks — Institute for Research in Indian Wisdom (IRIW)",
       "Jyotish Prabhakar — IRIW under Dr. Pawan Sinha",
       "Jyotish Visharad & Jyotish Mani — Bharat Jyotish Vidyapith",
       "Logical Vastu™ Expert — DivyVastu (ISO 9001:2015 certified)",

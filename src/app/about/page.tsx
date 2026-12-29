@@ -5,6 +5,7 @@ import {
   PLACEHOLDER_ASTROLOGER,
   PLACEHOLDER_SOCIAL_LINKS,
   FLAT_CONSULTATION_PRICING,
+  IRIW_SILVER_MEDAL,
 } from "@/config/placeholderContent";
 import { MandalaDivider } from "@/components/ui/MandalaDivider";
 import { DiyaIcon } from "@/components/ui/DiyaIcon";
@@ -577,6 +578,56 @@ export default function AboutPage() {
                   </span>
                 </li>
               </ul>
+            </div>
+          </div>
+
+          {/* Highlighted Credential: IRIW Silver Medal (exact certificate facts; academic paper title only) */}
+          <div
+            id="credentials"
+            data-testid="about-silver-medal-credential"
+            className="mb-10 rounded-3xl border-2 border-[#C5A059] bg-[#FFFDF9] p-6 sm:p-8 shadow-md"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+              <div className="md:col-span-5">
+                <div className="overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FBF3E7] shadow-sm">
+                  <img
+                    src={IRIW_SILVER_MEDAL.certificateImage}
+                    alt={IRIW_SILVER_MEDAL.certificateAlt}
+                    width={1050}
+                    height={1301}
+                    className="w-full h-auto block object-contain"
+                  />
+                </div>
+              </div>
+              <div className="md:col-span-7 space-y-4">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A059] bg-[#FAF1E4] px-3.5 py-1 text-xs font-bold text-[#5C4415]">
+                  <Award className="h-4 w-4 text-[#7B2D26]" aria-hidden="true" />
+                  <span>{IRIW_SILVER_MEDAL.badgeText}</span>
+                </div>
+                <h3 className="font-temple text-2xl sm:text-3xl font-bold text-[#7B2D26] leading-snug">
+                  {IRIW_SILVER_MEDAL.award}, {IRIW_SILVER_MEDAL.course}
+                </h3>
+                <dl className="space-y-2.5 text-sm text-[#3B2A1E]">
+                  <div className="flex flex-col sm:flex-row sm:gap-2">
+                    <dt className="font-bold text-[#7B2D26] shrink-0">Award &amp; Standing:</dt>
+                    <dd>
+                      {IRIW_SILVER_MEDAL.award} &bull; {IRIW_SILVER_MEDAL.duration} &bull; {IRIW_SILVER_MEDAL.session} &bull; {IRIW_SILVER_MEDAL.marks}
+                    </dd>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:gap-2">
+                    <dt className="font-bold text-[#7B2D26] shrink-0">Institute:</dt>
+                    <dd>{IRIW_SILVER_MEDAL.institute}</dd>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:gap-2">
+                    <dt className="font-bold text-[#7B2D26] shrink-0">Signed by:</dt>
+                    <dd>{IRIW_SILVER_MEDAL.signatories}</dd>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:gap-2">
+                    <dt className="font-bold text-[#7B2D26] shrink-0">Research Paper (Academic Title):</dt>
+                    <dd className="italic">&ldquo;{IRIW_SILVER_MEDAL.researchPaperTitle}&rdquo;</dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </div>
 

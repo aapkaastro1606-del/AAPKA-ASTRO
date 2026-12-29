@@ -5,6 +5,7 @@ import { ContentModelService } from "@/lib/services/contentModelService";
 import { seedContentModel } from "@/lib/content/contentSeeder";
 import { parseAndValidateJsonBody, checkAdminRateLimit } from "@/lib/admin/rateLimitAndValidation";
 import { revalidateAffectedContent } from "@/lib/content/revalidation";
+import { HeroSliderService } from "@/lib/services/heroSliderService";
 
 export const dynamic = "force-dynamic";
 
@@ -206,6 +207,29 @@ export async function POST(req: NextRequest) {
         success: true,
         message: "FAQ visibility toggled successfully.",
         content: updated,
+      });
+    }
+
+    // Sub-action: Save Two-Slide Homepage Hero Banner Slides
+    if (body.action === "save_hero_slides" && Array.isArray(body.slides)) {
+      if (body.slides.length === 0) {
+        return NextResponse.json(
+          { success: false, message: "At least one hero slide is required." },
+          { status: 400 }
+        );
+      }
+      const savedSlides = await HeroSliderService.saveSlides(
+        body.slides,
+        actorEmail,
+        body.changeSummary || "Updated homepage hero banner slides"
+      );
+      revalidateAffectedContent("heroSlides");
+      const updatedStudio = await ContentStudioService.getContent();
+      return NextResponse.json({
+        success: true,
+        message: "Hero banner slides saved successfully.",
+        heroSlides: savedSlides,
+        content: updatedStudio,
       });
     }
 

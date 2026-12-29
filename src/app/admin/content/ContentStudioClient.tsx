@@ -41,6 +41,7 @@ import {
   Tv,
 } from "lucide-react";
 import { LiveTvSettingsEditor } from "@/components/admin/LiveTvSettingsEditor";
+import { HeroSlidesEditor } from "./HeroSlidesEditor";
 import { AdminHelpPanel } from "@/components/admin/AdminHelpPanel";
 import { parseFetchError, DataStateError } from "@/components/admin/DataStateView";
 import { CharacterCount } from "@/components/content/CharacterCount";
@@ -1089,7 +1090,7 @@ export default function ContentStudioClient({
                           })
                         }
                         className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#7B2D26]"
-                        placeholder="Where Spiritual Science Meets Corporate Insight"
+                        placeholder="Aligning Business Spaces with Vision, Growth & Harmony"
                       />
                       <p className="text-[11px] text-stone-500 mt-1">Displayed in website footer next to the sanctum logo</p>
                     </div>
@@ -1210,6 +1211,8 @@ export default function ContentStudioClient({
         {/* TAB 3: HERO & ANNOUNCEMENT BANNER */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "hero" && (
+          <>
+          <HeroSlidesEditor initialSlides={content.heroSlides} canManage={canManage} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-7 bg-white p-6 rounded-xl border border-stone-200 shadow-xs space-y-5">
               <div>
@@ -1264,7 +1267,7 @@ export default function ContentStudioClient({
                           });
                         }}
                         className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#7B2D26]"
-                        placeholder="Where Spiritual Science Meets Corporate Insight"
+                        placeholder="Aligning Business Spaces with Vision, Growth & Harmony"
                       />
                     </div>
 
@@ -1834,6 +1837,7 @@ export default function ContentStudioClient({
               </div>
             </div>
           </div>
+          </>
         )}
 
         {/* ------------------------------------------------------------------ */}
