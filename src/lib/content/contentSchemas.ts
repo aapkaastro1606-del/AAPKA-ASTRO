@@ -15,7 +15,7 @@ export const ContactContentSchema = z.object({
   sanctumCity: z.string().default("Noida, G.B. Nagar - U.P. 201301"),
   address: z.string().default("Unit No. A-1212 D, Tower A, Spectrum@Metro Phase 1, Sector 75, Noida, G.B. Nagar - U.P. 201301"),
   operatingHours: z.string().default("Monday – Sunday: 7:00 AM – 11:00 PM IST"),
-  footerTagline: z.string().default("Where Spiritual Science Meets Corporate Insight"),
+  footerTagline: z.string().default("Aligning Business Spaces with Vision, Growth & Harmony"),
 });
 
 export const SocialPlatformSchema = z.object({
@@ -35,7 +35,7 @@ export const SocialContentSchema = z.object({
 
 export const HeroContentSchema = z.object({
   badgeText: z.string().default("20+ Years Mastery • Certified Jyotish Acharya"),
-  headline: z.string().default("Where Spiritual Science Meets Corporate Insight"),
+  headline: z.string().default("Aligning Business Spaces with Vision, Growth & Harmony"),
   subheadline: z.string().default("Deep traditional learning and rare corporate leadership experience across 15,000+ chart analyses."),
   experienceYears: z.string().default("20+"),
   consultationsCount: z.string().default("15,000+ Consultations"),
@@ -115,6 +115,21 @@ export const LegalPageSchema = z.object({
   lastUpdated: z.string().default(""),
 });
 
+export const HeroSlideSchema = z.object({
+  kind: z.enum(["corporate", "astrology"]).default("corporate"),
+  eyebrow: z.string().min(1, "Eyebrow is required"),
+  headline: z.string().min(1, "Headline is required"),
+  subline: z.string().default(""),
+  primaryCtaLabel: z.string().min(1, "Primary button text is required"),
+  primaryCtaHref: z.string().min(1, "Primary button link is required"),
+  secondaryCtaLabel: z.string().default(""),
+  secondaryCtaHref: z.string().default(""),
+  imageUrl: z.string().min(1, "Image URL is required"),
+  imageAlt: z.string().default(""),
+  order: z.number().int().default(1),
+  visible: z.boolean().default(true),
+});
+
 export const GenericContentSchema = z.record(z.string(), z.any());
 
 export const COLLECTION_SCHEMAS: Record<string, z.ZodType<any>> = {
@@ -122,6 +137,7 @@ export const COLLECTION_SCHEMAS: Record<string, z.ZodType<any>> = {
   contact: ContactContentSchema,
   social: SocialContentSchema,
   hero: HeroContentSchema,
+  heroSlides: HeroSlideSchema,
   testimonials: TestimonialContentSchema,
   services: ServiceContentSchema,
   heroCarousel: HeroCarouselItemSchema,

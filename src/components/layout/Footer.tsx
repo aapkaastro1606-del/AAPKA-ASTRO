@@ -141,6 +141,16 @@ export const Footer: React.FC = () => {
             <p className="text-xs text-[#FBF3E7]/80 leading-relaxed font-body">
               India&apos;s sacred sanctuary for authentic Vedic astrology, Janampatri analysis, and non-demolition Devta &amp; Energy Vastu Shastra. Consultations conducted personally by {PLACEHOLDER_ASTROLOGER.displayName}.
             </p>
+            <div className="pt-1">
+              <Link
+                href="/corporate-industrial-vastu-consultancy"
+                data-testid="footer-col1-corporate-vastu"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-[#E8A33D]/60 bg-[#64221C] px-3 py-1.5 text-xs font-bold text-[#FFE29A] hover:bg-[#E8A33D] hover:text-[#3B2A1E] transition-colors"
+              >
+                <span>Corporate Vastu</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
 
             {/* Social Links Row */}
             <div className="pt-2">

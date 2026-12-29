@@ -35,6 +35,7 @@ export function revalidateAffectedContent(collection: string, key?: string): { t
       paths.push("/", "/contact", "/consult");
       break;
     case "hero":
+    case "heroSlides":
       paths.push("/");
       break;
     case "testimonials":

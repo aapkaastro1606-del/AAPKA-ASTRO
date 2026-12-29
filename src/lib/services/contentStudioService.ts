@@ -13,6 +13,8 @@ import {
   DEFAULT_LIVE_TV_SETTINGS,
 } from "@/config/liveTvBroadcastConfig";
 import { LiveTvSettingsService } from "@/lib/services/liveTvSettingsService";
+import { HeroSlideData } from "@/config/heroSliderDefaults";
+import { HeroSliderService } from "@/lib/services/heroSliderService";
 
 export interface FaqItem {
   id: string;
@@ -136,6 +138,7 @@ export interface ContentStudioData {
   contact: ContactInfoConfig;
   social: SocialLinksConfig;
   hero: HeroBannerConfig;
+  heroSlides?: HeroSlideData[];
   faqs: FaqItem[];
   reviews?: ReviewItem[];
   heroCarousel?: HeroCarouselItem[];
@@ -237,7 +240,7 @@ export const DEFAULT_CONTENT_STUDIO: ContentStudioData = {
   },
   hero: {
     badgeText: "20+ Years Mastery • Certified Jyotish Acharya",
-    headline: PLACEHOLDER_ASTROLOGER.tagline || "Where Spiritual Science Meets Corporate Insight",
+    headline: PLACEHOLDER_ASTROLOGER.tagline || "Aligning Business Spaces with Vision, Growth & Harmony",
     subheadline: "Deep traditional learning and rare corporate leadership experience. Over two decades of rigorous Vedic practice across 15,000+ chart analyses and non-demolition Devta Vaastu.",
     experienceYears: "20+",
     consultationsCount: "15,000+ Consultations",
@@ -467,6 +470,7 @@ export class ContentStudioService {
             gallery: gallery.length > 0 ? gallery : undefined,
             popups: popups.length > 0 ? popups : undefined,
             legal: legal.length > 0 ? legal : undefined,
+            heroSlides: await HeroSliderService.getAdminSlides(),
             liveTv: await LiveTvSettingsService.getSettings(),
             updatedAt: contactEntry?.updatedAt || heroEntry?.updatedAt || new Date().toISOString(),
             updatedBy: contactEntry?.updatedBy || heroEntry?.updatedBy || "system",
@@ -501,6 +505,7 @@ export class ContentStudioService {
               },
               faqs: Array.isArray(studio.faqs) && studio.faqs.length > 0 ? studio.faqs : DEFAULT_FAQS,
               reviews: await ContentStudioService.getUnifiedReviews(),
+              heroSlides: await HeroSliderService.getAdminSlides(),
               liveTv: await LiveTvSettingsService.getSettings(),
               updatedAt: studio.updatedAt,
               updatedBy: studio.updatedBy,
@@ -509,10 +514,16 @@ export class ContentStudioService {
         }
       }
 
-      return { ...DEFAULT_CONTENT_STUDIO };
+      return {
+        ...DEFAULT_CONTENT_STUDIO,
+        heroSlides: await HeroSliderService.getAdminSlides(),
+      };
     } catch (err) {
       console.error("ContentStudioService.getContent error:", err);
-      return { ...DEFAULT_CONTENT_STUDIO };
+      return {
+        ...DEFAULT_CONTENT_STUDIO,
+        heroSlides: await HeroSliderService.getAdminSlides().catch(() => undefined),
+      };
     }
   }
 

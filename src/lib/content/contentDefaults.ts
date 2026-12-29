@@ -196,7 +196,7 @@ export const DEFAULT_CONTENT_COLLECTIONS: Record<string, DefaultEntryDefinition[
       sortOrder: 1,
       dataEn: {
         badgeText: "20+ Years Mastery • Certified Jyotish Acharya",
-        headline: PLACEHOLDER_ASTROLOGER.tagline || "Where Spiritual Science Meets Corporate Insight",
+        headline: PLACEHOLDER_ASTROLOGER.tagline || "Aligning Business Spaces with Vision, Growth & Harmony",
         subheadline: "Deep traditional learning and rare corporate leadership experience across 15,000+ chart analyses and non-demolition Devta Vaastu.",
         experienceYears: "20+",
         consultationsCount: "15,000+ Consultations",
@@ -208,7 +208,7 @@ export const DEFAULT_CONTENT_COLLECTIONS: Record<string, DefaultEntryDefinition[
       },
       dataHi: {
         badgeText: "20+ वर्षों का अनुभव • प्रमाणित ज्योतिष आचार्य",
-        headline: "जहाँ आध्यात्मिक विज्ञान और आधुनिक जीवन का संगम होता है",
+        headline: PLACEHOLDER_ASTROLOGER.taglineHi,
         subheadline: "15,000+ कुण्डली विश्लेषण, गैर-विध्वंसक देवता वास्तु और रिलायंस रिटेल के पूर्व उपाध्यक्ष द्वारा प्रामाणिक वैदिक मार्गदर्शन।",
         experienceYears: "20+",
         consultationsCount: "15,000+ परामर्श",

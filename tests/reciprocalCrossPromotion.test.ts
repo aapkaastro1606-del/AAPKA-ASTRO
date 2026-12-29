@@ -69,7 +69,7 @@ describe("Reciprocal Cross-Promotion (Viar.in Ecosystem & Lineage)", () => {
   });
 
   it("verifies HomePage imports and embeds SisterServicesSection", () => {
-    const pagePath = path.join(rootDir, "src/app/page.tsx");
+    const pagePath = path.join(rootDir, "src/components/home/HomePageClient.tsx");
     const content = fs.readFileSync(pagePath, "utf-8");
 
     assert.ok(

@@ -13,7 +13,11 @@ export const PLACEHOLDER_ASTROLOGER = {
   experienceYears: "20+",
   experienceText: "20+ Years Mastery • Certified Jyotish Acharya",
   followersCount: "15,000+ Consultations",
-  tagline: "Where Spiritual Science Meets Corporate Insight",
+  tagline: "Aligning Business Spaces with Vision, Growth & Harmony",
+  // Draft Hindi translation — flagged for Acharya Niraj Kumar's review
+  taglineHi: "व्यावसायिक स्थानों को दृष्टिकोण, विकास और संतुलन से संरेखित करना",
+  silverMedalBadge: "Silver Medallist, IRIW (2022–23)",
+  silverMedalBadgeHi: "रजत पदक विजेता, IRIW (2022–23)",
   bio: "Aapka Astro is led by Acharya Niraj Kumar, a practitioner who brings together deep traditional learning and rare real-world experience. Raised in the spiritually rich ecosystem of Baidyanath Dham, Deoghar, his journey into astrology and Vastu began early, shaped by both curiosity and disciplined guidance. Over the last two decades, he has studied, practiced, and refined his approach across more than 15,000 chart analyses and numerous Vastu consultations. Trained under Late Guru Shri B. B. Tiwari, he holds a Jyotish Acharya from Bhartiya Vidya Bhawan (K.N. Rao Institute), M.A. in Jyotish (IGNOU, 2024), Nadi Parveen (ICAS), Jyotish Prabhakar under Dr. Pawan Sinha, and Jyotish Visharad & Jyotish Mani (Bharat Jyotish Vidyapith). With over two decades in senior corporate leadership roles including Vice President and Business Head at Reliance Retail, Metro Cash & Carry, and NIF Food, he translates Vedic wisdom and Vastu from theory into actionable life strategy.",
   avatarUrl: "/images/Acharya_Niraj_Kumar.jpg",
   lineage: "Baidyanath Dham, Deoghar • Late Guru Shri B. B. Tiwari • Bhartiya Vidya Bhawan",
@@ -28,13 +32,43 @@ export const PLACEHOLDER_ASTROLOGER = {
     "M.A. in Jyotish (IGNOU, 2024)",
     "Jyotish Acharya from Bhartiya Vidya Bhawan (K.N. Rao Institute)",
     "Nadi Parveen (ICAS)",
+    "Silver Medal, Diploma in Astrology – Praveen (3rd Level), one-year course, 2022–2023, 89% marks — Institute for Research in Indian Wisdom (IRIW)",
     "Jyotish Prabhakar (IRIW under Dr. Pawan Sinha)",
     "Jyotish Visharad & Jyotish Mani (Bharat Jyotish Vidyapith)",
   ],
 };
 
+// Exact certificate facts for the IRIW Silver Medal (academic record only; zero health claims)
+export const IRIW_SILVER_MEDAL = {
+  award: "Silver Medal",
+  course: "Diploma in Astrology – Praveen (3rd Level)",
+  duration: "One-year course",
+  session: "2022–2023",
+  marks: "89% marks",
+  institute: "Institute for Research in Indian Wisdom (IRIW)",
+  signatories: "Dr. Kavita Asthana (Director) and Dr. Pawan Sinha 'Guruji' (Founder)",
+  researchPaperTitle: "Cardiovascular disease and Medical Astrology",
+  certificateImage: "/gallery/iriw_silver_medal_certificate.jpg",
+  certificateAlt:
+    "Certificate for Niraj Kumar: Silver Medal, Diploma in Astrology – Praveen (3rd Level), 2022–2023, 89% marks, Institute for Research in Indian Wisdom (IRIW), displayed alongside the medal",
+  badgeText: "Silver Medallist, IRIW (2022–23)",
+  badgeTextHi: "रजत पदक विजेता, IRIW (2022–23)",
+} as const;
+
 // Official Gallery Images & Certificates backed by verified client documents
 export const OFFICIAL_GALLERY_IMAGES = [
+  {
+    src: "/gallery/convocation_2026_silver_medal.jpg",
+    alt: "IRIW Convocation 2026 Ceremony",
+    caption: "Acharya Niraj Kumar receiving his Diploma in Astrology – Praveen (3rd Level) certificate while wearing the Silver Medal at the IRIW Convocation, 6 December 2026",
+    category: "Awards",
+  },
+  {
+    src: "/gallery/iriw_silver_medal_certificate.jpg",
+    alt: "IRIW Silver Medal Certificate (2022–2023)",
+    caption: "Silver Medal, Diploma in Astrology – Praveen (3rd Level), 2022–2023, 89% marks — Institute for Research in Indian Wisdom (IRIW), signed by Dr. Kavita Asthana (Director) and Dr. Pawan Sinha 'Guruji' (Founder)",
+    category: "Credentials",
+  },
   {
     src: "/gallery/with_spiritual_guide.jpg",
     alt: "With Spiritual Guide",

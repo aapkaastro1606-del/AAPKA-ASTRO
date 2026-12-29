@@ -26,14 +26,14 @@ describe("Client-Manageable Collections - Section 7 Verification", () => {
         sanctumCity: "Noida, G.B. Nagar - U.P. 201301",
         address: "Unit No. A-1212 D, Tower A, Spectrum@Metro",
         operatingHours: "Monday – Sunday: 7:00 AM – 11:00 PM IST",
-        footerTagline: "Where Spiritual Science Meets Corporate Insight",
+        footerTagline: "Aligning Business Spaces with Vision, Growth & Harmony",
       };
 
       const result = ContactContentSchema.safeParse(validContact);
       assert.equal(result.success, true);
       if (result.success) {
         assert.equal(result.data.email, "contact@aapkaastro.com");
-        assert.equal(result.data.footerTagline, "Where Spiritual Science Meets Corporate Insight");
+        assert.equal(result.data.footerTagline, "Aligning Business Spaces with Vision, Growth & Harmony");
       }
     });
 

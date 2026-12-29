@@ -245,3 +245,43 @@ Before making any code or schema changes on branch `corporate-vastu`, `npm run v
 
 4. **Corporate Enquiry Pricing Policy:**
    - No retainer fees, consultancy fees, or `₹` figures are published on `/corporate-industrial-vastu-consultancy`. Residential offer banners and popups are suppressed on that route.
+
+
+---
+
+## 8. Corporate Priority & Silver Medal Update — Audit Log (2026-12-29)
+
+### 8.1 Tagline Replacement Summary (Section 1)
+- **Old tagline:** `Where Spiritual Science Meets Corporate Insight`
+- **New tagline:** `Aligning Business Spaces with Vision, Growth & Harmony`
+- **Draft Hindi tagline (flagged for Acharya Niraj Kumar's review):** `व्यावसायिक स्थानों को दृष्टिकोण, विकास और संतुलन से संरेखित करना`
+- **Logo artwork:** Unchanged (`align your destiny`).
+- **Files updated:**
+  1. `src/config/placeholderContent.ts`
+  2. `src/lib/assistant/knowledgeBase.ts`
+  3. `src/lib/content/contentDefaults.ts`
+  4. `src/lib/content/contentSchemas.ts`
+  5. `src/lib/services/contentStudioService.ts`
+  6. `src/app/admin/content/ContentStudioClient.tsx`
+  7. `src/config/heroSliderDefaults.ts` (Slide 1 headline & Slide 2 eyebrow)
+  8. `src/components/home/Hero.tsx` (now uses `PLACEHOLDER_ASTROLOGER.tagline` / `taglineHi`)
+  9. `tests/clientManageableCollections.test.ts`
+  10. Staging DB `content_entries` row `hero / home-hero` (`cmvewvczc000ovvc0pqss2kjc`): updated EN + HI (`0` old matches remaining; production DB had `0` rows).
+- **Intentionally left unchanged (allowed by Section 1):**
+  - `src/app/about/page.tsx:422` — section heading `"Where Spiritual Science Meets Corporate Insight"` inside Acharya Ji's About text (verified by `tests/aboutContent.test.ts`).
+
+### 8.2 Photo Inventory & Replacement List (Section 3)
+- **Selected images added (metadata/EXIF stripped, straightened/cropped only, no retouching; all old files retained in `public/gallery/` for reversibility):**
+  - `public/gallery/convocation_2026_silver_medal.jpg` (`1280×853`, `145 KB`, from `media_1798539067326_7b0969f7.jpg`) — replaces watermarked `Getting_Certificates.jpg` (`Galaxy S24 Ultra` watermark, portrait crop) in `HeroImageCarousel.tsx`, replaces collage `Awards_Receiving.jpg` (sunrise collage `"AMAZING THINGS ARE GOING TO HAPPEN TODAY!"`) in `AboutHeroImageCarousel.tsx`, and added to `OFFICIAL_GALLERY_IMAGES`.
+  - `public/gallery/acharya_niraj_portrait_2026.jpg` (`1067×800`, `85 KB`, from `media_1798538884276_7f768ea6.jpg`) — replaces weak distant `Getting_Awards.jpg` (`87 KB` low-bitrate blue wall) in `HeroImageCarousel.tsx`.
+  - `public/gallery/iriw_silver_medal_certificate.jpg` (`1050×1301`, `177 KB`, from `media_1798538853948_84440e25.jpg`) — added to About → Credentials and `OFFICIAL_GALLERY_IMAGES`.
+- **Uploaded images intentionally skipped (per developer instruction to use only the best images):**
+  - `media_1798539061761_cfdc1927.jpg` (large group shot, tiny faces at card scale).
+  - `media_1798538868979_23bb0c40.jpg` (`1280×720` wide shot with photographer in foreground).
+  - `media_1798538879927_9271a814.jpg` (`1280×720` wide shot superseded by the DSLR `1600×1066` Convocation shot).
+- **Pre-existing gallery files retained on disk (for reversibility):** `Awards_Receiving.jpg`, `Getting_Awards.jpg`, `Getting_Certificates.jpg`, `Jyotish_Acharya_Certificate.png`, `Recognition_Awards.jpg`, `Vastu_Expert_Certificate.png`, `best_astrologer_award.jpg`, `dignitary_greeting.jpg`, `felicitation_pashupati_award.jpg`, `with_guruji.jpg`, `with_spiritual_guide.jpg`.
+
+### 8.3 Flagged for Client Confirmation — Do Not Decide Automatically (Section 5)
+- **IRIW Credential Variance:** The website currently lists `"Jyotish Prabhakar (IRIW under Dr. Pawan Sinha)"`. The uploaded IRIW Silver Medal certificate shows **`Diploma in Astrology – Praveen (3rd Level)`** (one-year course, 2022–2023, 89% marks, Silver Medal). The existing `Jyotish Prabhakar` entry has been **left untouched**; please confirm with Acharya Niraj Kumar whether he holds `Jyotish Prabhakar` in addition to `Praveen (3rd Level)`.
+- **Hindi Tagline Draft:** Please ask Acharya Niraj Kumar to review and approve the Hindi tagline `"व्यावसायिक स्थानों को दृष्टिकोण, विकास और संतुलन से संरेखित करना"`.
+- **Research Paper Title (Section 4):** `"Cardiovascular disease and Medical Astrology"` is displayed **only** on About → Credentials as an academic paper title, with zero health, diagnosis, or cure claims anywhere on the site or in the chatbot.

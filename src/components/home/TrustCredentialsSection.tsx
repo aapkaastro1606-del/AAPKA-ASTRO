@@ -41,7 +41,7 @@ export const TrustCredentialsSection: React.FC = () => {
         </div>
 
         {/* Solo Practitioner Trust Badges Strip */}
-        <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFFDF9] p-4 shadow-2xs">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7B2D26]/10 text-[#7B2D26]">
               <Award className="h-5 w-5 text-[#7B2D26]" />
@@ -69,6 +69,16 @@ export const TrustCredentialsSection: React.FC = () => {
             <div>
               <div className="font-temple text-xs font-bold text-[#7B2D26]">Direct Access to Acharya Ji</div>
               <div className="text-[10px] text-[#6E5545]">No Junior Astrologers or Bots</div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFFDF9] p-4 shadow-2xs">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8A33D]/15 text-[#7B2D26]">
+              <Award className="h-5 w-5 text-[#7B2D26]" />
+            </div>
+            <div>
+              <div className="font-temple text-xs font-bold text-[#7B2D26]">Silver Medallist, IRIW (2022–23)</div>
+              <div className="text-[10px] text-[#5C4637]">Diploma in Astrology – Praveen (3rd Level) &bull; 89%</div>
             </div>
           </div>
 
