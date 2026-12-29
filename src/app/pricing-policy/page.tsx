@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { CreditCard, ArrowLeft, AlertCircle, CheckCircle2, PhoneCall, Mail } from "lucide-react";
 import { PLACEHOLDER_CONTACT_INFO } from "@/config/placeholderContent";
+import { BilingualBlock } from "@/components/policies/BilingualBlock";
 
 export const metadata: Metadata = {
   title: "Pricing Policy & Transparent Rates | Aapka Astro",
@@ -30,13 +31,16 @@ export default function PricingPolicyPage() {
         <header className="border-b border-[#E8D8C3] pb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7B2D26]/10 text-[#7B2D26] text-xs font-bold uppercase tracking-wider mb-3">
             <CreditCard className="h-3.5 w-3.5" />
-            Honest &amp; Transparent Billing
+            <BilingualBlock en="Honest & Transparent Billing" hi="पारदर्शी एवं स्पष्ट शुल्क व्यवस्था" />
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold font-temple text-[#7B2D26]">
-            Pricing Policy &amp; Fee Structure
+            <BilingualBlock en="Pricing Policy & Fee Structure" hi="मूल्य नीति एवं शुल्क संरचना" />
           </h1>
           <p className="text-xs text-[#6E5545] mt-2">
-            Last Updated: March 2026 &bull; Direct access to Acharya Niraj Kumar &bull; Zero marketplace commission markups
+            <BilingualBlock
+              en="Last Updated: March 2026 • Direct access to Acharya Niraj Kumar • Zero marketplace commission markups"
+              hi="अंतिम अद्यतन: मार्च 2026 • आचार्य नीरज कुमार जी से सीधा संपर्क • कोई अतिरिक्त कमीशन नहीं"
+            />
           </p>
         </header>
 
@@ -44,8 +48,13 @@ export default function PricingPolicyPage() {
         <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start gap-3">
           <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
           <div>
-            <strong className="block font-bold">Pricing Transparency &amp; Fee Policy:</strong>
-            Aapka Astro operates on a clear, upfront pay-per-booking flat-fee consultation model. For your first personal astrology consultation, you pay ₹1,051/- (Regular ₹2,100 — save ₹1,049, approximately 50%). Each individual personal consultation is offered without a fixed time limit or per-minute charges. Vastu consultation fees vary according to the selected service. The applicable fee is displayed against each service before booking or submitting the relevant request. All rates published on this page are inclusive of applicable statutory taxes.
+            <strong className="block font-bold">
+              <BilingualBlock en="Pricing Transparency & Fee Policy:" hi="शुल्क पारदर्शिता नीति:" />
+            </strong>
+            <BilingualBlock
+              en="Aapka Astro operates on a clear, upfront pay-per-booking flat-fee consultation model. For your first personal astrology consultation, you pay ₹1,051/- (Regular ₹2,100 — save ₹1,049, approximately 50%). Each individual personal consultation is offered without a fixed time limit or per-minute charges. Vastu consultation fees vary according to the selected service. The applicable fee is displayed against each service before booking or submitting the relevant request. All rates published on this page are inclusive of applicable statutory taxes."
+              hi="आपका एस्ट्रो एक स्पष्ट, अग्रिम निर्धारित शुल्क (Flat-Fee) मॉडल पर कार्य करता है। आपके प्रथम व्यक्तिगत ज्योतिष परामर्श का शुल्क ₹1,051/- है (नियमित ₹2,100 — ₹1,049 की बचत, लगभग 50%)। प्रत्येक व्यक्तिगत परामर्श की कोई पूर्वनिर्धारित समय सीमा नहीं होती और प्रति मिनट कोई अतिरिक्त शुल्क नहीं लिया जाता। वास्तु परामर्श शुल्क चुनी गई सेवा के अनुसार भिन्न होते हैं। बुकिंग या अनुरोध जमा करने से पहले प्रत्येक सेवा का लागू शुल्क स्पष्ट रूप से दिखाया जाता है।"
+            />
           </div>
         </div>
 
@@ -54,14 +63,23 @@ export default function PricingPolicyPage() {
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
-                Consultation Products &amp; Fee Structure
+                <BilingualBlock
+                  en="Consultation Products & Fee Structure"
+                  hi="परामर्श सेवाएँ एवं शुल्क संरचना"
+                />
               </h2>
               <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#6B8E5A]/15 text-[#2A4720] font-bold">
-                100% Upfront Pay-Per-Booking &bull; Direct Zero-Commission UPI
+                <BilingualBlock
+                  en="100% Upfront Pay-Per-Booking • Direct Zero-Commission UPI"
+                  hi="अग्रिम निर्धारित शुल्क • सीधा शून्य-कमीशन UPI"
+                />
               </span>
             </div>
             <p className="text-xs text-[#6E5545] mt-1">
-              Fixed, flat-fee pricing across personal astrology consultations, four distinct Vastu services, and digital reports. Detailed personal consultations have no preset time limit and zero per-minute charges.
+              <BilingualBlock
+                en="Fixed, flat-fee pricing across personal astrology consultations, four distinct Vastu services, and digital reports. Detailed personal consultations have no preset time limit and zero per-minute charges."
+                hi="व्यक्तिगत ज्योतिष परामर्श, चार अलग-अलग वास्तु सेवाओं और डिजिटल रिपोर्ट के लिए स्पष्ट निर्धारित शुल्क। विस्तृत व्यक्तिगत परामर्श की कोई पूर्वनिर्धारित समय सीमा नहीं होती और प्रति मिनट कोई शुल्क नहीं लिया जाता।"
+              />
             </p>
           </div>
 
@@ -83,18 +101,44 @@ export default function PricingPolicyPage() {
                     <span className="text-2xl font-bold font-temple text-[#7B2D26]">₹1,051</span>
                   </div>
                   <div className="text-xs text-[#6B8E5A] font-semibold">
-                    First Consultation: Save ₹1,049 (approx. 50%)
+                    <BilingualBlock
+                      en="First Consultation: Save ₹1,049 (approx. 50%)"
+                      hi="प्रथम परामर्श: ₹1,049 की बचत (लगभग 50%)"
+                    />
                   </div>
                 </div>
                 <p className="text-xs text-[#6E5545] mt-2">
-                  Detailed personal reading covering career, marriage, and remedies directly with Acharya Niraj Kumar — no fixed time limit, no per-minute charges.
+                  <BilingualBlock
+                    en="Detailed personal reading covering career, marriage, and remedies directly with Acharya Niraj Kumar — no fixed time limit, no per-minute charges."
+                    hi="आचार्य नीरज कुमार जी से करियर, विवाह और उपायों पर विस्तृत व्यक्तिगत परामर्श — कोई निर्धारित समय सीमा नहीं, प्रति मिनट कोई शुल्क नहीं।"
+                  />
                 </p>
               </div>
               <ul className="text-xs text-[#6E5545] space-y-1 pt-2 border-t border-[#E8D8C3]">
-                <li>&bull; Choice of Voice Call, Video Call, or Live Chat</li>
-                <li>&bull; First-time seekers: Flat ₹1,051 (Server-verified)</li>
-                <li>&bull; Returning clients: Flat ₹2,100 standard</li>
-                <li>&bull; Written remedy summary in your account</li>
+                <li>
+                  <BilingualBlock
+                    en="• Choice of Voice Call, Video Call, or Live Chat"
+                    hi="• वॉइस कॉल, वीडियो कॉल या लाइव चैट का विकल्प"
+                  />
+                </li>
+                <li>
+                  <BilingualBlock
+                    en="• First-time seekers: Flat ₹1,051 (Server-verified)"
+                    hi="• प्रथम परामर्श: निर्धारित ₹1,051 (सर्वर-सत्यापित)"
+                  />
+                </li>
+                <li>
+                  <BilingualBlock
+                    en="• Returning clients: Flat ₹2,100 standard"
+                    hi="• पुनः परामर्श: नियमित निर्धारित ₹2,100"
+                  />
+                </li>
+                <li>
+                  <BilingualBlock
+                    en="• Written remedy summary in your account"
+                    hi="• आपके खाते में लिखित उपाय सारांश"
+                  />
+                </li>
               </ul>
             </div>
 
@@ -115,17 +159,38 @@ export default function PricingPolicyPage() {
                     <span className="text-2xl font-bold font-temple text-[#2A4720]">₹15,000</span>
                   </div>
                   <div className="text-xs text-[#6B8E5A] font-semibold">
-                    Current Offer ₹15,000 | Regular ₹25,000
+                    <BilingualBlock
+                      en="Current Offer ₹15,000 | Regular ₹25,000"
+                      hi="वर्तमान ऑफर ₹15,000 | नियमित ₹25,000"
+                    />
                   </div>
                 </div>
                 <p className="text-xs text-[#6E5545] mt-2">
-                  Separate comprehensive Devta Vaastu &amp; Energy Vaastu consultation (distinct from the three property-audit services listed below).
+                  <BilingualBlock
+                    en="Separate comprehensive Devta Vaastu & Energy Vaastu consultation (distinct from the three property-audit services listed below)."
+                    hi="अलग संपूर्ण देवता वास्तु एवं ऊर्जा वास्तु परामर्श (नीचे सूचीबद्ध तीन प्रॉपर्टी-ऑडिट सेवाओं से भिन्न)।"
+                  />
                 </p>
               </div>
               <ul className="text-xs text-[#6E5545] space-y-1 pt-2 border-t border-[#6B8E5A]/30">
-                <li>&bull; 16-zone directional energy mapping</li>
-                <li>&bull; Zero-demolition, practical remedies</li>
-                <li>&bull; Open to all seekers (no first-time restriction)</li>
+                <li>
+                  <BilingualBlock
+                    en="• 16-zone directional energy mapping"
+                    hi="• 16-ज़ोन दिशात्मक ऊर्जा मानचित्रण"
+                  />
+                </li>
+                <li>
+                  <BilingualBlock
+                    en="• Zero-demolition, practical remedies"
+                    hi="• बिना तोड़-फोड़, व्यावहारिक उपाय"
+                  />
+                </li>
+                <li>
+                  <BilingualBlock
+                    en="• Open to all seekers (no first-time restriction)"
+                    hi="• सभी साधकों के लिए उपलब्ध"
+                  />
+                </li>
               </ul>
             </div>
 
@@ -142,20 +207,41 @@ export default function PricingPolicyPage() {
                 </div>
                 <div className="space-y-0.5">
                   <div className="text-2xl font-bold font-temple text-[#7B2D26]">
-                    Flat ₹501
+                    <BilingualBlock en="Flat ₹501" hi="निर्धारित ₹501" />
                   </div>
                   <div className="text-xs text-[#6B8E5A] font-semibold">
-                    Free Online Chart Always Unchanged
+                    <BilingualBlock
+                      en="Free Online Chart Always Unchanged"
+                      hi="मुफ़्त ऑनलाइन कुंडली हमेशा उपलब्ध"
+                    />
                   </div>
                 </div>
                 <p className="text-xs text-[#6E5545] mt-2">
-                  Full formatted, multi-page downloadable PDF dossier with detailed divisional charts, dasha timelines, and planetary strengths.
+                  <BilingualBlock
+                    en="Full formatted, multi-page downloadable PDF dossier with detailed divisional charts, dasha timelines, and planetary strengths."
+                    hi="वर्ग कुंडलियों, दशा समय-रेखा और ग्रह बल सहित बहु-पृष्ठीय डाउनलोड योग्य PDF रिपोर्ट।"
+                  />
                 </p>
               </div>
               <ul className="text-xs text-[#6E5545] space-y-1 pt-2 border-t border-[#E8D8C3]">
-                <li>&bull; High-precision astronomical calculations</li>
-                <li>&bull; Download unlocked upon payment verification</li>
-                <li>&bull; Access in your client portal</li>
+                <li>
+                  <BilingualBlock
+                    en="• High-precision astronomical calculations"
+                    hi="• उच्च-सटीक खगोलीय गणना"
+                  />
+                </li>
+                <li>
+                  <BilingualBlock
+                    en="• Download unlocked upon payment verification"
+                    hi="• भुगतान सत्यापन के बाद डाउनलोड उपलब्ध"
+                  />
+                </li>
+                <li>
+                  <BilingualBlock
+                    en="• Access in your client portal"
+                    hi="• आपके खाते में उपलब्ध"
+                  />
+                </li>
               </ul>
             </div>
           </div>
@@ -222,7 +308,16 @@ export default function PricingPolicyPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong>Unified Flat Fee &amp; No Fixed Consultation Duration:</strong> For personal Astro Consultations, whether you prefer Voice Call, Video Call, or Live Chat, the fee remains identical. Each individual booked consultation has no predetermined customer-facing time limit and no additional per-minute charges. (This applies to the single booked consultation, not unlimited future sessions or follow-ups.)
+                <strong>
+                  <BilingualBlock
+                    en="Unified Flat Fee & No Fixed Consultation Duration:"
+                    hi="एकसमान निर्धारित शुल्क एवं कोई निश्चित समय सीमा नहीं:"
+                  />
+                </strong>{" "}
+                <BilingualBlock
+                  en="For personal Astro Consultations, whether you prefer Voice Call, Video Call, or Live Chat, the fee remains identical. Each individual booked consultation has no predetermined customer-facing time limit and no additional per-minute charges. (This applies to the single booked consultation, not unlimited future sessions or follow-ups.)"
+                  hi="व्यक्तिगत ज्योतिष परामर्श में Voice Call, Video Call या Live Chat — तीनों के लिए शुल्क एकसमान रहता है। प्रत्येक बुक किए गए परामर्श की कोई पूर्वनिर्धारित समय सीमा नहीं होती और प्रति मिनट कोई अतिरिक्त शुल्क नहीं लिया जाता। (यह नियम केवल एक बुक किए गए परामर्श पर लागू होता है।)"
+                />
               </li>
               <li>
                 <strong>First-Time Astro Consultation Rule (₹1,051 vs ₹2,100):</strong> First-time clients pay Flat ₹1,051/- (Regular ₹2,100 — save ₹1,049, approximately 50%). Our server strictly validates whether the authenticated account has any prior confirmed, scheduled, or completed consultations. All returning clients pay the standard Flat ₹2,100/-. Only one open Astro booking is allowed per user at a time.

@@ -11,9 +11,54 @@ import {
   Factory,
 } from "lucide-react";
 import { PLACEHOLDER_ASTROLOGER, VASTU_SERVICES } from "@/config/placeholderContent";
+import { useLanguage } from "@/context/LanguageContext";
 import { ArrowRight, Sparkles } from "lucide-react";
 
+const VASTU_HI_META: Record<
+  "residential" | "commercial" | "industrial" | "comprehensive",
+  { ideal: string; highlights: string[] }
+> = {
+  residential: {
+    ideal: "अपार्टमेंट, विला, स्वतंत्र मकान, डुप्लेक्स",
+    highlights: [
+      "सभी दिशाओं एवं मुख्य द्वार ऊर्जा का विश्लेषण",
+      "रसोई (अग्नि), शयनकक्ष और पूजा कक्ष का संतुलन",
+      "ब्रह्मस्थान संतुलन एवं शौचालय दोष के बिना तोड़-फोड़ उपाय",
+      "अंतरिक्ष ऊर्जा की विस्तृत समीक्षा",
+    ],
+  },
+  commercial: {
+    ideal: "कार्यालय, रिटेल शोरूम, क्लिनिक, कैफे, व्यापारिक प्रतिष्ठान",
+    highlights: [
+      "ग्राहक प्रवेश द्वार एवं लेआउट समीक्षा",
+      "स्वामी/प्रमुख केबिन की उपयुक्त दिशा",
+      "कैश काउंटर एवं वित्तीय जोन का विश्लेषण",
+      "कर्मचारी बैठने की व्यवस्था एवं कार्यस्थल सामंजस्य",
+    ],
+  },
+  industrial: {
+    ideal: "फैक्ट्री, विनिर्माण इकाइयाँ, गोदाम, प्रोसेसिंग प्लांट",
+    highlights: [
+      "भारी मशीनरी स्थापना एवं कार्यप्रवाह विश्लेषण",
+      "कच्चे माल एवं तैयार उत्पाद भंडारण क्षेत्र मूल्यांकन",
+      "विद्युत एवं उपयोगिता जोन (अग्नि कोण) संतुलन",
+      "प्रशासनिक ब्लॉक एवं सुरक्षा-अनुरूप व्यावहारिक सुझाव",
+    ],
+  },
+  comprehensive: {
+    ideal: "व्यापक 16-ज़ोन देवता वास्तु एवं ऊर्जा वास्तु मूल्यांकन",
+    highlights: [
+      "16-ज़ोन दिशात्मक एवं देवता वास्तु मानचित्रण",
+      "बिना तोड़-फोड़ व्यावहारिक उपाय",
+      "व्यक्तिगत लेआउट एवं नक्शा समीक्षा",
+      "ऑनलाइन परामर्श चेकआउट के माध्यम से बुकिंग",
+    ],
+  },
+};
+
 const VastuPage: React.FC = () => {
+  const { language } = useLanguage();
+  const isHi = language === "hi";
   const [propertyType, setPropertyType] = useState<"residential" | "commercial" | "industrial">("residential");
   const [userName, setUserName] = useState("");
   const [userPhone, setUserPhone] = useState("");
@@ -39,7 +84,9 @@ const VastuPage: React.FC = () => {
     price: `${s.currency}${s.price.toLocaleString("en-IN")}`,
     numericPrice: s.price,
     ideal: s.idealFor,
+    idealHi: VASTU_HI_META[s.id].ideal,
     highlights: s.highlights,
+    highlightsHi: VASTU_HI_META[s.id].highlights,
   }));
 
   const comprehensiveService = VASTU_SERVICES.find((s) => s.id === "comprehensive");
@@ -97,13 +144,15 @@ const VastuPage: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FFFDF9] px-3.5 py-1 text-xs font-semibold text-[#7B2D26] shadow-sm mb-3 font-temple">
             <Compass className="h-3.5 w-3.5 text-[#C1662F]" />
-            <span>AUTHENTIC VEDIC VASTU SHASTRA</span>
+            <span>{isHi ? "प्रामाणिक वैदिक वास्तु शास्त्र" : "AUTHENTIC VEDIC VASTU SHASTRA"}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold font-temple text-[#7B2D26] tracking-tight">
-            Non-Demolition Vastu Shastra Audits
+            {isHi ? "बिना तोड़-फोड़ वास्तु शास्त्र ऑडिट" : "Non-Demolition Vastu Shastra Audits"}
           </h1>
           <p className="mt-3 text-[#7D6B5D] text-sm sm:text-base leading-relaxed font-body">
-            Align your living and working space with traditional Vastu Shastra principles. Select the service that matches your property type below — each consultation service has its own separate fee.
+            {isHi
+              ? "अपने आवास और कार्यस्थल को पारंपरिक वास्तु शास्त्र सिद्धांतों के अनुरूप संतुलित करें। नीचे अपनी संपत्ति के प्रकार के अनुसार सेवा चुनें — प्रत्येक परामर्श सेवा का शुल्क अलग है।"
+              : "Align your living and working space with traditional Vastu Shastra principles. Select the service that matches your property type below — each consultation service has its own separate fee."}
           </p>
         </div>
 
@@ -134,12 +183,18 @@ const VastuPage: React.FC = () => {
                     <span className="text-xl font-bold font-temple text-[#7B2D26]">{srv.price}</span>
                   </div>
 
-                  <h3 className="text-lg font-bold font-temple text-[#3B2A1E]">{srv.title}</h3>
-                  <div className="text-xs text-[#C1662F] font-semibold mb-2">{srv.hindi}</div>
-                  <div className="text-[11px] text-[#7D6B5D] mb-4 italic font-body">Best for: {srv.ideal}</div>
+                  <h3 className="text-lg font-bold font-temple text-[#3B2A1E]">
+                    {isHi ? srv.hindi : srv.title}
+                  </h3>
+                  <div className="text-xs text-[#C1662F] font-semibold mb-2">
+                    {isHi ? srv.title : srv.hindi}
+                  </div>
+                  <div className="text-[11px] text-[#7D6B5D] mb-4 italic font-body">
+                    {isHi ? `उपयुक्त: ${srv.idealHi}` : `Best for: ${srv.ideal}`}
+                  </div>
 
                   <ul className="space-y-2 border-t border-[#E8D8C3] pt-4 text-xs text-[#6B5A4E] font-body">
-                    {srv.highlights.map((h, idx) => (
+                    {(isHi ? srv.highlightsHi : srv.highlights).map((h, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <CheckCircle2 className="h-4 w-4 text-[#6B8E5A] shrink-0 mt-0.5" />
                         <span>{h}</span>
@@ -156,7 +211,9 @@ const VastuPage: React.FC = () => {
                         : "border border-[#D4C3B3] bg-[#FAF5EE] text-[#3B2A1E] hover:bg-[#F3E7D3]"
                     }`}
                   >
-                    {isSelected ? "Selected Package ✓" : "Select Package"}
+                    {isSelected
+                      ? isHi ? "चयनित सेवा ✓" : "Selected Package ✓"
+                      : isHi ? "सेवा चुनें" : "Select Package"}
                   </span>
                 </div>
               </div>
@@ -171,19 +228,21 @@ const VastuPage: React.FC = () => {
               <div className="space-y-2 max-w-2xl">
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-[#6B8E5A]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#2A4720]">
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>Separate Comprehensive Service</span>
+                  <span>{isHi ? "अलग संपूर्ण सेवा" : "Separate Comprehensive Service"}</span>
                 </div>
                 <h2 className="text-2xl font-bold font-temple text-[#2A4720]">
-                  {comprehensiveService.name}
+                  {isHi ? comprehensiveService.hindi : comprehensiveService.name}
                 </h2>
                 <p className="text-xs text-[#C1662F] font-semibold">
-                  {comprehensiveService.hindi}
+                  {isHi ? comprehensiveService.name : comprehensiveService.hindi}
                 </p>
                 <p className="text-xs sm:text-sm text-[#4F6D40] leading-relaxed font-body">
-                  Need a full 16-zone Devta Vaastu &amp; Energy Vaastu evaluation? This is a separate comprehensive consultation from the three property-audit enquiry services above, booked directly through our consultation checkout.
+                  {isHi
+                    ? "क्या आपको पूर्ण 16-ज़ोन देवता वास्तु एवं ऊर्जा वास्तु मूल्यांकन की आवश्यकता है? यह ऊपर दी गई तीन प्रॉपर्टी-ऑडिट पूछताछ सेवाओं से अलग एक संपूर्ण परामर्श है, जिसे सीधे हमारे परामर्श चेकआउट के माध्यम से बुक किया जाता है।"
+                    : "Need a full 16-zone Devta Vaastu & Energy Vaastu evaluation? This is a separate comprehensive consultation from the three property-audit enquiry services above, booked directly through our consultation checkout."}
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2 text-xs text-[#2A4720]">
-                  {comprehensiveService.highlights.map((h, i) => (
+                  {(isHi ? VASTU_HI_META.comprehensive.highlights : comprehensiveService.highlights).map((h, i) => (
                     <li key={i} className="flex items-start gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 text-[#6B8E5A] shrink-0 mt-0.5" />
                       <span>{h}</span>
@@ -203,13 +262,13 @@ const VastuPage: React.FC = () => {
                   </span>
                 </div>
                 <span className="text-[11px] font-semibold text-[#4F6D40]">
-                  Regular ₹25,000 | Current Offer ₹15,000
+                  {isHi ? "नियमित ₹25,000 | वर्तमान ऑफर ₹15,000" : "Regular ₹25,000 | Current Offer ₹15,000"}
                 </span>
                 <Link
                   href="/consult?product=vaastu"
                   className="mt-1 inline-flex items-center gap-2 rounded-xl bg-[#2A4720] px-6 py-3 text-xs font-bold text-white hover:bg-[#1F3618] transition-colors shadow-sm"
                 >
-                  <span>Book Comprehensive Vastu</span>
+                  <span>{isHi ? "संपूर्ण वास्तु बुक करें" : "Book Comprehensive Vastu"}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -220,9 +279,19 @@ const VastuPage: React.FC = () => {
         {/* Audit Booking Enquiry Form (For ₹2,499, ₹4,999, ₹9,999 services — NO payment redirect) */}
         <div className="rounded-3xl border border-[#E8D8C3] bg-[#FFFDF9] p-6 md:p-10 shadow-md">
           <div className="max-w-2xl mx-auto text-center mb-8">
-            <h2 className="text-2xl font-bold font-temple text-[#7B2D26]">Request Your Vastu Audit with Acharya Ji</h2>
+            <h2 className="text-2xl font-bold font-temple text-[#7B2D26]">
+              {isHi ? "आचार्य जी के साथ वास्तु ऑडिट का अनुरोध करें" : "Request Your Vastu Audit with Acharya Ji"}
+            </h2>
             <p className="text-xs sm:text-sm text-[#7D6B5D] mt-1 font-body">
-              Submit your enquiry for <strong>{selectedServiceObj.title} ({selectedServiceObj.price})</strong>. No payment is taken here — our desk will confirm your layout review and next steps directly.
+              {isHi ? (
+                <>
+                  <strong>{selectedServiceObj.hindi} ({selectedServiceObj.price})</strong> के लिए अपनी पूछताछ भेजें। यहाँ कोई भुगतान नहीं लिया जाता — हमारी डेस्क आपके नक्शे की समीक्षा और अगले चरणों की पुष्टि सीधे करेगी।
+                </>
+              ) : (
+                <>
+                  Submit your enquiry for <strong>{selectedServiceObj.title} ({selectedServiceObj.price})</strong>. No payment is taken here — our desk will confirm your layout review and next steps directly.
+                </>
+              )}
             </p>
           </div>
 
@@ -231,11 +300,22 @@ const VastuPage: React.FC = () => {
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#6B8E5A] text-white">
                 <CheckCircle2 className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-bold font-temple text-[#7B2D26]">Vastu Audit Request Received!</h3>
+              <h3 className="text-xl font-bold font-temple text-[#7B2D26]">
+                {isHi ? "वास्तु ऑडिट अनुरोध प्राप्त हुआ!" : "Vastu Audit Request Received!"}
+              </h3>
               {/* PLACEHOLDER: replace with real content */}
               <p className="text-xs text-[#6B5A4E] mt-2 leading-relaxed font-body">
-                Thank you, {userName}. {PLACEHOLDER_ASTROLOGER.displayName}&apos;s team has received your enquiry for{" "}
-                <strong className="text-[#3B2A1E]">{selectedServiceObj.title} ({selectedServiceObj.price})</strong>. Our desk will contact you at <strong className="text-[#3B2A1E]">{userPhone}</strong> to review your directional layout and coordinate your consultation.
+                {isHi ? (
+                  <>
+                    धन्यवाद, {userName}। आचार्य नीरज कुमार की टीम को{" "}
+                    <strong className="text-[#3B2A1E]">{selectedServiceObj.hindi} ({selectedServiceObj.price})</strong> हेतु आपका अनुरोध प्राप्त हो गया है। हमारी डेस्क <strong className="text-[#3B2A1E]">{userPhone}</strong> पर संपर्क कर नक्शे की समीक्षा का समन्वय करेगी।
+                  </>
+                ) : (
+                  <>
+                    Thank you, {userName}. {PLACEHOLDER_ASTROLOGER.displayName}&apos;s team has received your enquiry for{" "}
+                    <strong className="text-[#3B2A1E]">{selectedServiceObj.title} ({selectedServiceObj.price})</strong>. Our desk will contact you at <strong className="text-[#3B2A1E]">{userPhone}</strong> to review your directional layout and coordinate your consultation.
+                  </>
+                )}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <a
@@ -244,14 +324,14 @@ const VastuPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="rounded-xl bg-[#25D366] px-5 py-2.5 text-xs font-bold text-[#0F2A1A] hover:brightness-95 shadow-sm transition-all"
                 >
-                  Share Floor Plan on WhatsApp
+                  {isHi ? "WhatsApp पर नक्शा साझा करें" : "Share Floor Plan on WhatsApp"}
                 </a>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
                   className="rounded-xl border border-[#7B2D26]/30 bg-white px-5 py-2.5 text-xs font-bold text-[#7B2D26] hover:bg-[#FAF1E4] transition-all cursor-pointer"
                 >
-                  Submit Another Enquiry
+                  {isHi ? "एक और अनुरोध भेजें" : "Submit Another Enquiry"}
                 </button>
               </div>
             </div>
@@ -259,18 +339,22 @@ const VastuPage: React.FC = () => {
             <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-4 text-xs font-body">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">Your Full Name</label>
+                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">
+                    {isHi ? "आपका पूरा नाम" : "Your Full Name"}
+                  </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Rahul Verma"
+                    placeholder={isHi ? "उदा. राहुल वर्मा" : "e.g. Rahul Verma"}
                     value={userName}
                     onChange={(e) => setUserName(e.target.value)}
                     className="w-full rounded-xl border border-[#D4C3B3] bg-[#FAF5EE] p-3 text-[#3B2A1E] focus:border-[#7B2D26] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">Contact Number (WhatsApp)</label>
+                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">
+                    {isHi ? "संपर्क नंबर (WhatsApp)" : "Contact Number (WhatsApp)"}
+                  </label>
                   <input
                     type="tel"
                     required
@@ -284,7 +368,9 @@ const VastuPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">Property City</label>
+                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">
+                    {isHi ? "संपत्ति का शहर" : "Property City"}
+                  </label>
                   <input
                     type="text"
                     required
@@ -294,7 +380,9 @@ const VastuPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">Approx. Area (Sq. Ft)</label>
+                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">
+                    {isHi ? "लगभग क्षेत्रफल (वर्ग फुट)" : "Approx. Area (Sq. Ft)"}
+                  </label>
                   <input
                     type="text"
                     required
@@ -304,11 +392,13 @@ const VastuPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">Selected Audit Service &amp; Fee</label>
+                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">
+                    {isHi ? "चयनित ऑडिट सेवा एवं शुल्क" : "Selected Audit Service & Fee"}
+                  </label>
                   <input
                     type="text"
                     disabled
-                    value={`${selectedServiceObj.title} — ${selectedServiceObj.price}`}
+                    value={`${isHi ? selectedServiceObj.hindi : selectedServiceObj.title} — ${selectedServiceObj.price}`}
                     className="w-full rounded-xl border border-[#D4C3B3] bg-[#FAF1E4] p-3 text-[#7B2D26] font-bold"
                   />
                 </div>
@@ -316,14 +406,18 @@ const VastuPage: React.FC = () => {
 
               <div>
                 <label className="block text-[#3B2A1E] font-semibold mb-1.5">
-                  Describe Main Concerns / Observed Symptoms
+                  {isHi ? "मुख्य समस्याएँ / विवरण लिखें" : "Describe Main Concerns / Observed Symptoms"}
                 </label>
                 <textarea
                   rows={3}
                   required
                   value={specificConcern}
                   onChange={(e) => setSpecificConcern(e.target.value)}
-                  placeholder="e.g. Constant medical expenses, business deal cancellations, negative vibes in bedroom..."
+                  placeholder={
+                    isHi
+                      ? "उदा. कार्यस्थल की दिशा, रसोई/शयनकक्ष संतुलन, व्यापारिक स्थान में सुधार..."
+                      : "e.g. Constant medical expenses, business deal cancellations, negative vibes in bedroom..."
+                  }
                   className="w-full rounded-xl border border-[#D4C3B3] bg-[#FAF5EE] p-3 text-[#3B2A1E] placeholder-[#7D6B5D] focus:border-[#7B2D26] focus:outline-none leading-relaxed"
                 />
               </div>
@@ -332,9 +426,13 @@ const VastuPage: React.FC = () => {
               <div className="rounded-2xl border border-[#E8D8C3] bg-[#FAF5EE] p-4 flex items-start gap-3">
                 <UploadCloud className="h-6 w-6 text-[#C1662F] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-semibold text-[#3B2A1E] block">Floor Plan / Layout Map Sharing</span>
+                  <span className="font-semibold text-[#3B2A1E] block">
+                    {isHi ? "फ्लोर प्लान / नक्शा साझा करना" : "Floor Plan / Layout Map Sharing"}
+                  </span>
                   <span className="text-[11px] text-[#7D6B5D]">
-                    After submitting this enquiry, you can share your PDF, JPG, or PNG floor plan directly with our desk on WhatsApp (+91 93112 15564). No payment is collected during enquiry submission.
+                    {isHi
+                      ? "इस अनुरोध को जमा करने के बाद, आप अपना PDF, JPG या PNG नक्शा सीधे हमारे WhatsApp (+91 93112 15564) पर भेज सकते हैं। अनुरोध जमा करते समय कोई भुगतान नहीं लिया जाता।"
+                      : "After submitting this enquiry, you can share your PDF, JPG, or PNG floor plan directly with our desk on WhatsApp (+91 93112 15564). No payment is collected during enquiry submission."}
                   </span>
                 </div>
               </div>
@@ -349,7 +447,11 @@ const VastuPage: React.FC = () => {
                 disabled={submitting}
                 className="w-full rounded-xl bg-[#7B2D26] py-4 font-bold text-white text-sm shadow-md hover:bg-[#64231D] transition-all cursor-pointer disabled:opacity-75"
               >
-                {submitting ? "Submitting Request..." : `Submit ${selectedServiceObj.title} Enquiry (${selectedServiceObj.price}) →`}
+                {submitting
+                  ? isHi ? "अनुरोध भेजा जा रहा है..." : "Submitting Request..."
+                  : isHi
+                  ? `${selectedServiceObj.hindi} पूछताछ भेजें (${selectedServiceObj.price}) →`
+                  : `Submit ${selectedServiceObj.title} Enquiry (${selectedServiceObj.price}) →`}
               </button>
             </form>
           )}

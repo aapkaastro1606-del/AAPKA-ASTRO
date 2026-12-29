@@ -163,15 +163,16 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FBF3E7] px-3.5 py-1 text-xs font-bold text-[#7B2D26] mb-3">
               <DiyaIcon size={14} />
-              <span>INSTANT VEDIC EPHEMERIS</span>
+              <span>{isHi ? "त्वरित वैदिक पंचांग गणना" : "INSTANT VEDIC EPHEMERIS"}</span>
             </div>
             <h2 className="font-temple text-3xl sm:text-4xl font-bold text-[#7B2D26] tracking-tight">
-              Generate Your Complete Janam Kundli
+              {isHi ? "अपनी संपूर्ण जन्म कुंडली बनाएँ" : "Generate Your Complete Janam Kundli"}
             </h2>
             <MandalaDivider className="my-4" />
             <p className="text-[#6E5545] text-sm sm:text-base">
-              Enter your birth coordinates to calculate your Lagna, planetary degrees,
-              Vimshottari Dasha, and Manglik status with ancient mathematical precision.
+              {isHi
+                ? "लग्न, ग्रहों के स्पष्ट अंश, विंशोत्तरी दशा और मांगलिक स्थिति की सटीक खगोलीय गणना के लिए अपना जन्म विवरण दर्ज करें।"
+                : "Enter your birth coordinates to calculate your Lagna, planetary degrees, Vimshottari Dasha, and Manglik status with ancient mathematical precision."}
             </p>
           </div>
 
@@ -188,16 +189,20 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
                   </div>
                   <div>
                     <h4 className="font-temple text-sm font-bold text-[#7B2D26]">
-                      Want Acharya Ji to personally read this chart?
+                      {isHi
+                        ? "क्या आप आचार्य जी से इस कुंडली का व्यक्तिगत विश्लेषण चाहते हैं?"
+                        : "Want Acharya Ji to personally read this chart?"}
                     </h4>
                     <p className="text-xs text-[#6E5545] mt-1 leading-relaxed">
-                      Understand your Mahadasha transitions, career turnaround yogas, and authentic Vedic remedies.
+                      {isHi
+                        ? "अपनी महादशा परिवर्तन, करियर योग और प्रामाणिक वैदिक उपायों को विस्तार से समझें।"
+                        : "Understand your Mahadasha transitions, career turnaround yogas, and authentic Vedic remedies."}
                     </p>
                     <Link
                       href="/consult"
                       className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#7B2D26] hover:text-[#C1662F] underline underline-offset-4"
                     >
-                      <span>Start 1-on-1 Consultation</span>
+                      <span>{isHi ? "सीधा 1-on-1 परामर्श शुरू करें" : "Start 1-on-1 Consultation"}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -365,16 +370,24 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
               <div className="space-y-2.5 max-w-2xl">
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-[#7B2D26] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFE29A] font-temple">
                   <DiyaIcon size={12} />
-                  <span>Free Astronomical Calculator • Lahiri Ayanamsa</span>
+                  <span>
+                    {isHi
+                      ? "निःशुल्क खगोलीय कैलकुलेटर • लाहिड़ी अयनांश"
+                      : "Free Astronomical Calculator • Lahiri Ayanamsa"}
+                  </span>
                 </div>
                 <h2
                   id="home-rashi-heading"
                   className="font-temple text-2xl sm:text-3xl lg:text-4xl font-bold text-[#7B2D26] tracking-tight"
                 >
-                  Know Your Rashi, Nakshatra &amp; Western Sun Sign
+                  {isHi
+                    ? "अपनी राशि, नक्षत्र और पश्चिमी सूर्य राशि जानें"
+                    : "Know Your Rashi, Nakshatra & Western Sun Sign"}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#6E5545] leading-relaxed">
-                  Calculated from the real astronomical positions of the Moon and Sun at your birth using the same ephemeris and Lahiri ayanamsa as our Janam Kundli generator — with historical IANA timezone rules and honest handling when birth time is unknown or near a sign change.
+                  {isHi
+                    ? "यह गणना हमारे जन्म कुंडली जनरेटर के समान एफेमेरिस और लाहिड़ी अयनांश द्वारा जन्म समय के चंद्रमा और सूर्य की वास्तविक स्थिति से की जाती है — ऐतिहासिक IANA समय-क्षेत्र नियमों और अज्ञात जन्म समय की ईमानदार जानकारी के साथ।"
+                    : "Calculated from the real astronomical positions of the Moon and Sun at your birth using the same ephemeris and Lahiri ayanamsa as our Janam Kundli generator — with historical IANA timezone rules and honest handling when birth time is unknown or near a sign change."}
                 </p>
               </div>
               <Link
@@ -383,7 +396,7 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
                 className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B2D26] hover:bg-[#64221C] px-7 py-3.5 text-sm font-bold text-[#FFFDF9] shadow-md transition-all"
               >
                 <Moon className="h-4 w-4 text-[#E8A33D]" />
-                <span>Know Your Rashi Now</span>
+                <span>{isHi ? "अभी अपनी राशि जानें" : "Know Your Rashi Now"}</span>
                 <ArrowRight className="h-4 w-4 text-[#E8A33D]" />
               </Link>
             </div>
@@ -394,10 +407,12 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
                   <Moon className="h-4 w-4" />
                 </div>
                 <h3 className="font-temple text-sm font-bold text-[#7B2D26]">
-                  Vedic Rashi (Moon Sign)
+                  {isHi ? "वैदिक राशि (चंद्र राशि)" : "Vedic Rashi (Moon Sign)"}
                 </h3>
                 <p className="text-[#6E5545] leading-relaxed">
-                  Sanskrit, Hindi &amp; English names computed from the Moon&apos;s sidereal longitude.
+                  {isHi
+                    ? "चंद्रमा के निरयन देशांतर से संस्कृत, हिंदी एवं अंग्रेज़ी नामों सहित गणना।"
+                    : "Sanskrit, Hindi & English names computed from the Moon's sidereal longitude."}
                 </p>
               </div>
 
@@ -406,10 +421,12 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
                   <Sparkles className="h-4 w-4 text-[#C1662F]" />
                 </div>
                 <h3 className="font-temple text-sm font-bold text-[#7B2D26]">
-                  Nakshatra &amp; Pada
+                  {isHi ? "नक्षत्र एवं चरण" : "Nakshatra & Pada"}
                 </h3>
                 <p className="text-[#6E5545] leading-relaxed">
-                  Shows exact Nakshatra &amp; Pada — or both with the change time if birth time is unknown.
+                  {isHi
+                    ? "सटीक नक्षत्र एवं चरण — जन्म समय अज्ञात होने पर परिवर्तन समय सहित दोनों विकल्प।"
+                    : "Shows exact Nakshatra & Pada — or both with the change time if birth time is unknown."}
                 </p>
               </div>
 
@@ -418,10 +435,12 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
                   <Compass className="h-4 w-4" />
                 </div>
                 <h3 className="font-temple text-sm font-bold text-[#7B2D26]">
-                  Lagna (Ascendant)
+                  {isHi ? "लग्न" : "Lagna (Ascendant)"}
                 </h3>
                 <p className="text-[#6E5545] leading-relaxed">
-                  Displayed only when exact birth time is known, with boundary warnings if close to a change.
+                  {isHi
+                    ? "केवल सटीक जन्म समय ज्ञात होने पर प्रदर्शित; संधि समय के पास स्पष्ट चेतावनी सहित।"
+                    : "Displayed only when exact birth time is known, with boundary warnings if close to a change."}
                 </p>
               </div>
 
@@ -430,10 +449,12 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
                   <Sun className="h-4 w-4 text-amber-600" />
                 </div>
                 <h3 className="font-temple text-sm font-bold text-[#3B2A1E]">
-                  Western Sun Sign
+                  {isHi ? "पश्चिमी सूर्य राशि" : "Western Sun Sign"}
                 </h3>
                 <p className="text-[#6E5545] leading-relaxed">
-                  Clearly labelled tropical system from the Sun&apos;s actual position — not fixed date ranges.
+                  {isHi
+                    ? "सूर्य की वास्तविक सायन स्थिति से गणना — निश्चित तारीख सीमा पर नहीं।"
+                    : "Clearly labelled tropical system from the Sun's actual position — not fixed date ranges."}
                 </p>
               </div>
             </div>
@@ -441,13 +462,17 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#6E5545]">
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5 text-[#C1662F]" />
-                <span>English &amp; Hindi • Historical DST &amp; Timezone Rules • Unknown Birth Time Supported</span>
+                <span>
+                  {isHi
+                    ? "अंग्रेज़ी एवं हिंदी • ऐतिहासिक DST व समय-क्षेत्र नियम • अज्ञात जन्म समय समर्थित"
+                    : "English & Hindi • Historical DST & Timezone Rules • Unknown Birth Time Supported"}
+                </span>
               </span>
               <Link
                 href="/know-your-rashi"
                 className="font-bold text-[#7B2D26] hover:text-[#C1662F] underline underline-offset-4"
               >
-                Open /know-your-rashi &rarr;
+                {isHi ? "/know-your-rashi खोलें →" : "Open /know-your-rashi →"}
               </Link>
             </div>
           </div>
@@ -498,24 +523,26 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#64221C] px-3.5 py-1 text-xs font-bold text-[#E8A33D] border border-[#E8A33D]/30 mb-4">
             <DiyaIcon size={16} />
-            <span>CONFIDENTIAL 1-ON-1 VEDIC CONSULTATION</span>
+            <span>{isHi ? "गोपनीय 1-on-1 वैदिक परामर्श" : "CONFIDENTIAL 1-ON-1 VEDIC CONSULTATION"}</span>
           </div>
           <h2 className="font-temple text-3xl sm:text-5xl font-bold text-[#FBF3E7] tracking-tight">
-            Stop Guessing Your Future. Step Into Clarity.
+            {isHi ? "अनुमान छोड़ें, स्पष्टता के साथ आगे बढ़ें।" : "Stop Guessing Your Future. Step Into Clarity."}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#FBF3E7]/80 max-w-2xl mx-auto leading-relaxed font-body">
-            Connect directly with {PLACEHOLDER_ASTROLOGER.displayName}. Discuss career dilemmas, relationship knots, health timings, and practical remedies tailored specifically to your Janam Kundli.
+            {isHi
+              ? "आचार्य नीरज कुमार जी से सीधे जुड़ें। अपनी जन्म कुंडली के अनुसार करियर, विवाह, जीवन निर्णय और व्यावहारिक वैदिक उपायों पर विस्तृत चर्चा करें।"
+              : `Connect directly with ${PLACEHOLDER_ASTROLOGER.displayName}. Discuss career dilemmas, relationship knots, health timings, and practical remedies tailored specifically to your Janam Kundli.`}
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/consult"
-              className="flex items-center gap-2 rounded-xl bg-[#E8A33D] px-8 py-4 font-bold text-[#3B2A1E] hover:bg-[#F6CF86] transition-all text-sm shadow-md"
+              className="flex flex-wrap items-center justify-center gap-2 rounded-xl bg-[#E8A33D] px-8 py-4 font-bold text-[#3B2A1E] hover:bg-[#F6CF86] transition-all text-sm shadow-md"
             >
               <PhoneCall className="h-4 w-4" />
-              <span>Consult Acharya Ji Now</span>
+              <span>{isHi ? "अभी आचार्य जी से परामर्श लें" : "Consult Acharya Ji Now"}</span>
               <span className="rounded-md bg-[#3B2A1E]/15 px-2 py-0.5 text-xs font-black">
-                Flat ₹1,051 (Reg. ₹2,100)
+                {isHi ? "₹1,051 (नियमित ₹2,100)" : "Flat ₹1,051 (Reg. ₹2,100)"}
               </span>
             </Link>
 
@@ -523,16 +550,18 @@ export function HomePageClient({ heroSlides }: HomePageClientProps) {
               href="/consult"
               className="flex items-center gap-2 rounded-xl border border-[#FBF3E7]/30 bg-[#64221C] px-7 py-4 text-sm font-semibold text-[#FBF3E7] hover:bg-[#FBF3E7]/10 transition-all"
             >
-              <span>View Consultation Formats &amp; Topics</span>
+              <span>{isHi ? "परामर्श प्रारूप एवं विषय देखें" : "View Consultation Formats & Topics"}</span>
             </Link>
           </div>
 
           <div className="mt-8 pt-6 border-t border-[#FBF3E7]/15 flex flex-wrap items-center justify-center gap-2 text-xs text-[#FBF3E7]/80 font-body">
-            <span className="font-temple font-bold text-[#FBF3E7]">15,000+ Natal Charts Analyzed</span>
+            <span className="font-temple font-bold text-[#FBF3E7]">
+              {isHi ? "15,000+ जन्म कुंडली विश्लेषण" : "15,000+ Natal Charts Analyzed"}
+            </span>
             <span>&bull;</span>
-            <span>Authentic Guidance</span>
+            <span>{isHi ? "प्रामाणिक मार्गदर्शन" : "Authentic Guidance"}</span>
             <span>&bull;</span>
-            <span>Zero Gimmicks</span>
+            <span>{isHi ? "कोई दिखावा नहीं" : "Zero Gimmicks"}</span>
           </div>
         </div>
       </section>

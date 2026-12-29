@@ -49,6 +49,7 @@ import {
 import { BookingEmailService } from "@/lib/services/bookingEmailService";
 import { useCurrentUserRole } from "@/lib/auth/roleContext";
 import { useUser } from "@/components/auth/ClerkAuthWrapper";
+import { useLanguage } from "@/context/LanguageContext";
 import { ConsultationServicesJsonLd } from "@/components/seo/JsonLd";
 import { ConsultationConfirmationScreen } from "@/components/consult/ConsultationConfirmationScreen";
 import { UpiQrModal } from "@/components/consult/UpiQrModal";
@@ -57,6 +58,8 @@ import { trackBookingStarted } from "@/lib/analytics/trackEvent";
 export default function ConsultPage() {
   const { isAstrologer } = useCurrentUserRole();
   const { user } = useUser();
+  const { language } = useLanguage();
+  const isHi = language === "hi";
 
   // Consultation Product Selection ("astro" | "vaastu")
   const [selectedProduct, setSelectedProduct] = useState<"astro" | "vaastu">("astro");
@@ -381,14 +384,16 @@ export default function ConsultPage() {
                     </div>
                     <div>
                       <h3 className="font-bold font-temple text-[#3B2A1E] text-lg">
-                        {PLACEHOLDER_ASTROLOGER.displayName}
+                        {isHi ? "आचार्य नीरज कुमार" : PLACEHOLDER_ASTROLOGER.displayName}
                       </h3>
                       <div className="text-xs text-[#C1662F] font-semibold">
-                        {PLACEHOLDER_ASTROLOGER.experienceText}
+                        {isHi ? "20+ वर्षों का वैदिक अनुभव" : PLACEHOLDER_ASTROLOGER.experienceText}
                       </div>
                       <div className="flex items-center gap-1.5 text-[11px] text-[#7D6B5D] mt-0.5 font-body">
                         <Award className="h-3.5 w-3.5 text-[#C1662F]" />
-                        <span className="font-semibold text-[#3B2A1E]">15,000+ Natal Charts Analyzed</span>
+                        <span className="font-semibold text-[#3B2A1E]">
+                          {isHi ? "15,000+ जन्म कुंडली विश्लेषण" : "15,000+ Natal Charts Analyzed"}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -396,8 +401,10 @@ export default function ConsultPage() {
 
                 {/* Status Callout Pill */}
                 <div className="mt-5 rounded-2xl border border-[#E8D8C3] bg-[#FAF5EE] p-4">
-                  <div className="flex items-center justify-between text-xs font-bold mb-2">
-                    <span className="text-[#7D6B5D] uppercase tracking-wider text-[10px]">Real-Time Desk Presence</span>
+                  <div className="flex items-center justify-between text-xs font-bold mb-2 gap-2">
+                    <span className="text-[#7D6B5D] uppercase tracking-wider text-[10px]">
+                      {isHi ? "लाइव परामर्श स्थिति" : "Real-Time Desk Presence"}
+                    </span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                         status === "AVAILABLE"
@@ -407,15 +414,39 @@ export default function ConsultPage() {
                           : "bg-slate-200 text-[#7D6B5D]"
                       }`}
                     >
-                      {status === "AVAILABLE" ? "ONLINE (AVAILABLE)" : status === "BUSY" ? "IN CONSULTATION" : status}
+                      {isHi
+                        ? status === "AVAILABLE"
+                          ? "ऑनलाइन (उपलब्ध)"
+                          : status === "BUSY"
+                          ? "परामर्श में व्यस्त"
+                          : status === "BREAK"
+                          ? "लघु विश्राम"
+                          : "ऑफलाइन"
+                        : status === "AVAILABLE"
+                        ? "ONLINE (AVAILABLE)"
+                        : status === "BUSY"
+                        ? "IN CONSULTATION"
+                        : status}
                     </span>
                   </div>
 
                   <p className="text-xs text-[#6B5A4E] leading-relaxed font-body">
-                    {status === "AVAILABLE" && `${PLACEHOLDER_ASTROLOGER.displayName} is currently online at his sanctum desk. High likelihood of immediate WhatsApp call / Google Meet connection upon booking.`}
-                    {status === "BUSY" && `${PLACEHOLDER_ASTROLOGER.displayName} is currently reading a client chart. New bookings are received and coordinated for the immediate next window.`}
-                    {status === "BREAK" && "Acharya Ji is on a brief tea/sadhana break. WhatsApp sanctum desk remains open for booking coordination."}
-                    {status === "OFFLINE" && "Acharya Ji is offline for sacred rituals. Book now to hold your priority consultation slot for tomorrow."}
+                    {status === "AVAILABLE" &&
+                      (isHi
+                        ? "आचार्य नीरज कुमार जी अभी ऑनलाइन उपलब्ध हैं। बुकिंग पुष्टि होते ही WhatsApp Call / Google Meet द्वारा शीघ्र परामर्श समन्वय किया जाता है।"
+                        : `${PLACEHOLDER_ASTROLOGER.displayName} is currently online at his sanctum desk. High likelihood of immediate WhatsApp call / Google Meet connection upon booking.`)}
+                    {status === "BUSY" &&
+                      (isHi
+                        ? "आचार्य जी अभी एक कुंडली परामर्श में व्यस्त हैं। नई बुकिंग को अगले तुरंत उपलब्ध स्लॉट के लिए समन्वित किया जाएगा।"
+                        : `${PLACEHOLDER_ASTROLOGER.displayName} is currently reading a client chart. New bookings are received and coordinated for the immediate next window.`)}
+                    {status === "BREAK" &&
+                      (isHi
+                        ? "आचार्य जी लघु विश्राम पर हैं। बुकिंग समन्वय हेतु WhatsApp डेस्क खुला है।"
+                        : "Acharya Ji is on a brief tea/sadhana break. WhatsApp sanctum desk remains open for booking coordination.")}
+                    {status === "OFFLINE" &&
+                      (isHi
+                        ? "आचार्य जी अभी ऑफलाइन हैं। कल के लिए अपना प्राथमिक परामर्श स्लॉट अभी बुक करें।"
+                        : "Acharya Ji is offline for sacred rituals. Book now to hold your priority consultation slot for tomorrow.")}
                   </p>
                 </div>
 
@@ -423,32 +454,38 @@ export default function ConsultPage() {
                 {isAstro ? (
                   isFirstTimeAstro ? (
                     <div className="mt-5 rounded-2xl border border-[#E8A33D] bg-gradient-to-br from-[#FAF1E4] to-[#FFFDF9] p-5 shadow-xs">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="rounded-full bg-[#7B2D26] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white font-temple">
-                          First Consultation Offer
+                          {isHi ? "प्रथम परामर्श ऑफर" : "First Consultation Offer"}
                         </span>
                         <span className="rounded-full bg-[#6B8E5A]/20 px-2 py-0.5 text-[11px] font-bold text-[#2A4720]">
-                          Save ₹1,049
+                          {isHi ? "₹1,049 की बचत" : "Save ₹1,049"}
                         </span>
                       </div>
 
                       <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
                         <div className="inline-flex items-baseline gap-1.5 bg-red-50 border border-red-200/80 px-2.5 py-1 rounded-xl">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-red-800">Regular:</span>
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-red-800">
+                            {isHi ? "नियमित:" : "Regular:"}
+                          </span>
                           <span className="font-temple text-2xl sm:text-3xl font-black text-red-700 line-through decoration-red-600 decoration-2">₹2,100</span>
                         </div>
                         <div className="inline-flex items-baseline gap-1">
-                          <span className="text-xs font-bold text-[#7B2D26] uppercase">Now:</span>
+                          <span className="text-xs font-bold text-[#7B2D26] uppercase">
+                            {isHi ? "अब:" : "Now:"}
+                          </span>
                           <span className="font-temple text-2xl sm:text-3xl font-black text-[#7B2D26]">₹1,051/-</span>
                         </div>
-                        <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">Save ₹1,049 (approx. 50%)</span>
+                        <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">
+                          {isHi ? "₹1,049 की बचत (लगभग 50%)" : "Save ₹1,049 (approx. 50%)"}
+                        </span>
                       </div>
 
                       <p className="mt-2 text-xs text-[#6E5545] leading-relaxed font-body">
-                        {CONSULTATION_DURATION_COPY.en.summary}
+                        {isHi ? CONSULTATION_DURATION_COPY.hi.summary : CONSULTATION_DURATION_COPY.en.summary}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-1.5">
-                        {CONSULTATION_DURATION_COPY.en.badges.map((b) => (
+                        {(isHi ? CONSULTATION_DURATION_COPY.hi.badges : CONSULTATION_DURATION_COPY.en.badges).map((b) => (
                           <span key={b} className="inline-flex items-center gap-1 rounded-full bg-[#FFFDF9] border border-[#E8D8C3] px-2.5 py-0.5 text-[10px] font-bold text-[#7B2D26]">
                             <CheckCircle2 className="h-3 w-3 text-[#6B8E5A]" />
                             {b}
@@ -458,54 +495,75 @@ export default function ConsultPage() {
                     </div>
                   ) : (
                     <div className="mt-5 rounded-2xl border border-[#E8D8C3] bg-gradient-to-br from-[#FAF1E4] to-[#FFFDF9] p-5 shadow-xs">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="rounded-full bg-[#7B2D26] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white font-temple">
-                          Priority Consultation
+                          {isHi ? "प्राथमिकता परामर्श" : "Priority Consultation"}
                         </span>
                         <span className="rounded-full bg-[#6B8E5A]/20 px-2 py-0.5 text-[11px] font-bold text-[#2A4720]">
-                          Verified Seeker
+                          {isHi ? "सत्यापित साधक" : "Verified Seeker"}
                         </span>
                       </div>
 
                       <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
                         <div className="inline-flex items-baseline gap-1.5 bg-[#FAF5EE] border border-[#E8D8C3] px-3 py-1 rounded-xl">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#6E5545]">Consultation Fee:</span>
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#6E5545]">
+                            {isHi ? "परामर्श शुल्क:" : "Consultation Fee:"}
+                          </span>
                           <span className="font-temple text-2xl sm:text-3xl font-black text-[#7B2D26]">₹2,100/-</span>
                         </div>
-                        <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">No Fixed Time Limit</span>
+                        <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">
+                          {isHi ? "कोई निर्धारित समय सीमा नहीं" : "No Fixed Time Limit"}
+                        </span>
                       </div>
 
                       <p className="mt-2 text-xs text-[#6E5545] leading-relaxed font-body">
-                        Welcome back! Detailed personal consultation with Acharya Niraj Kumar at a flat ₹2,100/- fee — no preset time limit and no per-minute charges.
+                        {isHi
+                          ? "पुनः स्वागत है! आचार्य नीरज कुमार जी के साथ ₹2,100/- के निर्धारित शुल्क पर विस्तृत व्यक्तिगत परामर्श — कोई निर्धारित समय सीमा नहीं और प्रति मिनट कोई शुल्क नहीं।"
+                          : "Welcome back! Detailed personal consultation with Acharya Niraj Kumar at a flat ₹2,100/- fee — no preset time limit and no per-minute charges."}
                       </p>
                     </div>
                   )
                 ) : (
                   <div className="mt-5 rounded-2xl border border-[#C1662F] bg-gradient-to-br from-[#FAF1E4] to-[#FFFDF9] p-5 shadow-xs">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="rounded-full bg-[#7B2D26] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white font-temple">
-                        Comprehensive Vastu
+                        {isHi ? "संपूर्ण वास्तु परामर्श" : "Comprehensive Vastu"}
                       </span>
                       <span className="rounded-full bg-[#6B8E5A]/20 px-2 py-0.5 text-[11px] font-bold text-[#2A4720]">
-                        Flat ₹10,000 Off
+                        {isHi ? "₹10,000 की बचत" : "Flat ₹10,000 Off"}
                       </span>
                     </div>
 
                     <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
                       <div className="inline-flex items-baseline gap-1.5 bg-red-50 border border-red-200/80 px-2.5 py-1 rounded-xl">
-                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-red-800">Regular:</span>
-                        <span className="font-temple text-2xl sm:text-3xl font-black text-red-700 line-through decoration-red-600 decoration-2">₹25,000</span>
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-red-800">
+                          {isHi ? "नियमित:" : "Regular:"}
+                        </span>
+                          <span className="font-temple text-2xl sm:text-3xl font-black text-red-700 line-through decoration-red-600 decoration-2">₹25,000</span>
                       </div>
                       <div className="inline-flex items-baseline gap-1">
-                        <span className="text-xs font-bold text-[#7B2D26] uppercase">Now:</span>
+                        <span className="text-xs font-bold text-[#7B2D26] uppercase">
+                          {isHi ? "अब:" : "Now:"}
+                        </span>
                         <span className="font-temple text-2xl sm:text-3xl font-black text-[#7B2D26]">₹15,000/-</span>
                       </div>
-                      <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">Flat ₹10,000 Savings</span>
+                      <span className="text-xs font-bold text-[#2A4720] bg-[#6B8E5A]/20 px-2 py-0.5 rounded-full">
+                        {isHi ? "₹10,000 की बचत" : "Flat ₹10,000 Savings"}
+                      </span>
                     </div>
 
                     <p className="mt-2 text-xs text-[#6E5545] leading-relaxed font-body">
-                      Separate comprehensive Devta Vaastu evaluation (16-zone review with non-demolition remedies). Looking for Residential (₹2,499), Corporate &amp; Retail (₹4,999), or Industrial &amp; Factory (₹9,999) Vastu?{" "}
-                      <Link href="/vastu" className="text-[#7B2D26] font-bold underline">View all Vastu packages &rarr;</Link>
+                      {isHi ? (
+                        <>
+                          अलग संपूर्ण देवता वास्तु मूल्यांकन (बिना तोड़-फोड़ 16-ज़ोन समीक्षा)। क्या आप आवासीय (₹2,499), कॉर्पोरेट एवं रिटेल (₹4,999), या औद्योगिक एवं फैक्ट्री (₹9,999) वास्तु सेवा ढूंढ रहे हैं?{" "}
+                          <Link href="/vastu" className="text-[#7B2D26] font-bold underline">सभी वास्तु सेवाएँ देखें &rarr;</Link>
+                        </>
+                      ) : (
+                        <>
+                          Separate comprehensive Devta Vaastu evaluation (16-zone review with non-demolition remedies). Looking for Residential (₹2,499), Corporate &amp; Retail (₹4,999), or Industrial &amp; Factory (₹9,999) Vastu?{" "}
+                          <Link href="/vastu" className="text-[#7B2D26] font-bold underline">View all Vastu packages &rarr;</Link>
+                        </>
+                      )}
                     </p>
                   </div>
                 )}
@@ -513,10 +571,31 @@ export default function ConsultPage() {
                 {/* Deliverables / Covered Topics */}
                 <div className="mt-5 space-y-2.5">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#7B2D26] font-temple block">
-                    {isAstro ? "What This Astro Reading Covers:" : "What This Vaastu Audit Covers:"}
+                    {isAstro
+                      ? isHi
+                        ? "इस ज्योतिष परामर्श में शामिल विषय:"
+                        : "What This Astro Reading Covers:"
+                      : isHi
+                      ? "इस संपूर्ण वास्तु परामर्श में शामिल विषय:"
+                      : "What This Vaastu Audit Covers:"}
                   </span>
                   <div className="space-y-2">
-                    {productConfig.deliverables.map((topic, idx) => (
+                    {(isHi
+                      ? isAstro
+                        ? [
+                            "पूर्ण जन्म कुंडली एवं D10/D9 नवमांश विश्लेषण",
+                            "करियर, व्यापार, विवाह एवं व्यक्तिगत मार्गदर्शन",
+                            "दशा समय-रेखा एवं साढ़ेसाती / राहु प्रभाव",
+                            "सरल वैदिक उपाय एवं मंत्र मार्गदर्शन",
+                          ]
+                        : [
+                            "16-ज़ोन दिशात्मक एवं देवता वास्तु समीक्षा",
+                            "बिना तोड़-फोड़ व्यावहारिक उपाय",
+                            "व्यक्तिगत लेआउट एवं नक्शा विश्लेषण",
+                            "ऑनलाइन परामर्श सत्र एवं उपाय सारांश",
+                          ]
+                      : productConfig.deliverables
+                    ).map((topic, idx) => (
                       <div key={idx} className="flex items-start gap-2 text-xs text-[#3B2A1E]">
                         <CheckCircle2 className="h-4 w-4 text-[#6B8E5A] shrink-0 mt-0.5" />
                         <span>{topic}</span>
@@ -533,7 +612,7 @@ export default function ConsultPage() {
                     className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4C3B3] bg-[#FAF5EE] py-3 text-xs font-bold text-[#3B2A1E] hover:bg-[#F3E7D3] transition-all shadow-sm cursor-pointer"
                   >
                     <Calendar className="h-4 w-4 text-[#C1662F]" />
-                    <span>Prefer a Scheduled Time? Book Slot</span>
+                    <span>{isHi ? "निर्धारित समय चाहिए? स्लॉट बुक करें" : "Prefer a Scheduled Time? Book Slot"}</span>
                   </button>
                 </div>
               </div>
@@ -544,9 +623,9 @@ export default function ConsultPage() {
               {/* Product Selector Tabs */}
               <div className="mb-6">
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#3B2A1E] mb-2 font-temple">
-                  Select Consultation Type
+                  {isHi ? "परामर्श का प्रकार चुनें" : "Select Consultation Type"}
                 </label>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setSelectedProduct("astro")}
@@ -556,30 +635,38 @@ export default function ConsultPage() {
                         : "border-[#D4C3B3] bg-[#FAF5EE] hover:bg-[#F3E7D3]"
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-temple font-bold text-sm text-[#7B2D26]">Astro Consultation</span>
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="font-temple font-bold text-sm text-[#7B2D26]">
+                        {isHi ? "ज्योतिष परामर्श" : "Astro Consultation"}
+                      </span>
                       {isFirstTimeAstro ? (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#7B2D26] text-white">
-                          50% OFF
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#7B2D26] text-white whitespace-nowrap shrink-0">
+                          {isHi ? "₹1,049 की बचत" : "Save ₹1,049"}
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#6B8E5A] text-white">
-                          PRIORITY
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#6B8E5A] text-white whitespace-nowrap shrink-0">
+                          {isHi ? "प्राथमिकता" : "PRIORITY"}
                         </span>
                       )}
                     </div>
                     {isFirstTimeAstro ? (
-                      <div className="flex items-baseline gap-2">
+                      <div className="flex items-baseline gap-2 flex-wrap">
                         <span className="font-temple font-black text-xl text-red-700 line-through decoration-red-600 decoration-2">₹2,100</span>
-                        <span className="font-temple font-black text-lg text-[#7B2D26]">Now ₹1,051</span>
+                        <span className="font-temple font-black text-lg text-[#7B2D26]">
+                          {isHi ? "अब ₹1,051" : "Now ₹1,051"}
+                        </span>
                       </div>
                     ) : (
                       <div className="flex items-baseline gap-2">
-                        <span className="font-temple font-black text-xl text-[#7B2D26]">Flat ₹2,100</span>
+                        <span className="font-temple font-black text-xl text-[#7B2D26]">
+                          {isHi ? "निर्धारित ₹2,100" : "Flat ₹2,100"}
+                        </span>
                       </div>
                     )}
                     <span className="text-[10px] text-[#6E5545] block mt-1">
-                      Personal Horoscope &amp; Kundli Guidance
+                      {isHi
+                        ? "व्यक्तिगत राशिफल एवं कुंडली मार्गदर्शन"
+                        : "Personal Horoscope & Kundli Guidance"}
                     </span>
                   </button>
 
@@ -592,37 +679,58 @@ export default function ConsultPage() {
                         : "border-[#D4C3B3] bg-[#FAF5EE] hover:bg-[#F3E7D3]"
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-temple font-bold text-sm text-[#7B2D26]">Comprehensive Vastu</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#6B8E5A] text-white">
-                        ₹10,000 OFF
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="font-temple font-bold text-sm text-[#7B2D26]">
+                        {isHi ? "संपूर्ण वास्तु परामर्श" : "Comprehensive Vastu"}
+                      </span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#6B8E5A] text-white whitespace-nowrap shrink-0">
+                        {isHi ? "₹10,000 की बचत" : "₹10,000 OFF"}
                       </span>
                     </div>
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex items-baseline gap-2 flex-wrap">
                       <span className="font-temple font-black text-xl text-red-700 line-through decoration-red-600 decoration-2">₹25,000</span>
-                      <span className="font-temple font-black text-lg text-[#7B2D26]">Now ₹15,000</span>
+                      <span className="font-temple font-black text-lg text-[#7B2D26]">
+                        {isHi ? "अब ₹15,000" : "Now ₹15,000"}
+                      </span>
                     </div>
                     <span className="text-[10px] text-[#6E5545] block mt-1">
-                      16-Zone Comprehensive Audit (other tiers on /vastu)
+                      {isHi
+                        ? "16-ज़ोन संपूर्ण मूल्यांकन (अन्य विकल्प /vastu पर)"
+                        : "16-Zone Comprehensive Audit (other tiers on /vastu)"}
                     </span>
                   </button>
                 </div>
                 <p className="mt-2 text-[11px] text-[#6E5545]">
-                  Looking for Residential (₹2,499), Corporate &amp; Retail (₹4,999), or Industrial &amp; Factory (₹9,999) Vastu?{" "}
-                  <Link href="/vastu" className="text-[#7B2D26] font-bold underline">Select a separate Vastu audit &rarr;</Link>
+                  {isHi ? (
+                    <>
+                      क्या आप आवासीय (₹2,499), कॉर्पोरेट एवं रिटेल (₹4,999), या औद्योगिक एवं फैक्ट्री (₹9,999) वास्तु सेवा ढूंढ रहे हैं?{" "}
+                      <Link href="/vastu" className="text-[#7B2D26] font-bold underline">अलग वास्तु ऑडिट चुनें &rarr;</Link>
+                    </>
+                  ) : (
+                    <>
+                      Looking for Residential (₹2,499), Corporate &amp; Retail (₹4,999), or Industrial &amp; Factory (₹9,999) Vastu?{" "}
+                      <Link href="/vastu" className="text-[#7B2D26] font-bold underline">Select a separate Vastu audit &rarr;</Link>
+                    </>
+                  )}
                 </p>
               </div>
 
               <div className="flex items-center gap-3 mb-6">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7B2D26] text-white font-bold">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7B2D26] text-white font-bold shrink-0">
                   {isAstro ? <PhoneCall className="h-5 w-5 text-[#E8A33D]" /> : <Compass className="h-5 w-5 text-[#E8A33D]" />}
                 </div>
                 <div>
                   <h3 className="text-xl sm:text-2xl font-bold font-temple text-[#7B2D26]">
-                    Book {productConfig.name}
+                    {isHi
+                      ? isAstro
+                        ? "ज्योतिष परामर्श बुक करें"
+                        : "संपूर्ण वास्तु परामर्श बुक करें"
+                      : `Book ${productConfig.name}`}
                   </h3>
                   <p className="text-xs text-[#7D6B5D] font-body">
-                    Direct access to {PLACEHOLDER_ASTROLOGER.displayName}. Provide intake details and proceed to secure checkout.
+                    {isHi
+                      ? "आचार्य नीरज कुमार जी से सीधा संपर्क। अपना विवरण भरें और सुरक्षित भुगतान की ओर बढ़ें।"
+                      : `Direct access to ${PLACEHOLDER_ASTROLOGER.displayName}. Provide intake details and proceed to secure checkout.`}
                   </p>
                 </div>
               </div>
@@ -631,7 +739,7 @@ export default function ConsultPage() {
                 {/* 1. Format Selection */}
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-[#3B2A1E] mb-2 font-temple">
-                    1. Choose Consultation Format
+                    {isHi ? "1. परामर्श का माध्यम चुनें" : "1. Choose Consultation Format"}
                   </label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <button
@@ -644,8 +752,10 @@ export default function ConsultPage() {
                       }`}
                     >
                       <PhoneCall className="h-5 w-5 mb-1.5 text-[#7B2D26]" />
-                      <span className="text-xs font-bold">Voice Call</span>
-                      <span className="text-[10px] text-[#6E5545] mt-0.5">Direct WhatsApp Audio</span>
+                      <span className="text-xs font-bold">{isHi ? "वॉइस कॉल" : "Voice Call"}</span>
+                      <span className="text-[10px] text-[#6E5545] mt-0.5">
+                        {isHi ? "सीधा WhatsApp ऑडियो" : "Direct WhatsApp Audio"}
+                      </span>
                       <div className="mt-1 flex items-center justify-center gap-1.5 flex-wrap">
                         {hasDiscount && discountAmount > 0 ? (
                           <>
@@ -653,12 +763,12 @@ export default function ConsultPage() {
                               ₹{standardFee.toLocaleString("en-IN")}
                             </span>
                             <span className="text-[11px] font-mono font-bold text-[#7B2D26] bg-[#7B2D26]/10 px-1.5 py-0.5 rounded">
-                              Now ₹{promoFee.toLocaleString("en-IN")}
+                              {isHi ? `अब ₹${promoFee.toLocaleString("en-IN")}` : `Now ₹${promoFee.toLocaleString("en-IN")}`}
                             </span>
                           </>
                         ) : (
                           <span className="text-xs font-mono font-bold text-[#7B2D26] bg-[#7B2D26]/10 px-2 py-0.5 rounded">
-                            Flat ₹{standardFee.toLocaleString("en-IN")}
+                            {isHi ? `निर्धारित ₹${standardFee.toLocaleString("en-IN")}` : `Flat ₹${standardFee.toLocaleString("en-IN")}`}
                           </span>
                         )}
                       </div>
@@ -675,9 +785,13 @@ export default function ConsultPage() {
                     >
                       <Video className="h-5 w-5 mb-1.5 text-[#7B2D26]" />
                       <span className="text-xs font-bold">
-                        {isAstro ? "Video Call" : "Video (Layout Review)"}
+                        {isAstro
+                          ? isHi ? "वीडियो कॉल" : "Video Call"
+                          : isHi ? "वीडियो (नक्शा समीक्षा)" : "Video (Layout Review)"}
                       </span>
-                      <span className="text-[10px] text-[#6E5545] mt-0.5">Google Meet / Video</span>
+                      <span className="text-[10px] text-[#6E5545] mt-0.5">
+                        {isHi ? "Google Meet / वीडियो" : "Google Meet / Video"}
+                      </span>
                       <div className="mt-1 flex items-center justify-center gap-1.5 flex-wrap">
                         {hasDiscount && discountAmount > 0 ? (
                           <>
@@ -685,12 +799,12 @@ export default function ConsultPage() {
                               ₹{standardFee.toLocaleString("en-IN")}
                             </span>
                             <span className="text-[11px] font-mono font-bold text-[#7B2D26] bg-[#7B2D26]/10 px-1.5 py-0.5 rounded">
-                              Now ₹{promoFee.toLocaleString("en-IN")}
+                              {isHi ? `अब ₹${promoFee.toLocaleString("en-IN")}` : `Now ₹${promoFee.toLocaleString("en-IN")}`}
                             </span>
                           </>
                         ) : (
                           <span className="text-xs font-mono font-bold text-[#7B2D26] bg-[#7B2D26]/10 px-2 py-0.5 rounded">
-                            Flat ₹{standardFee.toLocaleString("en-IN")}
+                            {isHi ? `निर्धारित ₹${standardFee.toLocaleString("en-IN")}` : `Flat ₹${standardFee.toLocaleString("en-IN")}`}
                           </span>
                         )}
                       </div>
@@ -707,9 +821,13 @@ export default function ConsultPage() {
                     >
                       <MessageSquare className="h-5 w-5 mb-1.5 text-[#7B2D26]" />
                       <span className="text-xs font-bold">
-                        {isAstro ? "Live Chat" : "Audit Report Consultation"}
+                        {isAstro
+                          ? isHi ? "लाइव चैट" : "Live Chat"
+                          : isHi ? "ऑडिट रिपोर्ट परामर्श" : "Audit Report Consultation"}
                       </span>
-                      <span className="text-[10px] text-[#6E5545] mt-0.5">WhatsApp / Client Desk</span>
+                      <span className="text-[10px] text-[#6E5545] mt-0.5">
+                        {isHi ? "WhatsApp / क्लाइंट डेस्क" : "WhatsApp / Client Desk"}
+                      </span>
                       <div className="mt-1 flex items-center justify-center gap-1.5 flex-wrap">
                         {hasDiscount && discountAmount > 0 ? (
                           <>
@@ -717,12 +835,12 @@ export default function ConsultPage() {
                               ₹{standardFee.toLocaleString("en-IN")}
                             </span>
                             <span className="text-[11px] font-mono font-bold text-[#7B2D26] bg-[#7B2D26]/10 px-1.5 py-0.5 rounded">
-                              Now ₹{promoFee.toLocaleString("en-IN")}
+                              {isHi ? `अब ₹${promoFee.toLocaleString("en-IN")}` : `Now ₹${promoFee.toLocaleString("en-IN")}`}
                             </span>
                           </>
                         ) : (
                           <span className="text-xs font-mono font-bold text-[#7B2D26] bg-[#7B2D26]/10 px-2 py-0.5 rounded">
-                            Flat ₹{standardFee.toLocaleString("en-IN")}
+                            {isHi ? `निर्धारित ₹${standardFee.toLocaleString("en-IN")}` : `Flat ₹${standardFee.toLocaleString("en-IN")}`}
                           </span>
                         )}
                       </div>
@@ -871,34 +989,42 @@ export default function ConsultPage() {
                   {hasDiscount && discountAmount > 0 ? (
                     <>
                       <div className="flex items-center justify-between text-xs text-[#6B5A4E]">
-                        <span>Standard Consultation Fee:</span>
+                        <span>{isHi ? "नियमित परामर्श शुल्क:" : "Standard Consultation Fee:"}</span>
                         <span className="font-semibold line-through">₹{standardFee.toLocaleString("en-IN")}</span>
                       </div>
                       <div className="flex items-center justify-between text-xs text-[#6B8E5A]">
                         <span>
                           {isAstro
-                            ? "First Consultation Savings (approx. 50%):"
-                            : "Comprehensive Vastu Offer Discount:"}
+                            ? isHi ? "प्रथम परामर्श बचत (लगभग 50%):" : "First Consultation Savings (approx. 50%):"
+                            : isHi ? "संपूर्ण वास्तु ऑफर छूट:" : "Comprehensive Vastu Offer Discount:"}
                         </span>
                         <span className="font-bold">-₹{discountAmount.toLocaleString("en-IN")}</span>
                       </div>
                     </>
                   ) : (
                     <div className="flex items-center justify-between text-xs text-[#6B5A4E]">
-                      <span>Consultation Fee:</span>
-                      <span className="font-bold text-[#3B2A1E]">Flat ₹{standardFee.toLocaleString("en-IN")}</span>
+                      <span>{isHi ? "परामर्श शुल्क:" : "Consultation Fee:"}</span>
+                      <span className="font-bold text-[#3B2A1E]">
+                        {isHi ? `निर्धारित ₹${standardFee.toLocaleString("en-IN")}` : `Flat ₹${standardFee.toLocaleString("en-IN")}`}
+                      </span>
                     </div>
                   )}
-                  <div className="border-t border-[#E8D8C3] pt-2 flex items-center justify-between">
+                  <div className="border-t border-[#E8D8C3] pt-2 flex items-center justify-between gap-3">
                     <div>
-                      <span className="text-sm font-bold text-[#3B2A1E] font-temple">Net Amount Payable:</span>
+                      <span className="text-sm font-bold text-[#3B2A1E] font-temple">
+                        {isHi ? "देय कुल राशि:" : "Net Amount Payable:"}
+                      </span>
                       <span className="block text-[10px] text-[#7D6B5D]">
                         {isAstro
-                          ? "Inclusive of statutory taxes • One fixed fee • No fixed time limit • No per-minute charges"
+                          ? isHi
+                            ? "सभी कर सहित • एक निर्धारित शुल्क • कोई निर्धारित समय सीमा नहीं • प्रति मिनट कोई शुल्क नहीं"
+                            : "Inclusive of statutory taxes • One fixed fee • No fixed time limit • No per-minute charges"
+                          : isHi
+                          ? "सभी कर सहित • एकमुश्त अग्रिम भुगतान (प्रति मिनट कोई शुल्क नहीं)"
                           : "Inclusive of statutory taxes • Single upfront payment (No per-minute billing)"}
                       </span>
                     </div>
-                    <span className="font-temple text-2xl font-black text-[#7B2D26]">
+                    <span className="font-temple text-2xl font-black text-[#7B2D26] shrink-0">
                       ₹{promoFee.toLocaleString("en-IN")}/-
                     </span>
                   </div>
@@ -913,16 +1039,24 @@ export default function ConsultPage() {
                   <CreditCard className="h-4 w-4 text-[#E8A33D]" />
                   <span>
                     {isProcessingPayment ? (
-                      "Initiating Booking..."
+                      isHi ? "बुकिंग प्रारंभ की जा रही है..." : "Initiating Booking..."
                     ) : hasDiscount && discountAmount > 0 ? (
                       <span className="flex items-center gap-1.5 flex-wrap justify-center">
                         <span className="line-through text-red-200/90 text-xs sm:text-sm font-bold decoration-red-300">
                           ₹{standardFee.toLocaleString("en-IN")}
                         </span>
-                        <span>Proceed to Pay ₹{promoFee.toLocaleString("en-IN")} &amp; Start Consultation</span>
+                        <span>
+                          {isHi
+                            ? `₹${promoFee.toLocaleString("en-IN")} का भुगतान करें और परामर्श शुरू करें`
+                            : `Proceed to Pay ₹${promoFee.toLocaleString("en-IN")} & Start Consultation`}
+                        </span>
                       </span>
                     ) : (
-                      <span>Proceed to Pay ₹{promoFee.toLocaleString("en-IN")} &amp; Start Consultation</span>
+                      <span>
+                        {isHi
+                          ? `₹${promoFee.toLocaleString("en-IN")} का भुगतान करें और परामर्श शुरू करें`
+                          : `Proceed to Pay ₹${promoFee.toLocaleString("en-IN")} & Start Consultation`}
+                      </span>
                     )}
                   </span>
                 </button>
