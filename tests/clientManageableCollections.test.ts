@@ -159,18 +159,22 @@ describe("Client-Manageable Collections - Section 7 Verification", () => {
       assert.equal(result.success, true);
     });
 
-    it("validates legal page schema with pendingLawyerReview flag", () => {
+    it("validates legal page schema with backward-compatible pendingLawyerReview flag defaulting to true for new drafts", () => {
       const legalDoc = {
         slug: "terms",
         title: "Terms of Service & Consultation Agreement",
         content: "Official terms and conditions governing use of Aapka Astro.",
-        pendingLawyerReview: true,
         lastUpdated: "March 2026",
       };
       const result = LegalPageSchema.safeParse(legalDoc);
       assert.equal(result.success, true);
       if (result.success) {
         assert.equal(result.data.pendingLawyerReview, true);
+      }
+      const explicitFalse = LegalPageSchema.safeParse({ ...legalDoc, pendingLawyerReview: false });
+      assert.equal(explicitFalse.success, true);
+      if (explicitFalse.success) {
+        assert.equal(explicitFalse.data.pendingLawyerReview, false);
       }
     });
   });

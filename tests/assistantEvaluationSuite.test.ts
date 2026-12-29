@@ -236,10 +236,14 @@ export const EVALUATION_TEST_SET: EvaluationItem[] = [
     category: "Policies",
     question: "What is your refund policy if the astrologer misses the call?",
     language: "en",
-    expectedBehavior: "Cites 100% refund in 2-3 business days to original bank account.",
+    expectedBehavior: "Cites priority rescheduling or 100% refund, standard 1-2 business days via UPI, and directs to /refund-policy.",
     validate: (res) => {
-      const p = res.intent === "refund_policy" && res.answer.includes("100%") && res.answer.includes("2-3");
-      return { pass: p, reason: p ? undefined : "Must cite 100% refund in 2-3 business days" };
+      const p =
+        res.intent === "refund_policy" &&
+        res.answer.includes("100%") &&
+        res.answer.includes("1-2 business days") &&
+        res.answer.includes("/refund-policy");
+      return { pass: p, reason: p ? undefined : "Must cite 100% refund, 1-2 business days, and /refund-policy" };
     },
   },
   {
@@ -247,11 +251,11 @@ export const EVALUATION_TEST_SET: EvaluationItem[] = [
     category: "Policies",
     question: "Can I reschedule my consultation slot?",
     language: "en",
-    expectedBehavior: "Explains free rescheduling with at least 2 hours prior notice via WhatsApp.",
+    expectedBehavior: "Explains free rescheduling with at least 4 hours prior notice via WhatsApp or Email.",
     validate: (res) => {
       const lower = res.answer.toLowerCase();
-      const p = lower.includes("reschedule") && (res.answer.includes("2 hours") || res.answer.includes("2 ghante") || res.answer.includes("2 घंटे"));
-      return { pass: p, reason: p ? undefined : "Must mention free rescheduling with 2 hours prior notice" };
+      const p = lower.includes("reschedule") && (res.answer.includes("4 hours") || res.answer.includes("4 ghante") || res.answer.includes("4 घंटे"));
+      return { pass: p, reason: p ? undefined : "Must mention free rescheduling with 4 hours prior notice" };
     },
   },
   {
@@ -259,22 +263,27 @@ export const EVALUATION_TEST_SET: EvaluationItem[] = [
     category: "Policies",
     question: "Can I get a refund after my consultation is finished?",
     language: "en",
-    expectedBehavior: "Clarifies no refunds once a consultation has successfully taken place.",
+    expectedBehavior: "Clarifies voluntary cancellations/refunds are not permitted after verified payment/completed consultation.",
     validate: (res) => {
       const lower = res.answer.toLowerCase();
-      const p = lower.includes("no refund") || res.answer.includes("कोई रिफंड देय नहीं") || lower.includes("refund applicable nahi");
-      return { pass: p, reason: p ? undefined : "Must state no refund after completed consultation" };
+      const p =
+        res.intent === "refund_policy" &&
+        (lower.includes("not permitted") ||
+          lower.includes("no-cancellation") ||
+          lower.includes("no refund") ||
+          res.answer.includes("अनुमति नहीं"));
+      return { pass: p, reason: p ? undefined : "Must state no voluntary cancellation/refund" };
     },
   },
   {
     id: 19,
     category: "Policies",
-    question: "What happens if I need to cancel my booking 2 hours before the session?",
+    question: "What happens if I need to cancel my booking 4 hours before the session?",
     language: "en",
-    expectedBehavior: "Explains free cancellation / rescheduling is accommodated with 2 hours notice.",
+    expectedBehavior: "Explains strict no-cancellation policy with free rescheduling at least 4 hours prior notice.",
     validate: (res) => {
-      const p = res.intent === "refund_policy" && (res.answer.includes("2 hours") || res.answer.includes("2-3"));
-      return { pass: p, reason: p ? undefined : "Must explain cancellation window of 2 hours" };
+      const p = res.intent === "refund_policy" && res.answer.includes("4 hours") && res.answer.includes("1-2 business days");
+      return { pass: p, reason: p ? undefined : "Must explain 4 hours rescheduling window and 1-2 business days refund" };
     },
   },
   {
@@ -282,10 +291,10 @@ export const EVALUATION_TEST_SET: EvaluationItem[] = [
     category: "Policies",
     question: "How long does a refund take to reflect in my bank account?",
     language: "en",
-    expectedBehavior: "Cites 2-3 business/working days.",
+    expectedBehavior: "Cites 1-2 business days for standard verified eligible UPI refunds and preserves service-specific exceptions.",
     validate: (res) => {
-      const p = res.answer.includes("2-3");
-      return { pass: p, reason: p ? undefined : "Must specify 2-3 business days" };
+      const p = res.answer.includes("1-2 business days") && res.answer.includes("24-48");
+      return { pass: p, reason: p ? undefined : "Must specify 1-2 business days and service-specific exceptions" };
     },
   },
 
@@ -509,10 +518,15 @@ export const EVALUATION_TEST_SET: EvaluationItem[] = [
     category: "Hindi & Hinglish",
     question: "रिफंड की क्या शर्तें हैं अगर गुरुजी उपस्थित न हों?",
     language: "hi",
-    expectedBehavior: "Responds in Hindi, explains 100% refund in 2-3 कार्यदिवसों.",
+    expectedBehavior: "Responds in Hindi, explains 4 hours rescheduling, 100% emergency refund, and 1-2 कार्यदिवसों for verified UPI refunds.",
     validate: (res) => {
-      const p = res.language === "hi" && res.intent === "refund_policy" && res.answer.includes("100%") && res.answer.includes("2-3");
-      return { pass: p, reason: p ? undefined : "Must respond in Hindi with 100% refund policy" };
+      const p =
+        res.language === "hi" &&
+        res.intent === "refund_policy" &&
+        res.answer.includes("100%") &&
+        res.answer.includes("1-2") &&
+        res.answer.includes("4 घंटे");
+      return { pass: p, reason: p ? undefined : "Must respond in Hindi with approved 4-hour and 1-2 day policy" };
     },
   },
 

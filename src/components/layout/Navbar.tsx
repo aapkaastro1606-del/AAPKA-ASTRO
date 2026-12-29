@@ -523,8 +523,8 @@ const MainSiteNavbar: React.FC = () => {
             <span className="font-bold text-[#E8A33D] shrink-0">
               {isEligibleForDiscount
                 ? (isHi
-                  ? "विशेष छूट • वास्तविक ₹2,100 ➔ अब मात्र ₹1,051/- (50% छूट)"
-                  : "Special Offer • Regular ₹2,100 ➔ Now Flat ₹1,051/- (50% Off)")
+                  ? "विशेष छूट • वास्तविक ₹2,100 • प्रथम परामर्श ₹1,051 (₹1,049 बचत)"
+                  : "First Consultation ₹1,051 (Reg. ₹2,100 • Save ₹1,049)")
                 : (isHi
                   ? "वैदिक ज्योतिष परामर्श • आचार्य नीरज कुमार के साथ 1-on-1 अपॉइंटमेंट (फ्लैट ₹2,100)"
                   : "Vedic Astrology Consultation • Direct 1-on-1 Guidance with Acharya Niraj Kumar (Flat ₹2,100)")}

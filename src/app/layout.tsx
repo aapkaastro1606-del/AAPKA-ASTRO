@@ -56,7 +56,6 @@ export const metadata: Metadata = {
     PLACEHOLDER_ASTROLOGER.displayName,
     "Acharya Niraj Kumar Astrologer",
     "Devta Vastu",
-    "Astrotalk alternative",
   ],
   openGraph: {
     title: `Aapka Astro | ${PLACEHOLDER_ASTROLOGER.displayName} — Vedic Astrology & Vastu`,

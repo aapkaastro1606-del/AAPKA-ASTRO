@@ -8,6 +8,10 @@ import {
   DailyPanchang,
   CustomPanchangLocation,
 } from "@/lib/store/panchangStore";
+import {
+  getCurrentCivilDateInZone,
+  getTomorrowCivilDateInZone,
+} from "@/lib/astrology/realtimePanchang";
 import { LocationService, LocationResult } from "@/lib/services/locationService";
 import { PANCHANG_UI_COPY } from "@/lib/i18n/vedicGlossary";
 import { useLanguage } from "@/context/LanguageContext";
@@ -64,22 +68,16 @@ export function PanchangView({
 
   const defaultDateIso = useMemo(() => {
     if (initialDateStr) return initialDateStr;
-    const base = new Date();
-    if (isTomorrowRoute) {
-      base.setDate(base.getDate() + 1);
-    }
-    return new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Kolkata",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(base);
+    return isTomorrowRoute
+      ? getTomorrowCivilDateInZone("Asia/Kolkata")
+      : getCurrentCivilDateInZone("Asia/Kolkata");
   }, [initialDateStr, isTomorrowRoute]);
 
   const [selectedCityOrCustom, setSelectedCityOrCustom] = useState<
     string | CustomPanchangLocation
   >(initialCityId);
   const [selectedDate, setSelectedDate] = useState<string>(defaultDateIso);
+  const manualDateOverrideRef = useRef<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [searchResults, setSearchResults] = useState<LocationResult[]>([]);
   const [isSearching, setIsSearching] = useState<boolean>(false);
@@ -102,11 +100,39 @@ export function PanchangView({
     }
   }, []);
 
-  // Update "now" marker every 60s
+  // Update "now" marker every 60s and auto-advance date on midnight/tab-return unless user manually picked a date
   useEffect(() => {
-    const id = setInterval(() => setNowMs(Date.now()), 60000);
-    return () => clearInterval(id);
-  }, []);
+    const resolveTz = () => {
+      if (typeof selectedCityOrCustom === "string") {
+        return CITIES_LIST.find((c) => c.id === selectedCityOrCustom)?.timeZone || "Asia/Kolkata";
+      }
+      return selectedCityOrCustom.timeZone || "Asia/Kolkata";
+    };
+
+    const syncLiveDate = () => {
+      setNowMs(Date.now());
+      if (manualDateOverrideRef.current) return;
+      const tz = resolveTz();
+      const target = isTomorrowRoute
+        ? getTomorrowCivilDateInZone(tz)
+        : getCurrentCivilDateInZone(tz);
+      setSelectedDate((prev) => (prev === target ? prev : target));
+    };
+
+    syncLiveDate();
+    const id = setInterval(syncLiveDate, 60000);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") syncLiveDate();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("focus", syncLiveDate);
+
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("focus", syncLiveDate);
+    };
+  }, [selectedCityOrCustom, isTomorrowRoute]);
 
   // Worldwide city search via LocationService
   useEffect(() => {
@@ -178,27 +204,36 @@ export function PanchangView({
   };
 
   const shiftDate = (days: number) => {
+    manualDateOverrideRef.current = true;
     const [y, m, d] = selectedDate.split("-").map(Number);
     const nextUtc = new Date(Date.UTC(y, m - 1, d + days, 12, 0, 0));
     setSelectedDate(nextUtc.toISOString().split("T")[0]);
   };
 
-  // Resilient computation with lastGoodPanchang fallback so page never breaks or renders blank
-  const lastGoodPanchangRef = useRef<DailyPanchang>(
-    initialPanchang || getPanchangForCity("delhi", defaultDateIso)
+  // Resilient pure computation (avoids ref reads/writes and setState inside useMemo)
+  const [fallbackPanchang, setFallbackPanchang] = useState<DailyPanchang>(
+    () => initialPanchang || getPanchangForCity("delhi", defaultDateIso)
   );
 
-  const panchang: DailyPanchang = useMemo(() => {
+  const computedResult = useMemo<{ data: DailyPanchang | null; error: boolean }>(() => {
     try {
       const computed = getPanchangForCity(selectedCityOrCustom, selectedDate);
-      lastGoodPanchangRef.current = computed;
-      setHadCalculationError(false);
-      return computed;
+      return { data: computed, error: false };
     } catch {
-      setHadCalculationError(true);
-      return lastGoodPanchangRef.current;
+      return { data: null, error: true };
     }
   }, [selectedCityOrCustom, selectedDate]);
+
+  useEffect(() => {
+    if (computedResult.error) {
+      setHadCalculationError(true);
+    } else if (computedResult.data) {
+      setHadCalculationError(false);
+      setFallbackPanchang(computedResult.data);
+    }
+  }, [computedResult]);
+
+  const panchang: DailyPanchang = computedResult.data ?? fallbackPanchang;
 
   const t = (key: keyof typeof PANCHANG_UI_COPY) =>
     isHi ? PANCHANG_UI_COPY[key].hi : PANCHANG_UI_COPY[key].en;

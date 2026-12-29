@@ -174,7 +174,7 @@ export class ConsultationBookingService {
       const discountAmount = 10000;
       return {
         productId: "vaastu",
-        productName: "Vaastu Consultation",
+        productName: "Comprehensive Vastu Consultation",
         standardFee,
         discountAmount,
         amountToPay,

@@ -201,8 +201,8 @@ const SERVICE_MAP: Record<string, ServiceDetailData> = {
         desc: "Choose between WhatsApp Voice Call, Google Meet Video Call, or Consultation Desk Chat — all at one unified flat fee.",
       },
       {
-        title: "2. Promotional Flat Fee (50% Off)",
-        desc: "Your first consultation automatically qualifies for the promotional flat fee of ₹1,051/- (Regular ₹2,100). No hidden per-minute ticking clock.",
+        title: "2. Promotional Flat Fee & No Fixed Time Limit",
+        desc: "Your first personal consultation is ₹1,051/- (Regular ₹2,100 — save ₹1,049, approx. 50%). Each individual booked consultation has no preset time limit and no per-minute charges.",
       },
       {
         title: "3. Direct WhatsApp & Google Meet Handoff",
@@ -227,7 +227,7 @@ const SERVICE_MAP: Record<string, ServiceDetailData> = {
     faqs: [
       {
         q: "How does consultation booking work?",
-        a: "Consultations are booked on a transparent flat-fee basis (₹1,051 first consultation promo / ₹2,100 standard for Astro, ₹15,000 for Vaastu). You complete booking and payment online, receive instant confirmation with direct WhatsApp contact details (+91 93112 15564), and Acharya Niraj Kumar coordinates the session with you via WhatsApp call or Google Meet — no complex in-app software required.",
+        a: "Personal Astro consultations are booked on a flat-fee basis with no fixed time limit (₹1,051 first consultation / ₹2,100 standard — save ₹1,049, approx. 50%). Four separate Vastu services are available: Residential (₹2,499), Corporate & Retail (₹4,999), Industrial & Factory (₹9,999), and Comprehensive Vastu Consultation (₹15,000; regular ₹25,000). After confirmation, Acharya Niraj Kumar coordinates the session via WhatsApp call or Google Meet.",
       },
       {
         q: "What if Acharya Ji is offline or in a session when I visit?",
@@ -379,7 +379,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
               Ready for Authentic Vedic Guidance?
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-[#FBF3E7]/80 max-w-xl mx-auto">
-              Direct consultation with {PLACEHOLDER_ASTROLOGER.displayName}. Upfront flat-fee booking with 50% off on your first consultation (Flat ₹1,051/-).
+              Direct personal consultation with {PLACEHOLDER_ASTROLOGER.displayName}. Flat fee with no fixed time limit — Regular ₹2,100 • First Consultation ₹1,051 (save ₹1,049, approx. 50%).
             </p>
             <div className="mt-6 flex justify-center gap-4">
               <Link

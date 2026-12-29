@@ -6,12 +6,8 @@ import {
   ArrowLeft,
   AlertCircle,
   ShieldCheck,
-  CheckCircle2,
-  Lock,
   RotateCcw,
-  Clock,
   Building2,
-  ExternalLink,
 } from "lucide-react";
 import { CookiePreferenceResetButton } from "@/components/analytics/CookiePreferenceResetButton";
 
@@ -45,26 +41,22 @@ export default function CookiePolicyPage() {
               <Cookie className="h-3.5 w-3.5" />
               Cookie Notice &amp; Telemetry
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider">
-              <AlertCircle className="h-3.5 w-3.5 text-amber-700" />
-              Pending Lawyer Review
-            </div>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold font-temple text-[#7B2D26]">
             Cookie Notice &amp; Analytics Disclosure
           </h1>
           <p className="text-xs text-[#6E5545] mt-2">
-            Effective Date: March 2026 &bull; Status: Draft Version Pending Formal Legal Counsel Review &bull; Digital Personal Data Protection Act (DPDPA), 2023 Compliant
+            Effective Date: March 2026 &bull; Digital Personal Data Protection Act (DPDPA), 2023 Compliant
           </p>
         </header>
 
-        {/* Legal Advisory Notice */}
+        {/* Disclosure Summary */}
         <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start gap-3">
           <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <strong className="block font-bold">Pending Lawyer Review Notice:</strong>
+            <strong className="block font-bold">Cookie &amp; Telemetry Disclosure:</strong>
             <p className="text-[#6E5545]">
-              This disclosure documents the technical cookies, cookieless metrics, and optional analytical cookies deployed on Aapka Astro (www.aapkaastro.com). This document is marked as <strong>Pending Lawyer Review</strong> while undergoing final regulatory sign-off in accordance with the Digital Personal Data Protection Act (DPDPA), 2023, and applicable Indian IT laws.
+              This disclosure documents the technical cookies, cookieless metrics, and optional analytical cookies deployed on Aapka Astro (www.aapkaastro.com) in accordance with the Digital Personal Data Protection Act (DPDPA), 2023, and applicable Indian IT laws.
             </p>
           </div>
         </div>

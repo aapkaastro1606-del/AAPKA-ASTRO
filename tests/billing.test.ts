@@ -144,7 +144,7 @@ describe("ConsultationBookingService (Flat-Fee Pay-Per-Booking Model)", () => {
     // Vaastu is not gated behind first-time client check
     const feeInfoFirst = ConsultationBookingService.calculateFee("vaastu", true);
     assert.equal(feeInfoFirst.productId, "vaastu");
-    assert.equal(feeInfoFirst.productName, "Vaastu Consultation");
+    assert.equal(feeInfoFirst.productName, "Comprehensive Vastu Consultation");
     assert.equal(feeInfoFirst.standardFee, 25000);
     assert.equal(feeInfoFirst.amountToPay, 15000);
     assert.equal(feeInfoFirst.discountAmount, 10000);
@@ -168,7 +168,7 @@ describe("ConsultationBookingService (Flat-Fee Pay-Per-Booking Model)", () => {
     });
 
     assert.equal(booking.productId, "vaastu");
-    assert.equal(booking.productName, "Vaastu Consultation");
+    assert.equal(booking.productName, "Comprehensive Vastu Consultation");
     assert.equal(booking.standardFee, 25000);
     assert.equal(booking.amountPaid, 15000);
     assert.equal(booking.propertyType, "Residential Apartment");

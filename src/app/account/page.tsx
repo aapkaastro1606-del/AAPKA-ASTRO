@@ -176,7 +176,7 @@ export default function ClientAccountDashboard() {
                       <span className="font-mono text-lg font-black text-[#7B2D26]">Now ₹1,051/-</span>
                     </div>
                     <span className="text-[9px] text-[#6B8E5A] font-bold block">
-                      50% Off First Booking
+                      Save ₹1,049 (approx. 50%)
                     </span>
                   </>
                 ) : (
@@ -198,11 +198,11 @@ export default function ClientAccountDashboard() {
               </Link>
             </div>
 
-            {/* Vaastu Consultation */}
+            {/* Comprehensive Vastu Consultation */}
             <div className="flex items-center gap-3 bg-[#FBF3E7] p-3.5 rounded-2xl border border-[#E8D8C3] w-full sm:w-auto justify-between sm:justify-start">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E5545] block">
-                  Vaastu Consultation
+                  Comprehensive Vastu
                 </span>
                 <div className="flex items-baseline gap-1.5">
                   <span className="text-xs font-black text-red-700 line-through decoration-red-600">Reg. ₹25,000</span>
@@ -330,7 +330,7 @@ export default function ClientAccountDashboard() {
                     </span>
                   </div>
                   <h2 className="text-lg sm:text-xl font-bold font-temple text-[#7B2D26] mt-1">
-                    {activeBooking.productName || (activeBooking.productType === "vaastu" || activeBooking.productId === "vaastu" ? "Vaastu Consultation" : activeBooking.productType === "kundli_pdf" ? "Janam Kundli PDF Dossier" : "Astro Consultation")}
+                    {activeBooking.productName || (activeBooking.productType === "vaastu" || activeBooking.productId === "vaastu" ? "Comprehensive Vastu Consultation" : activeBooking.productType === "kundli_pdf" ? "Janam Kundli PDF Dossier" : "Astro Consultation")}
                   </h2>
                   <p className="text-xs text-[#6E5545] mt-0.5 font-body">
                     Format: <strong>{activeBooking.format || "WhatsApp call"}</strong> &bull; Locked Amount: <strong>Flat ₹{(activeBooking.lockedAmount || activeBooking.amount || activeBooking.amountPaid || 1051).toLocaleString("en-IN")}</strong>

@@ -1,13 +1,15 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
-import { ShieldCheck, ArrowLeft, RefreshCw, AlertCircle, PhoneCall, Mail } from "lucide-react";
-import { MandalaDivider } from "@/components/ui/MandalaDivider";
-import { PLACEHOLDER_CONTACT_INFO, PLACEHOLDER_ASTROLOGER } from "@/config/placeholderContent";
+import { ArrowLeft, RefreshCw, AlertCircle, PhoneCall, Mail } from "lucide-react";
+import { PLACEHOLDER_CONTACT_INFO } from "@/config/placeholderContent";
 
 export const metadata: Metadata = {
   title: "Refund & Cancellation Policy | Aapka Astro",
   description: "Official Refund and Cancellation Policy for astrological consultations, Vastu audits, and gemstone consecrations at Aapka Astro.",
+  alternates: {
+    canonical: "https://www.aapkaastro.com/refund-policy",
+  },
 };
 
 export default function RefundPolicyPage() {
@@ -38,18 +40,13 @@ export default function RefundPolicyPage() {
           </p>
         </header>
 
-        {/* Pending Lawyer Review Notice */}
-        <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
-            <div>
-              <strong className="block font-bold">Refund, Cancellation &amp; Billing Policy:</strong>
-              The following terms govern billing, manual UPI verification, cancellations, and refunds across consultations, Janam Kundli reports, and customized Vastu audits conducted by Acharya Niraj Kumar.
-            </div>
+        {/* Policy Summary Notice */}
+        <div className="p-4 rounded-xl bg-[#FBF3E7] border border-[#E8A33D]/60 text-xs text-[#7B2D26] flex items-start gap-3">
+          <AlertCircle className="h-5 w-5 text-[#C1662F] shrink-0 mt-0.5" />
+          <div>
+            <strong className="block font-bold">Refund, Cancellation &amp; Billing Policy:</strong>
+            The following terms govern billing, manual UPI verification, cancellations, and refunds across consultations, Janam Kundli reports, and customized Vastu audits conducted by Acharya Niraj Kumar.
           </div>
-          <span className="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#7B2D26]/10 text-[#7B2D26] border border-[#7B2D26]/20">
-            Pending Lawyer Review
-          </span>
         </div>
 
         {/* Main Content Sections */}
@@ -73,9 +70,6 @@ export default function RefundPolicyPage() {
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
                 2. Manual UPI Payment Verification &amp; Failed Claims
               </h2>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FBF3E7] text-[#C1662F] border border-[#E8A33D]/40">
-                Pending Lawyer Review
-              </span>
             </div>
             <ul className="list-disc pl-5 space-y-2">
               <li>
@@ -99,12 +93,9 @@ export default function RefundPolicyPage() {
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
                 3. First-Time Astro Pricing Eligibility Adjustments
               </h2>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FBF3E7] text-[#C1662F] border border-[#E8A33D]/40">
-                Pending Lawyer Review
-              </span>
             </div>
             <p>
-              The promotional introductory price of <strong>Flat ₹1,051/-</strong> (50% discount on regular ₹2,100) is strictly reserved for a seeker&apos;s very first Astro Consultation. Our system automatically checks eligibility across all historical sessions.
+              The promotional introductory price of <strong>Flat ₹1,051/-</strong> (save ₹1,049, approximately 50% off regular ₹2,100) is strictly reserved for a seeker&apos;s very first Astro Consultation. Our system automatically checks eligibility across all historical sessions.
             </p>
             <ul className="list-disc pl-5 space-y-2">
               <li>
@@ -168,7 +159,7 @@ export default function RefundPolicyPage() {
                 <strong>Paid Kundli PDF Reports (₹501):</strong> If a PDF generation failure occurs after successful payment, our automated system re-triggers the PDF build immediately. In the event of an unresolvable technical generation error, a 100% refund is issued to your original payment mode within 24 hours.
               </li>
               <li>
-                <strong>Vaastu Consultations (₹15,000):</strong> For comprehensive Devta Vaastu audits, once the bespoke floor plan analysis has commenced, cancellations are not permitted. If you need to submit updated architectural blueprints or compass degrees, you may do so within 12 hours of booking.
+                <strong>Vastu Consultation Services (₹2,499 / ₹4,999 / ₹9,999 &amp; Comprehensive ₹15,000):</strong> Vastu consultation fees vary by selected service — Residential Vastu Shastra (₹2,499), Corporate &amp; Retail Vastu (₹4,999), Industrial &amp; Factory Vastu (₹9,999), and Comprehensive Vastu Consultation (₹15,000; regular ₹25,000). Once a confirmed floor plan analysis has commenced, cancellations are not permitted. If you need to submit updated architectural blueprints or compass degrees, you may do so within 12 hours of booking.
               </li>
             </ul>
           </section>

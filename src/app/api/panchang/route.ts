@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
       date,
       realtimePanchang.location.lat,
       realtimePanchang.location.lon,
-      realtimePanchang.location.timeZone
+      realtimePanchang.location.id
     );
 
     return NextResponse.json(

@@ -32,7 +32,7 @@ export async function calculateUserConsultationRate(
 ): Promise<ConsultationRateCalculation> {
   const settings = await PlatformSettingsService.getPricing();
 
-  // Product 2: Vaastu Consultation (Standing price for everyone)
+  // Product 2: Comprehensive Vastu Consultation (Standing price for everyone, separate from /vastu enquiry tiers)
   if (productId === "vaastu") {
     const baseFee = settings.vaastuStandardFee ?? 25000;
     const effectiveFee = settings.vaastuPromoFee ?? 15000;
@@ -42,7 +42,7 @@ export async function calculateUserConsultationRate(
     return {
       userId,
       productId: "vaastu",
-      productName: "Vaastu Shastra Consultation",
+      productName: "Comprehensive Vastu Consultation",
       consultationType: type,
       baseFee,
       effectiveFee,
@@ -52,7 +52,7 @@ export async function calculateUserConsultationRate(
       firstTimeOnlyGated: false,
       discountPercentage,
       discountAmount,
-      discountReason: `Vaastu Consultation Standing Offer: Flat ₹${effectiveFee.toLocaleString("en-IN")}/- (Regular ₹${baseFee.toLocaleString("en-IN")})`,
+      discountReason: `Comprehensive Vastu Offer: Flat ₹${effectiveFee.toLocaleString("en-IN")}/- (Regular ₹${baseFee.toLocaleString("en-IN")})`,
     };
   }
 

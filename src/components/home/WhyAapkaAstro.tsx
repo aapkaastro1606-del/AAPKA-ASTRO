@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Check, X, Award, ShieldCheck } from "lucide-react";
+import { Check, X, Award } from "lucide-react";
 import { MandalaDivider } from "@/components/ui/MandalaDivider";
 
 import { PLACEHOLDER_ASTROLOGER } from "@/config/placeholderContent";
@@ -12,31 +12,31 @@ export const WhyAapkaAstro: React.FC = () => {
     {
       feature: "Who Conducts Your Consultation?",
       aapkaAstro: `Exclusively ${PLACEHOLDER_ASTROLOGER.displayName} (Over ${PLACEHOLDER_ASTROLOGER.experienceYears} Years Exp, Traditional Vedic Scholar)`,
-      astrotalk: "Random gig worker selected from unverified marketplace listings",
+      marketplace: "Random gig worker selected from unverified marketplace listings",
       aapkaPositive: true,
     },
     {
       feature: "Consultation Style & Depth",
       aapkaAstro: "Direct classical Vedic analysis with your Lagna chart on screen and tailored remedies",
-      astrotalk: "Frequent generic copy-pasted scripts designed to keep billing clock running",
+      marketplace: "Frequent generic copy-pasted scripts designed to keep billing clock running",
       aapkaPositive: true,
     },
     {
       feature: "Availability & Honesty",
       aapkaAstro: "100% transparent real-time status: Online, In Consultation, or Sacred Sadhana window",
-      astrotalk: "Illusion of instant 24/7 availability by rotating unknown interns",
+      marketplace: "Illusion of instant 24/7 availability by rotating unknown interns",
       aapkaPositive: true,
     },
     {
       feature: "Privacy & Data Sanctity",
       aapkaAstro: "Sacred confidentiality. Your birth details and personal questions are never resold",
-      astrotalk: "Shared across multiple operator terminals and customer service desks",
+      marketplace: "Shared across multiple operator terminals and customer service desks",
       aapkaPositive: true,
     },
     {
       feature: "Remedy Philosophy",
       aapkaAstro: "Simple Vedic mantras, charity (Daan), and certified natural gemstones",
-      astrotalk: "High-pressure upsells for expensive commercial poojas worth thousands",
+      marketplace: "High-pressure upsells for expensive commercial poojas worth thousands",
       aapkaPositive: true,
     },
   ];
@@ -100,7 +100,7 @@ export const WhyAapkaAstro: React.FC = () => {
                   </div>
                   <div className="flex items-start gap-2 text-xs text-[#6E5545]">
                     <X className="h-4 w-4 text-[#C1662F] shrink-0 mt-0.5" />
-                    <span>{item.astrotalk}</span>
+                    <span>{item.marketplace}</span>
                   </div>
                 </div>
               </div>

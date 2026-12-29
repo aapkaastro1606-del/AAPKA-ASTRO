@@ -184,7 +184,7 @@ describe("Traffic Analytics & Privacy Compliance Test Suite", () => {
       assert.strictEqual(fs.existsSync(cookiePath), true, "Cookie policy page must exist");
       const content = fs.readFileSync(cookiePath, "utf8");
 
-      assert.ok(content.includes("Pending Lawyer Review"), "Cookie policy has pending lawyer review notice");
+      assert.ok(!content.includes("Pending Lawyer Review"), "Approved cookie policy no longer shows pending lawyer review");
       assert.ok(content.includes("CookiePreferenceResetButton"), "Provides interactive consent reset button");
       assert.ok(content.includes("Google LLC"), "Documents Google LLC as processor");
       assert.ok(content.includes("Vercel Inc."), "Documents Vercel Inc. as processor");

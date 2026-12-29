@@ -1039,6 +1039,73 @@ export function computeAuspiciousYogas(
 }
 
 /**
+ * Resolves today's civil YYYY-MM-DD in the given IANA timezone (never relies on server/browser local TZ).
+ */
+export function getCurrentCivilDateInZone(
+  timeZone: string = "Asia/Kolkata",
+  referenceDate: Date = new Date()
+): string {
+  const validDate =
+    referenceDate instanceof Date && !isNaN(referenceDate.getTime())
+      ? referenceDate
+      : new Date();
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(validDate);
+    const y = parts.find((p) => p.type === "year")?.value;
+    const m = parts.find((p) => p.type === "month")?.value;
+    const d = parts.find((p) => p.type === "day")?.value;
+    if (y && m && d) return `${y}-${m}-${d}`;
+  } catch {
+    // Fallback below if invalid IANA timezone is passed
+  }
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(validDate);
+}
+
+/**
+ * Resolves tomorrow's civil YYYY-MM-DD in the given IANA timezone cleanly across month/year/leap transitions.
+ */
+export function getTomorrowCivilDateInZone(
+  timeZone: string = "Asia/Kolkata",
+  referenceDate: Date = new Date()
+): string {
+  const todayIso = getCurrentCivilDateInZone(timeZone, referenceDate);
+  const [y, m, d] = todayIso.split("-").map(Number);
+  const nextUtc = new Date(Date.UTC(y, m - 1, d + 1, 12, 0, 0));
+  return nextUtc.toISOString().slice(0, 10);
+}
+
+/**
+ * Guards any displayed Panchang time or range string against invalid values
+ * (undefined, null, NaN, Invalid Date, [object Object], or incomplete "02:58 – –").
+ */
+export function sanitizePanchangTimeRange(
+  value: unknown,
+  fallback: string = "Unavailable"
+): string {
+  if (typeof value !== "string") return fallback;
+  const trimmed = value.replace(/\s+/g, " ").trim();
+  if (!trimmed) return fallback;
+  if (/undefined|null|NaN|Invalid Date|\[object Object\]/i.test(trimmed)) {
+    return fallback;
+  }
+  // Reject malformed half-ranges like "02:58 – –" or trailing/leading separator
+  if (/^[\-–—]|[\-–—]$|[\-–—]\s*[\-–—]/.test(trimmed)) {
+    return fallback;
+  }
+  return trimmed;
+}
+
+/**
  * Computes live, real-time Drik Ganita Panchang for any location and civil date.
  */
 export function computeRealtimePanchang(
@@ -1157,9 +1224,8 @@ export function computeRealtimePanchang(
     ? formatTimeInZone(moonsetAstro.date, civilDateStr, timeZone)
     : { en: "No Moonset today", hi: "आज चन्द्रास्त नहीं", isNextDay: false };
 
-  // Sidereal longitudes at Sunrise(Day 0), PrevSunrise, and NextSunrise
+  // Sidereal longitudes at Sunrise(Day 0) and NextSunrise
   const posAtSunrise = getSunMoonSiderealAt(sunrise);
-  const posAtPrevSunrise = getSunMoonSiderealAt(prevSunrise);
   const posAtNextSunrise = getSunMoonSiderealAt(nextSunrise);
 
   // 1. TITHI (with exact end time, next Tithi, and Kshaya / Vriddhi detection)

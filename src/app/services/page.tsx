@@ -49,10 +49,10 @@ export default function ServicesPage() {
       description:
         "Sacred spatial energy balancing for residential homes, corporate workspaces, and industrial units using 100% zero-demolition Vedic remedies.",
       features: [
-        "16-zone directional energy mapping (Devata & Asura zones)",
-        "Entrance Pada diagnosis & Main Door rectification",
-        "Zero-demolition metallic helix, pyramid & copper wire energy locks",
-        "Color therapy, mirror placement, & water element alignment",
+        "Residential Vastu Shastra — ₹2,499 (/vastu)",
+        "Corporate & Retail Vastu — ₹4,999 (/vastu)",
+        "Industrial & Factory Vastu — ₹9,999 (/vastu)",
+        "Comprehensive Vastu Consultation — ₹15,000 (Regular ₹25,000)",
       ],
       idealFor: "Persistent financial blockage, domestic disharmony, chronic health struggles",
       actionHref: "/services/vastu",
@@ -82,8 +82,8 @@ export default function ServicesPage() {
         `Direct 1-on-1 personal consultation via WhatsApp Call or Google Meet with ${PLACEHOLDER_ASTROLOGER.displayName}.`,
       features: [
         "Direct 1-on-1 session via WhatsApp Call or Google Meet",
-        "Upfront flat-fee booking with zero hidden charges or surprise per-minute meters",
-        "Automatic 50% discount on your very first consultation (Flat ₹1,051/-)",
+        "Detailed consultation with no fixed time limit or per-minute charges",
+        "First consultation ₹1,051 (Regular ₹2,100 — save ₹1,049, approx. 50%)",
         "Direct prescription notes and written remedy summary in your account",
       ],
       idealFor: "Immediate clarity, urgent life decisions, specific questions",

@@ -7,6 +7,9 @@ import { PLACEHOLDER_CONTACT_INFO, PLACEHOLDER_ASTROLOGER } from "@/config/place
 export const metadata: Metadata = {
   title: "Astrology & Vastu Disclaimer | Spiritual Guidance Advisory - Aapka Astro",
   description: "Official Astrological, Spiritual, and Vastu Disclaimer for Aapka Astro. Clarifying the nature of Vedic Jyotish predictions and remedies.",
+  alternates: {
+    canonical: "https://www.aapkaastro.com/disclaimer",
+  },
 };
 
 export default function DisclaimerPage() {
@@ -89,9 +92,6 @@ export default function DisclaimerPage() {
               <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
                 2B. Television Broadcast Guidance Disclaimer (&quot;Kaal Ki Chaal&quot; on Live Times)
               </h2>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-                Pending Lawyer Review
-              </span>
             </div>
             <p className="text-xs sm:text-sm text-[#6E5545] leading-relaxed">
               Guidance given on air on television programmes (including Acharya Niraj Kumar&apos;s guest appearance on Live Times&apos; &quot;Kaal Ki Chaal&quot;) is general in nature and is not a substitute for professional medical, legal, or financial advice.

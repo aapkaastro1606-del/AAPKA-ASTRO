@@ -357,7 +357,7 @@ export default function PricingManagerClient({ canManage }: PricingManagerClient
             </div>
           </div>
 
-          {/* PRODUCT 2: Vaastu Consultation */}
+          {/* PRODUCT 2: Comprehensive Vastu Consultation */}
           <div className="rounded-3xl border border-[#E8D8C3] bg-[#FFFDF9] p-7 sm:p-8 shadow-sm space-y-6">
             <div className="flex items-center justify-between border-b border-[#E8D8C3] pb-4">
               <div className="flex items-center gap-3">
@@ -366,10 +366,10 @@ export default function PricingManagerClient({ canManage }: PricingManagerClient
                 </div>
                 <div>
                   <h3 className="font-temple text-lg font-bold text-[#7B2D26]">
-                    Product 2: Vaastu Consultation (Pay-Per-Booking)
+                    Product 2: Comprehensive Vastu Consultation (Pay-Per-Booking)
                   </h3>
                   <p className="text-xs text-[#6E5545]">
-                    Comprehensive Devta Vaastu analysis of residential, commercial, or industrial properties sans demolition.
+                    Separate comprehensive Devta Vaastu consultation (distinct from Residential ₹2,499, Corporate &amp; Retail ₹4,999, and Industrial &amp; Factory ₹9,999 enquiry services on /vastu).
                   </p>
                 </div>
               </div>
@@ -403,7 +403,7 @@ export default function PricingManagerClient({ canManage }: PricingManagerClient
                   />
                 </div>
                 <span className="mt-2 block text-[10px] text-[#6E5545]">
-                  Current standing price for all seekers: Flat ₹15,000/- (Savings: ₹{vaastuSavings.toLocaleString("en-IN")})
+                  Comprehensive Vastu offer price: Flat ₹15,000/- (Savings: ₹{vaastuSavings.toLocaleString("en-IN")})
                 </span>
               </div>
 

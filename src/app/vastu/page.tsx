@@ -10,7 +10,8 @@ import {
   Building,
   Factory,
 } from "lucide-react";
-import { PLACEHOLDER_ASTROLOGER } from "@/config/placeholderContent";
+import { PLACEHOLDER_ASTROLOGER, VASTU_SERVICES } from "@/config/placeholderContent";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 const VastuPage: React.FC = () => {
   const [propertyType, setPropertyType] = useState<"residential" | "commercial" | "industrial">("residential");
@@ -21,50 +22,38 @@ const VastuPage: React.FC = () => {
   const [specificConcern, setSpecificConcern] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const vastuServices = [
-    {
-      type: "residential",
-      title: "Residential Vastu Shastra",
-      hindi: "आवासीय वास्तु परामर्श",
-      icon: Home,
-      price: "₹2,499",
-      ideal: "Apartments, Villas, Independent Houses, Duplexes",
-      highlights: [
-        "Main Entrance (Simha Dwar) energy analysis",
-        "Kitchen (Agni Kon) & Master Bedroom (Nairutya Kon) balancing",
-        "Children study room & concentration enhancement",
-        "Zero-demolition non-invasive metallic strip & pyramid remedies",
-      ],
-    },
-    {
-      type: "commercial",
-      title: "Corporate & Retail Vastu",
-      hindi: "व्यावसायिक एवं कॉर्पोरेट वास्तु",
-      icon: Building,
-      price: "₹4,999",
-      ideal: "Offices, Showrooms, Clinics, Retail Outlets",
-      highlights: [
-        "Promoter / Director seating orientation for authority & clarity",
-        "Cash counter & Accounts department placement for steady liquidity",
-        "Staff productivity and conflict mitigation in open floors",
-        "Client conversion acceleration through directional enhancements",
-      ],
-    },
-    {
-      type: "industrial",
-      title: "Industrial & Factory Vastu",
-      hindi: "औद्योगिक एवं फैक्ट्री वास्तु",
-      icon: Factory,
-      price: "₹9,999",
-      ideal: "Manufacturing Plants, Warehouses, Processing Units",
-      highlights: [
-        "Heavy machinery alignment in South-West stability zones",
-        "Transformer & Boiler placement in precise Fire sector",
-        "Raw material vs Finished goods movement flow",
-        "Labor harmony and prevention of sudden breakdown patterns",
-      ],
-    },
-  ];
+  const iconMap = {
+    residential: Home,
+    commercial: Building,
+    industrial: Factory,
+  } as const;
+
+  const vastuServices = VASTU_SERVICES.filter(
+    (s): s is (typeof VASTU_SERVICES)[number] & { id: "residential" | "commercial" | "industrial" } =>
+      s.workflow === "enquiry"
+  ).map((s) => ({
+    type: s.id,
+    title: s.name,
+    hindi: s.hindi,
+    icon: iconMap[s.id],
+    price: `${s.currency}${s.price.toLocaleString("en-IN")}`,
+    numericPrice: s.price,
+    ideal: s.idealFor,
+    highlights: s.highlights,
+  }));
+
+  const comprehensiveService = VASTU_SERVICES.find((s) => s.id === "comprehensive");
+  const selectedServiceObj =
+    vastuServices.find((s) => s.type === propertyType) || vastuServices[0];
+
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const pkg = new URLSearchParams(window.location.search).get("package");
+      if (pkg === "residential" || pkg === "commercial" || pkg === "industrial") {
+        setPropertyType(pkg);
+      }
+    }
+  }, []);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -83,7 +72,7 @@ const VastuPage: React.FC = () => {
         body: JSON.stringify({
           clientName: userName,
           phone: userPhone,
-          topic: `Vastu Audit (${propertyType}) in ${city} (${areaSqFt} sq ft): ${specificConcern}`,
+          topic: `Vastu Audit — ${selectedServiceObj.title} (${selectedServiceObj.price}) in ${city} (${areaSqFt} sq ft): ${specificConcern}`,
           preferredSlot: "Anytime",
         }),
       });
@@ -111,11 +100,10 @@ const VastuPage: React.FC = () => {
             <span>AUTHENTIC VEDIC VASTU SHASTRA</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold font-temple text-[#7B2D26] tracking-tight">
-            Scientific Non-Demolition Vastu Audits
+            Non-Demolition Vastu Shastra Audits
           </h1>
-          {/* PLACEHOLDER: replace with real content */}
           <p className="mt-3 text-[#7D6B5D] text-sm sm:text-base leading-relaxed font-body">
-            Align your living and working space with cosmic magnetic fields. Correct doshas without tearing down walls using {PLACEHOLDER_ASTROLOGER.displayName}&apos;s proven elemental remedies.
+            Align your living and working space with traditional Vastu Shastra principles. Select the service that matches your property type below — each consultation service has its own separate fee.
           </p>
         </div>
 
@@ -176,12 +164,65 @@ const VastuPage: React.FC = () => {
           })}
         </div>
 
-        {/* Audit Booking & Floor Plan Upload Form */}
+        {/* Separate 4th Vastu Service: Comprehensive Vastu Consultation (distinct checkout flow) */}
+        {comprehensiveService && (
+          <div className="mb-14 rounded-3xl border-2 border-[#6B8E5A]/50 bg-[#F4F9F2] p-6 sm:p-8 shadow-sm">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#6B8E5A]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#2A4720]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Separate Comprehensive Service</span>
+                </div>
+                <h2 className="text-2xl font-bold font-temple text-[#2A4720]">
+                  {comprehensiveService.name}
+                </h2>
+                <p className="text-xs text-[#C1662F] font-semibold">
+                  {comprehensiveService.hindi}
+                </p>
+                <p className="text-xs sm:text-sm text-[#4F6D40] leading-relaxed font-body">
+                  Need a full 16-zone Devta Vaastu &amp; Energy Vaastu evaluation? This is a separate comprehensive consultation from the three property-audit enquiry services above, booked directly through our consultation checkout.
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2 text-xs text-[#2A4720]">
+                  {comprehensiveService.highlights.map((h, i) => (
+                    <li key={i} className="flex items-start gap-1.5">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#6B8E5A] shrink-0 mt-0.5" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="shrink-0 flex flex-col items-start lg:items-end gap-2">
+                <div className="flex items-baseline gap-2">
+                  {comprehensiveService.standardPrice && (
+                    <span className="text-base font-bold text-red-700 line-through decoration-red-600">
+                      ₹{comprehensiveService.standardPrice.toLocaleString("en-IN")}
+                    </span>
+                  )}
+                  <span className="text-3xl font-bold font-temple text-[#2A4720]">
+                    ₹{comprehensiveService.price.toLocaleString("en-IN")}
+                  </span>
+                </div>
+                <span className="text-[11px] font-semibold text-[#4F6D40]">
+                  Regular ₹25,000 | Current Offer ₹15,000
+                </span>
+                <Link
+                  href="/consult?product=vaastu"
+                  className="mt-1 inline-flex items-center gap-2 rounded-xl bg-[#2A4720] px-6 py-3 text-xs font-bold text-white hover:bg-[#1F3618] transition-colors shadow-sm"
+                >
+                  <span>Book Comprehensive Vastu</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Audit Booking Enquiry Form (For ₹2,499, ₹4,999, ₹9,999 services — NO payment redirect) */}
         <div className="rounded-3xl border border-[#E8D8C3] bg-[#FFFDF9] p-6 md:p-10 shadow-md">
           <div className="max-w-2xl mx-auto text-center mb-8">
-            <h2 className="text-2xl font-bold font-temple text-[#7B2D26]">Book Your Vastu Audit with Acharya Ji</h2>
+            <h2 className="text-2xl font-bold font-temple text-[#7B2D26]">Request Your Vastu Audit with Acharya Ji</h2>
             <p className="text-xs sm:text-sm text-[#7D6B5D] mt-1 font-body">
-              Submit your property details and floor plan. Acharya Ji personally performs the directional degree review and provides your detailed remedy roadmap.
+              Submit your enquiry for <strong>{selectedServiceObj.title} ({selectedServiceObj.price})</strong>. No payment is taken here — our desk will confirm your layout review and next steps directly.
             </p>
           </div>
 
@@ -193,16 +234,25 @@ const VastuPage: React.FC = () => {
               <h3 className="text-xl font-bold font-temple text-[#7B2D26]">Vastu Audit Request Received!</h3>
               {/* PLACEHOLDER: replace with real content */}
               <p className="text-xs text-[#6B5A4E] mt-2 leading-relaxed font-body">
-                Thank you, {userName}. {PLACEHOLDER_ASTROLOGER.displayName}&apos;s team has received your property details for{" "}
-                <strong className="text-[#3B2A1E] capitalize">{propertyType} Vastu</strong>. Our desk will contact you within 2 hours at <strong className="text-[#3B2A1E]">{userPhone}</strong> to confirm your directional layout.
+                Thank you, {userName}. {PLACEHOLDER_ASTROLOGER.displayName}&apos;s team has received your enquiry for{" "}
+                <strong className="text-[#3B2A1E]">{selectedServiceObj.title} ({selectedServiceObj.price})</strong>. Our desk will contact you at <strong className="text-[#3B2A1E]">{userPhone}</strong> to review your directional layout and coordinate your consultation.
               </p>
-              <div className="mt-6">
-                <Link
-                  href="/consult"
-                  className="rounded-xl bg-[#7B2D26] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#64231D] shadow-sm transition-all"
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <a
+                  href={`https://wa.me/919311215564?text=${encodeURIComponent(`Namaste, I submitted a Vastu audit enquiry for ${selectedServiceObj.title} (${selectedServiceObj.price}) in ${city}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl bg-[#25D366] px-5 py-2.5 text-xs font-bold text-[#0F2A1A] hover:brightness-95 shadow-sm transition-all"
                 >
-                  Book Direct Consultation with Acharya Ji Now
-                </Link>
+                  Share Floor Plan on WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="rounded-xl border border-[#7B2D26]/30 bg-white px-5 py-2.5 text-xs font-bold text-[#7B2D26] hover:bg-[#FAF1E4] transition-all cursor-pointer"
+                >
+                  Submit Another Enquiry
+                </button>
               </div>
             </div>
           ) : (
@@ -254,11 +304,11 @@ const VastuPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">Selected Audit</label>
+                  <label className="block text-[#3B2A1E] font-semibold mb-1.5">Selected Audit Service &amp; Fee</label>
                   <input
                     type="text"
                     disabled
-                    value={propertyType.toUpperCase()}
+                    value={`${selectedServiceObj.title} — ${selectedServiceObj.price}`}
                     className="w-full rounded-xl border border-[#D4C3B3] bg-[#FAF1E4] p-3 text-[#7B2D26] font-bold"
                   />
                 </div>
@@ -278,15 +328,14 @@ const VastuPage: React.FC = () => {
                 />
               </div>
 
-              {/* Upload Floor Plan */}
-              <div>
-                <label className="block text-[#3B2A1E] font-semibold mb-1.5">
-                  Upload Floor Plan / Layout Map (Optional)
-                </label>
-                <div className="rounded-2xl border-2 border-dashed border-[#D4C3B3] bg-[#FAF5EE] p-6 text-center hover:border-[#7B2D26] transition-colors cursor-pointer">
-                  <UploadCloud className="mx-auto h-8 w-8 text-[#C1662F] mb-2" />
-                  <span className="font-semibold text-[#3B2A1E] block">Drag &amp; drop floor plan or browse</span>
-                  <span className="text-[11px] text-[#7D6B5D]">Accepts PDF, JPG, PNG up to 15MB</span>
+              {/* Floor Plan Sharing Note */}
+              <div className="rounded-2xl border border-[#E8D8C3] bg-[#FAF5EE] p-4 flex items-start gap-3">
+                <UploadCloud className="h-6 w-6 text-[#C1662F] shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold text-[#3B2A1E] block">Floor Plan / Layout Map Sharing</span>
+                  <span className="text-[11px] text-[#7D6B5D]">
+                    After submitting this enquiry, you can share your PDF, JPG, or PNG floor plan directly with our desk on WhatsApp (+91 93112 15564). No payment is collected during enquiry submission.
+                  </span>
                 </div>
               </div>
 
@@ -298,9 +347,9 @@ const VastuPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-xl bg-[#7B2D26] py-4 font-bold text-white text-sm shadow-md hover:bg-[#64231D] transition-all"
+                className="w-full rounded-xl bg-[#7B2D26] py-4 font-bold text-white text-sm shadow-md hover:bg-[#64231D] transition-all cursor-pointer disabled:opacity-75"
               >
-                Submit Vastu Audit Request &rarr;
+                {submitting ? "Submitting Request..." : `Submit ${selectedServiceObj.title} Enquiry (${selectedServiceObj.price}) →`}
               </button>
             </form>
           )}

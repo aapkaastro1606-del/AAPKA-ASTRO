@@ -42,7 +42,7 @@ export const DashaTimeline: React.FC<DashaTimelineProps> = ({ dashas, className 
           </p>
         </div>
         <span className="text-[10px] text-[#7B2D26] font-bold bg-[#E8A33D]/25 px-2 py-0.5 rounded-full border border-[#E8A33D]/40">
-          Astrotalk Parity &bull; 120-Yr Cycle
+          Classical 120-Yr Cycle
         </span>
       </div>
 

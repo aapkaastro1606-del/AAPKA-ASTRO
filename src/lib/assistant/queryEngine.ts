@@ -1,4 +1,3 @@
-import { ASSISTANT_KNOWLEDGE, ServiceDetail } from "./knowledgeBase";
 import {
   DEFAULT_LIVE_TV_SETTINGS,
   LiveTvBroadcastSettings,
@@ -31,16 +30,19 @@ export function detectLanguage(text: string): AssistantLanguage {
     return "hi";
   }
 
-  // 2. Check for common Hinglish keywords
+  // 2. Check for genuine Hinglish keywords (never include common pure-English words like "fees")
   const hinglishTokens = [
-    "kya", "hai", "kaise", "kitna", "kitne", "shadi", "vivah", "batao", "namaste", "pranam",
-    "chahiye", "kab", "kaha", "fees", "mujhe", "aap", "hota", "milega", "karna", "paise",
-    "karo", "bhi", "hoga", "nahin", "nhi", "achha", "suno", "bataiye", "h", "krna", "btao",
-    "radhe", "ram", "shubh", "samay", "kundali", "kundli", "janna", "baat"
+    "kya", "hai", "hain", "kaise", "kitna", "kitni", "kitne", "shadi", "vivah", "batao",
+    "namaste", "pranam", "chahiye", "kab", "kaha", "kahan", "mujhe", "aap", "aapka", "aapki",
+    "hota", "milega", "milegi", "karna", "paise", "paisa", "karo", "kar", "sakte", "bhi",
+    "hoga", "nahin", "nahi", "nhi", "achha", "suno", "bataiye", "krna", "btao", "din",
+    "mein", "pehle", "ghante", "ghanta", "baad", "radhe", "ram", "shubh", "samay", "janna",
+    "baat", "aaj", "kal", "ka", "ki", "ke", "se", "par", "koi", "kuch", "wapas", "mera",
+    "meri", "apna", "apni", "yahan", "bata"
   ];
 
   const lower = text.toLowerCase();
-  const words = lower.split(/[^a-z0-9]+/);
+  const words = lower.split(/[^a-z0-9]+/).filter(Boolean);
   let hinglishCount = 0;
 
   for (const w of words) {
@@ -49,6 +51,7 @@ export function detectLanguage(text: string): AssistantLanguage {
     }
   }
 
+  // Require at least 1 strong Hinglish word (or 2+ for ultra-short ambiguous phrases)
   if (hinglishCount >= 1) {
     return "hinglish";
   }
@@ -437,6 +440,12 @@ export function queryKnowledgeBase(
     !query.includes("tithi") &&
     !query.includes("nakshatra") &&
     !query.includes("rahukaal") &&
+    !query.includes("refund") &&
+    !query.includes("reschedule") &&
+    !query.includes("cancel") &&
+    !query.includes("paisa wapas") &&
+    !query.includes("रिफंड") &&
+    !query.includes("रिशेड्यूल") &&
     (
       query.includes("fee") ||
       query.includes("fees") ||
@@ -485,7 +494,7 @@ export function queryKnowledgeBase(
         ? "ध्यान दें: व्यक्तिगत 1-on-1 परामर्श निःशुल्क (Free) नहीं है। "
         : "";
       return {
-        answer: `${freeClarification}आपका एस्ट्रो पर परामर्श शुल्क पूरी तरह पारदर्शी और निश्चित (Flat Pay-Per-Booking) है:\n\n• **वैदिक ज्योतिष परामर्श (1-on-1):** प्रथम परामर्श पर 50% की विशेष छूट के साथ मात्र **₹1,051/-** (कूपन कोड: FIRST1051, सामान्य शुल्क ₹2,100)। इसमें जन्म कुंडली, दशा एवं वैदिक उपायों का संपूर्ण विश्लेषण शामिल है।\n• **देवता वास्तु परामर्श:** फ्लैट ₹10,000 की बचत के साथ **₹15,000/-** (सामान्य शुल्क ₹25,000)। 16-जोन बिना तोड़फोड़ का वैज्ञानिक वास्तु समाधान।\n• **जन्म कुंडली पूर्ण PDF रिपोर्ट:** मात्र **₹501/-** (डाउनलोड एवं प्रिंट योग्य पूर्ण रिपोर्ट)।\n• **ऑनलाइन कुंडली व पंचांग:** हमारी वेबसाइट पर जन्म कुंडली निर्माण, 36 गुण मिलान और दैनिक पंचांग 100% मुफ़्त हैं।\n\nयहाँ कोई छिपा हुआ वॉलेट बैलेंस या कॉइन सिस्टम नहीं है।`,
+        answer: `${freeClarification}आपका एस्ट्रो पर परामर्श शुल्क पूरी तरह पारदर्शी और निश्चित (Flat Pay-Per-Booking) है:\n\n• **वैदिक ज्योतिष परामर्श (1-on-1):** प्रथम परामर्श पर **₹1,051/-** (सामान्य शुल्क ₹2,100 — ₹1,049 की बचत, लगभग 50% छूट, कोड: FIRST1051)। कोई निर्धारित समय सीमा नहीं, प्रति मिनट कोई अतिरिक्त शुल्क नहीं।\n• **वास्तु परामर्श (4 अलग सेवाएँ):**\n  - आवासीय वास्तु शास्त्र: **₹2,499/-** (/vastu)\n  - व्यावसायिक एवं कॉर्पोरेट वास्तु: **₹4,999/-** (/vastu)\n  - औद्योगिक एवं फैक्ट्री वास्तु: **₹9,999/-** (/vastu)\n  - संपूर्ण वास्तु परामर्श: **₹15,000/-** (सामान्य शुल्क ₹25,000 — /consult?product=vaastu)\n• **जन्म कुंडली पूर्ण PDF रिपोर्ट:** मात्र **₹501/-** (डाउनलोड एवं प्रिंट योग्य पूर्ण रिपोर्ट)।\n• **ऑनलाइन कुंडली व पंचांग:** हमारी वेबसाइट पर जन्म कुंडली निर्माण, 36 गुण मिलान और दैनिक पंचांग 100% मुफ़्त हैं।\n\nयहाँ कोई छिपा हुआ वॉलेट बैलेंस या कॉइन सिस्टम नहीं है।`,
         language: "hi",
         intent: "pricing",
         confidence: "high",
@@ -498,7 +507,7 @@ export function queryKnowledgeBase(
         ? "Dhyan dein: Personal 1-on-1 consultation free nahi hai. "
         : "";
       return {
-        answer: `${freeClarification}Aapka Astro par consultation charges bilkul transparent aur flat pay-per-booking hain:\n\n• **Vedic Astro Consultation (1-on-1):** First consultation par 50% discount ke sath flat **₹1,051/-** (Coupon code: FIRST1051, Regular fee ₹2,100). Isme Janam Kundli, Dasha timeline, career, marriage aur non-destructive Vedic remedies shamil hain.\n• **Devta Vaastu Consultation:** Flat ₹10,000 savings ke sath **₹15,000/-** (Regular fee ₹25,000) for complete 16-zone zero-demolition audit.\n• **Kundli Full PDF Report:** Flat **₹501/-** one-time printable dossier.\n• **Free Tools:** Website par Janam Kundli banana, Kundli Milan (Matching), aur Aaj Ka Panchang 100% free hain.\n\nAapka Astro par koi wallet coin ya subscription recharge nahi hai; aap direct pay karte hain.`,
+        answer: `${freeClarification}Aapka Astro par consultation charges bilkul transparent aur flat pay-per-booking hain:\n\n• **Vedic Astro Consultation (1-on-1):** First consultation par flat **₹1,051/-** (Regular ₹2,100 — ₹1,049 ki bachat, approx. 50% discount, code: FIRST1051). Koi fixed time limit nahi, per-minute billing nahi.\n• **Vastu Services (4 alag-alag services):**\n  - Residential Vastu Shastra: **₹2,499/-** (/vastu)\n  - Corporate & Retail Vastu: **₹4,999/-** (/vastu)\n  - Industrial & Factory Vastu: **₹9,999/-** (/vastu)\n  - Comprehensive Vastu Consultation: **₹15,000/-** (Regular ₹25,000 — /consult?product=vaastu)\n• **Kundli Full PDF Report:** Flat **₹501/-** one-time printable dossier.\n• **Free Tools:** Online Kundli, Kundli Milan, aur Aaj Ka Panchang 100% free hain.\n\nAapka Astro par koi wallet coin ya subscription recharge nahi hai.`,
         language: "hinglish",
         intent: "pricing",
         confidence: "high",
@@ -510,7 +519,7 @@ export function queryKnowledgeBase(
       ? "Please note: 1-on-1 personal consultations are not free. "
       : "";
     return {
-      answer: `${freeClarification}Aapka Astro operates on a transparent, flat pay-per-booking model with zero hidden fees:\n\n• **Vedic Astro Consultation (1-on-1):** Flat **₹1,051/-** for your first consultation (50% off regular ₹2,100 with discount coupon code FIRST1051). Includes comprehensive birth chart, D9/D10, dasha timing, and non-destructive remedies.\n• **Devta Vaastu Consultation:** Flat **₹15,000/-** (save ₹10,000, regular ₹25,000) for a 16-zone zero-demolition residential or commercial audit.\n• **Kundli Full PDF Report:** Flat **₹501/-** one-time printable comprehensive dossier.\n• **Free Calculators:** Online Kundli generation, Kundli Matching (Milan), Daily Panchang, and Rashifal are 100% free on our site.\n\nWe do NOT use wallet recharges or coin deductions.`,
+      answer: `${freeClarification}Aapka Astro operates on a transparent, flat pay-per-booking model with zero hidden fees and no per-minute charges:\n\n• **Vedic Astro Consultation (1-on-1):** Flat **₹1,051/-** for your first consultation (Regular ₹2,100 — save ₹1,049, approx. 50% discount with code FIRST1051). Detailed personal consultation with no fixed time limit.\n• **Vastu Consultation Services (4 separate services):**\n  - Residential Vastu Shastra: **₹2,499/-** (/vastu)\n  - Corporate & Retail Vastu: **₹4,999/-** (/vastu)\n  - Industrial & Factory Vastu: **₹9,999/-** (/vastu)\n  - Comprehensive Vastu Consultation: **₹15,000/-** (Regular ₹25,000 — /consult?product=vaastu)\n• **Kundli Full PDF Report:** Flat **₹501/-** one-time printable comprehensive dossier.\n• **Free Calculators:** Online Kundli generation, Kundli Matching (Milan), Daily Panchang, and Rashifal are 100% free on our site.\n\nWe do NOT use wallet recharges or coin deductions.`,
       language: "en",
       intent: "pricing",
       confidence: "high",
@@ -520,31 +529,43 @@ export function queryKnowledgeBase(
 
   // --------------------------------------------------------------------------
   // 3. HOW TO BOOK / CONSULTATION PROCESS & FORMATS
-  // (Evaluated before credentials so "book with Acharya" triggers booking)
+  // (Evaluated before credentials so "book with Acharya" triggers booking;
+  //  defers reschedule/change/cancel/refund questions to Section 6)
   // --------------------------------------------------------------------------
   if (
-    query.includes("how to book") ||
-    query.includes("book kaise") ||
-    query.includes("appointment") ||
-    query.includes("process") ||
-    query.includes("format") ||
-    query.includes("video call") ||
-    query.includes("voice call") ||
-    query.includes("google meet") ||
-    query.includes("kaise consult") ||
-    query.includes("kaise kare") ||
-    query.includes("steps") ||
-    query.includes("बुक") ||
-    query.includes("बुकिंग") ||
-    query.includes("अपॉइंटमेंट") ||
-    query.includes("परामर्श कैसे") ||
-    query.includes("birth time") ||
-    query.includes("submit") ||
-    query.includes("before the call")
+    !query.includes("reschedule") &&
+    !query.includes("change my appointment") &&
+    !query.includes("change appointment") &&
+    !query.includes("refund") &&
+    !query.includes("cancel") &&
+    !query.includes("बदल सकत") &&
+    !query.includes("कितने घंटे") &&
+    !query.includes("रिशेड्यूल") &&
+    !query.includes("रिफंड") &&
+    (
+      query.includes("how to book") ||
+      query.includes("book kaise") ||
+      query.includes("appointment") ||
+      query.includes("process") ||
+      query.includes("format") ||
+      query.includes("video call") ||
+      query.includes("voice call") ||
+      query.includes("google meet") ||
+      query.includes("kaise consult") ||
+      query.includes("kaise kare") ||
+      query.includes("steps") ||
+      query.includes("बुक") ||
+      query.includes("बुकिंग") ||
+      query.includes("अपॉइंटमेंट") ||
+      query.includes("परामर्श कैसे") ||
+      query.includes("birth time") ||
+      query.includes("submit") ||
+      query.includes("before the call")
+    )
   ) {
     if (lang === "hi") {
       return {
-        answer: "आचार्य नीरज कुमार जी के साथ परामर्श बुक करने की प्रक्रिया अत्यंत सरल है:\n\n1. **/consult** पेज पर जाएं और 'Astro Consultation' (₹1,051) या 'Vaastu Consultation' (₹15,000) चुनें।\n2. अपनी जन्म तिथि, सही जन्म समय, जन्म स्थान और अपनी मुख्य समस्या/प्रश्न दर्ज करें।\n3. अपना पसंदीदा समय स्लॉट चुनें और डायरेक्ट UPI (GPay/PhonePe/Paytm/QR) द्वारा भुगतान पूरा करें।\n4. पुष्टि होते ही आपको WhatsApp Call या Google Meet का सीधा लिंक प्राप्त हो जाएगा।",
+        answer: "आचार्य नीरज कुमार जी के साथ परामर्श बुक करने की प्रक्रिया अत्यंत सरल है:\n\n1. **/consult** पेज पर जाएं और 'Astro Consultation' (₹1,051) या 'Comprehensive Vastu Consultation' (₹15,000; अन्य वास्तु सेवाएँ /vastu पर ₹2,499/₹4,999/₹9,999) चुनें।\n2. अपनी जन्म तिथि, सही जन्म समय, जन्म स्थान और अपनी मुख्य समस्या/प्रश्न दर्ज करें।\n3. अपना पसंदीदा समय स्लॉट चुनें और डायरेक्ट UPI (GPay/PhonePe/Paytm/QR) द्वारा भुगतान पूरा करें।\n4. पुष्टि होते ही आपको WhatsApp Call या Google Meet का सीधा लिंक प्राप्त हो जाएगा।",
         language: "hi",
         intent: "booking_process",
         confidence: "high",
@@ -554,7 +575,7 @@ export function queryKnowledgeBase(
 
     if (lang === "hinglish") {
       return {
-        answer: "Acharya Niraj Kumar ji ke sath consultation book karna bahut simple hai:\n\n1. **/consult** page par jaiye aur 'Astro Consultation' (₹1,051) ya 'Vaastu Consultation' (₹15,000) select kijiye.\n2. Apna naam, birth date, exact birth time, birth place aur apna sawal fill kijiye.\n3. Preferred date aur time window select karke direct UPI (GPay, PhonePe, Paytm ya QR code) se payment confirm kijiye.\n4. Booking confirm hote hi aapko WhatsApp Call ya Google Meet ka direct link mil jata hai.",
+        answer: "Acharya Niraj Kumar ji ke sath consultation book karna bahut simple hai:\n\n1. **/consult** page par jaiye aur 'Astro Consultation' (₹1,051) ya 'Comprehensive Vastu Consultation' (₹15,000; alag Vastu packages /vastu par ₹2,499/₹4,999/₹9,999) select kijiye.\n2. Apna naam, birth date, exact birth time, birth place aur apna sawal fill kijiye.\n3. Preferred date aur time window select karke direct UPI (GPay, PhonePe, Paytm ya QR code) se payment confirm kijiye.\n4. Booking confirm hote hi aapko WhatsApp Call ya Google Meet ka direct link mil jata hai.",
         language: "hinglish",
         intent: "booking_process",
         confidence: "high",
@@ -563,7 +584,7 @@ export function queryKnowledgeBase(
     }
 
     return {
-      answer: "Booking a 1-on-1 session with Acharya Niraj Kumar is quick and direct:\n\n1. Visit **/consult** and select your consultation type (Astro Consultation at ₹1,051 or Vaastu at ₹15,000).\n2. Enter your birth details (date, exact time, place) and your primary concerns.\n3. Choose your preferred slot and complete the flat pay-per-booking payment via direct UPI (GPay, PhonePe, Paytm, or QR).\n4. You will receive immediate confirmation with your direct WhatsApp Call or Google Meet joining link.",
+      answer: "Booking a 1-on-1 session with Acharya Niraj Kumar is quick and direct:\n\n1. Visit **/consult** and select your consultation type (Astro Consultation at ₹1,051 or Comprehensive Vastu Consultation at ₹15,000; separate Residential ₹2,499, Corporate & Retail ₹4,999, and Industrial & Factory ₹9,999 enquiries are on /vastu).\n2. Enter your birth details (date, exact time, place) and your primary concerns.\n3. Choose your preferred slot and complete the flat pay-per-booking payment via direct UPI (GPay, PhonePe, Paytm, or QR).\n4. You will receive immediate confirmation with your direct WhatsApp Call or Google Meet joining link.",
       language: "en",
       intent: "booking_process",
       confidence: "high",
@@ -794,23 +815,29 @@ export function queryKnowledgeBase(
   }
 
   // --------------------------------------------------------------------------
-  // 6. REFUND & CANCELLATION POLICY
+  // 6. REFUND, CANCELLATION & RESCHEDULING POLICY (AUTHORITATIVE: /refund-policy)
   // --------------------------------------------------------------------------
   if (
     query.includes("refund") ||
     query.includes("cancellation") ||
     query.includes("cancel") ||
     query.includes("reschedule") ||
+    query.includes("change my appointment") ||
+    query.includes("change appointment") ||
+    query.includes("how many hours") ||
     query.includes("paisa wapas") ||
     query.includes("guarantee") ||
     query.includes("रिफंड") ||
     query.includes("रद्दीकरण") ||
     query.includes("वापसी") ||
-    query.includes("वापस")
+    query.includes("वापस") ||
+    query.includes("कितने घंटे") ||
+    query.includes("बदल सकत") ||
+    query.includes("रिशेड्यूल")
   ) {
     if (lang === "hi") {
       return {
-        answer: "रिफंड एवं रद्दीकरण नीति:\n\n• **रद्दीकरण निषेध:** एक बार परामर्श बुक होने के बाद रद्दीकरण (Cancellation) या रिफंड की अनुमति नहीं है — आपको अपना सत्र अटेंड करना होगा।\n• **निःशुल्क रिशेड्यूलिंग:** यदि किसी कारणवश आप समय बदलना चाहते हैं, तो सत्र से कम से कम 2 घंटे पूर्व WhatsApp पर सूचित करके निःशुल्क स्लॉट रिशेड्यूल करा सकते हैं।\n• **आचार्य जी अनुपस्थिति गारंटी:** यदि किसी अपरिहार्य कारणवश आचार्य नीरज कुमार जी निर्धारित समय पर सत्र में उपस्थित नहीं हो पाते हैं, तो आपकी **100% फीस 2-3 कार्यदिवसों में आपके मूल बैंक खाते में वापस (Refund)** कर दी जाती है।\n• सत्र संपन्न होने के पश्चात कोई रिफंड देय नहीं होता है।",
+        answer: "स्वीकृत रिफंड एवं रद्दीकरण नीति (/refund-policy):\n\n• **रद्दीकरण निषेध:** भुगतान सत्यापित होने के बाद सामान्य स्वेच्छा से रद्दीकरण या रिफंड की अनुमति नहीं है।\n• **निःशुल्क रिशेड्यूलिंग:** निर्धारित परामर्श से कम से कम **4 घंटे पूर्व** WhatsApp (+91 93112 15564) या ईमेल पर सूचित करके स्लॉट बिना अतिरिक्त शुल्क के बदला जा सकता है।\n• **सत्यापित पात्र UPI रिफंड:** दोहरे भुगतान अथवा स्वीकृत पात्र रिफंड **1-2 कार्यदिवसों** में सीधे मूल UPI खाते में वापस किए जाते हैं।\n• **सेवा-विशिष्ट अपवाद:**\n  - आचार्य जी द्वारा आपातकालीन रिशेड्यूल: पसंदीदा समय या **100% रिफंड**।\n  - लंबे नेटवर्क व्यवधान से कॉल पुनः न जुड़ पाना: रिशेड्यूल या **24-48 कार्यघंटों** में 100% रिफंड।\n  - भुगतान के बाद Kundli PDF तकनीकी त्रुटि: पुनः निर्माण अथवा **24 घंटे** में 100% रिफंड।\n  - प्राण-प्रतिष्ठित रत्न/यंत्र: पूजा या शिपिंग के बाद वापसी नहीं (केवल अनबॉक्सिंग वीडियो सहित ट्रांजिट क्षति को छोड़कर)।\n  - वास्तु विश्लेषण शुरू होने के बाद रद्दीकरण नहीं (12 घंटे के भीतर संशोधित नक्शा भेजा जा सकता है)।\n\nपूर्ण विवरण देखें: **/refund-policy**",
         language: "hi",
         intent: "refund_policy",
         confidence: "high",
@@ -820,7 +847,7 @@ export function queryKnowledgeBase(
 
     if (lang === "hinglish") {
       return {
-        answer: "Refund aur Cancellation Policy:\n\n• **Strict No-Cancellation:** Ek baar consultation book hone ke baad cancellation ya refund allowed nahi hai — aapko apna session attend karna hota hai.\n• **Free Rescheduling:** Urgent situation hone par session se kam se kam 2 ghante pehle WhatsApp par inform karke aap free mein slot reschedule kara sakte hain.\n• **Missed Session Guarantee:** Agar Acharya Niraj Kumar ji scheduled session attend nahi kar paate, to aapki **100% fees 2-3 working days mein directly aapke bank account mein refund** ho jaati hai.\n• Session successfully complete hone ke baad refund applicable nahi hota.",
+        answer: "Approved Refund & Cancellation Policy (/refund-policy):\n\n• **Strict No-Cancellation:** Payment verify hone ke baad voluntary cancellation ya refund allowed nahi hai.\n• **Free Rescheduling:** Scheduled consultation se kam se kam **4 ghante (4 hours) pehle** WhatsApp (+91 93112 15564) ya email par inform karke slot free mein reschedule kar sakte hain.\n• **Standard Verified Eligible UPI Refund:** Double payment ya approved eligible refunds **1-2 business days (1-2 din)** mein original UPI account mein wapas kiye jaate hain.\n• **Service-Specific Exceptions:**\n  - Acharya Ji emergency rescheduling: Priority slot ya **100% refund**.\n  - Prolonged network drop where reconnection fails: Reschedule ya **24-48 business hours** mein 100% refund.\n  - Paid Kundli PDF unresolvable technical error: Re-run ya **24 hours** mein 100% refund.\n  - Consecrated gemstones/yantras: Puja/shipping ke baad return nahi (transit damage with unboxing video proof exception).\n  - Vastu audits: Analysis start hone ke baad cancellation nahi (updated blueprint 12 hours mein bhej sakte hain).\n\nPoori policy dekhein: **/refund-policy**",
         language: "hinglish",
         intent: "refund_policy",
         confidence: "high",
@@ -829,7 +856,7 @@ export function queryKnowledgeBase(
     }
 
     return {
-      answer: "Refund & Cancellation Policy:\n\n• **Strict No-Cancellation Policy:** Once a consultation is booked, cancellations for refunds are not permitted — you must attend your booked session.\n• **Free Rescheduling:** If an emergency arises, you can reschedule your slot for free with at least 2 hours prior notice via WhatsApp.\n• **100% Missed Session Guarantee:** If Acharya Niraj Kumar is unable to attend your scheduled session, 100% of your consultation fee is refunded to your bank account within 2-3 business days.\n• No refunds are provided once a consultation has successfully taken place.",
+      answer: "Approved Refund & Cancellation Policy (/refund-policy):\n\n• **Strict No-Cancellation Policy:** Once a consultation is booked and payment is verified, voluntary cancellations for refunds are not permitted.\n• **Free Rescheduling:** Provide written notice via WhatsApp (+91 93112 15564) or Email at least **4 hours prior** to your scheduled slot to reschedule at no extra fee.\n• **Standard Eligible Verified UPI Refund:** Verified eligible refunds (including duplicate payments) are processed directly via UPI to your source account within **1-2 business days**.\n• **Service-Specific Exceptions:**\n  - Acharya Ji emergency rescheduling: Priority reschedule or **100% full refund**.\n  - Prolonged network disconnection where reconnection is impossible: Reschedule or **100% refund within 24-48 business hours**.\n  - Paid Kundli PDF (₹501) unresolvable generation failure: **100% refund within 24 hours**.\n  - Consecrated gemstones & yantras: Non-returnable once puja/shipping occurs, except transit damage with unboxing video proof.\n  - Vastu audits: No cancellation once floor plan analysis has commenced (updated blueprints may be submitted within 12 hours).\n\nRead the complete policy at **/refund-policy**.",
       language: "en",
       intent: "refund_policy",
       confidence: "high",
@@ -906,7 +933,7 @@ export function queryKnowledgeBase(
   ) {
     if (lang === "hi") {
       return {
-        answer: "देवता वास्तु एवं ऊर्जा वास्तु परामर्श (Acharya Niraj Kumar):\n\n• **शुल्क:** केवल **₹15,000/-** (सामान्य शुल्क ₹25,000, सीधे ₹10,000 की बचत)।\n• **बिना तोड़-फोड़ (Zero-Demolition):** किसी भी दीवार या संरचना को तोड़े बिना 16-जोन दिशात्मक ऊर्जा संतुलन, पंचतत्व (अग्नि, जल, वायु, पृथ्वी, आकाश) संतुलन एवं पिरामिड/धातु स्ट्रिप्स द्वारा उपचार।\n• **उपयुक्त:** आवासीय घर, व्यावसायिक कार्यालय, दुकान, एवं औद्योगिक कारखाने।\n• **परामर्श माध्यम:** फ्लोरप्लान का विस्तृत वीडियो कॉल रिव्यू अथवा स्थल डिजिटल रिपोर्ट।",
+        answer: "Aapka Astro में वास्तु परामर्श की चार अलग सेवाएँ हैं:\n\n• **आवासीय वास्तु शास्त्र (Residential Vastu):** ₹2,499/- (/vastu)\n• **व्यावसायिक एवं कॉर्पोरेट वास्तु (Corporate & Retail Vastu):** ₹4,999/- (/vastu)\n• **औद्योगिक एवं फैक्ट्री वास्तु (Industrial & Factory Vastu):** ₹9,999/- (/vastu)\n• **संपूर्ण वास्तु परामर्श (Comprehensive Vastu Consultation):** ₹15,000/- (सामान्य शुल्क ₹25,000 — /consult?product=vaastu)\n\n• **बिना तोड़-फोड़ दृष्टिकोण:** जहाँ तक संभव हो, पंचतत्व संतुलन एवं व्यावहारिक उपाय।",
         language: "hi",
         intent: "vaastu_details",
         confidence: "high",
@@ -916,7 +943,7 @@ export function queryKnowledgeBase(
 
     if (lang === "hinglish") {
       return {
-        answer: "Devta Vaastu Consultation (Acharya Niraj Kumar):\n\n• **Fee:** Flat **₹15,000/-** (Regular ₹25,000, flat ₹10,000 off).\n• **Zero-Demolition Approach:** Bina kisi deewar ya structure ko tode, 16-directional micro-zones aur Panch Tattva ko Vedic energy balance remedies se align kiya jata hai.\n• **Coverage:** Residence, corporate office, shop, ya factory layouts.\n• **Format:** Video Call par floorplan review ya digital audit consultation.",
+        answer: "Aapka Astro par 4 alag-alag Vastu services available hain:\n\n• **Residential Vastu Shastra:** ₹2,499/- (/vastu)\n• **Corporate & Retail Vastu:** ₹4,999/- (/vastu)\n• **Industrial & Factory Vastu:** ₹9,999/- (/vastu)\n• **Comprehensive Vastu Consultation:** ₹15,000/- (Regular ₹25,000 — /consult?product=vaastu)\n\nZero-demolition practical remedies par focus rehta hai wherever feasible.",
         language: "hinglish",
         intent: "vaastu_details",
         confidence: "high",
@@ -925,7 +952,7 @@ export function queryKnowledgeBase(
     }
 
     return {
-      answer: "Devta Vaastu Consultation (Acharya Niraj Kumar):\n\n• **Fee:** Flat **₹15,000/-** (save ₹10,000, regular ₹25,000).\n• **Zero Demolition:** Complete 16-zone directional micro-energy mapping and elemental balancing without breaking a single wall or structure.\n• **Scope:** Residential homes, commercial offices, retail shops, and industrial plants.\n• **Format:** Live video floorplan examination, voice review, or digital audit consultation.",
+      answer: "Aapka Astro offers four separate Vastu consultation services:\n\n• **Residential Vastu Shastra:** **₹2,499/-** (/vastu)\n• **Corporate & Retail Vastu:** **₹4,999/-** (/vastu)\n• **Industrial & Factory Vastu:** **₹9,999/-** (/vastu)\n• **Comprehensive Vastu Consultation:** **₹15,000/-** (Regular ₹25,000 — /consult?product=vaastu)\n\nAll services focus on traditional Vastu principles and practical non-demolition remedies wherever feasible.",
       language: "en",
       intent: "vaastu_details",
       confidence: "high",
