@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Modern corporate office architectural floor plan blueprint">
+  <rect width="640" height="420" fill="#FAF8F4"/>
+  <rect x="20" y="20" width="600" height="380" fill="#FFFFFF" stroke="#0B1B32" stroke-width="2"/>
+  <rect x="30" y="30" width="580" height="360" fill="none" stroke="#C5A059" stroke-width="1"/>
+
+  <!-- Partition layout -->
+  <g stroke="#0B1B32" stroke-width="2" fill="none">
+    <line x1="210" y1="30" x2="210" y2="210"/>
+    <line x1="430" y1="30" x2="430" y2="210"/>
+    <line x1="30" y1="210" x2="610" y2="210"/>
+    <line x1="320" y1="210" x2="320" y2="390"/>
+  </g>
+
+  <!-- Subtle spatial shading -->
+  <rect x="32" y="32" width="176" height="176" fill="#0B1B32" fill-opacity="0.04"/>
+  <rect x="432" y="32" width="176" height="176" fill="#C5A059" fill-opacity="0.08"/>
+  <rect x="32" y="212" width="286" height="176" fill="#C5A059" fill-opacity="0.05"/>
+  <rect x="322" y="212" width="286" height="176" fill="#0B1B32" fill-opacity="0.03"/>
+
+  <!-- Door arcs & corridor gap -->
+  <line x1="270" y1="210" x2="310" y2="210" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M 270 210 A 40 40 0 0 1 310 170" fill="none" stroke="#C5A059" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="330" y1="210" x2="370" y2="210" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M 330 210 A 40 40 0 0 0 370 170" fill="none" stroke="#C5A059" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Furniture schematic: Boardroom table -->
+  <rect x="255" y="88" width="130" height="58" rx="8" fill="none" stroke="#0B1B32" stroke-width="1.3"/>
+  <!-- Executive desk -->
+  <rect x="78" y="80" width="80" height="32" fill="none" stroke="#0B1B32" stroke-width="1.2"/>
+  <rect x="98" y="122" width="40" height="16" fill="none" stroke="#C5A059" stroke-width="1.1"/>
+  <!-- Workstations grid -->
+  <g stroke="#0B1B32" stroke-opacity="0.65" stroke-width="1" fill="none">
+    <rect x="70" y="260" width="60" height="28"/>
+    <rect x="145" y="260" width="60" height="28"/>
+    <rect x="220" y="260" width="60" height="28"/>
+    <rect x="70" y="310" width="60" height="28"/>
+    <rect x="145" y="310" width="60" height="28"/>
+    <rect x="220" y="310" width="60" height="28"/>
+  </g>
+  <!-- Reception counter -->
+  <path d="M 410 340 L 520 340 L 520 315" fill="none" stroke="#C5A059" stroke-width="2.2"/>
+
+  <!-- Minimal labels -->
+  <g fill="#0B1B32" font-family="system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2" opacity="0.72">
+    <text x="120" y="182" text-anchor="middle">EXECUTIVE CABIN</text>
+    <text x="320" y="182" text-anchor="middle">BOARDROOM</text>
+    <text x="520" y="125" text-anchor="middle">FINANCE &amp; ACCOUNTS</text>
+    <text x="175" y="370" text-anchor="middle">OPERATIONS FLOOR</text>
+    <text x="465" y="260" text-anchor="middle">RECEPTION &amp; ENTRY</text>
+  </g>
+
+  <!-- Minimal north compass rose -->
+  <g transform="translate(572, 62)">
+    <circle r="18" fill="none" stroke="#0B1B32" stroke-width="1"/>
+    <polygon points="0,-14 4,0 0,14 -4,0" fill="#C5A059"/>
+    <text y="-21" text-anchor="middle" font-size="9" font-family="Georgia, serif" fill="#0B1B32" font-weight="700">N</text>
+  </g>
+</svg>

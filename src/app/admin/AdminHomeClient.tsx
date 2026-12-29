@@ -27,6 +27,7 @@ import {
   Flame,
   Scale,
   Award,
+  Building2,
 } from "lucide-react";
 import { AdminHelpPanel } from "@/components/admin/AdminHelpPanel";
 import { OwnerLiveTvControlCard } from "@/components/admin/OwnerLiveTvControlCard";
@@ -52,6 +53,7 @@ export interface AdminHomeClientProps {
   unansweredChatCount: number;
   leadsCount?: number;
   rashiLeadsCount?: number;
+  corporateNewCount?: number;
   recentActivity: ActivityItem[];
 }
 
@@ -74,6 +76,7 @@ export default function AdminHomeClient({
   unansweredChatCount,
   leadsCount = 0,
   rashiLeadsCount = 0,
+  corporateNewCount = 0,
   recentActivity,
 }: AdminHomeClientProps) {
   // Master list of plain-language tiles
@@ -190,6 +193,17 @@ export default function AdminHomeClient({
       section: "pricing",
       ownerOnly: true,
       accent: "green",
+    },
+    {
+      id: "corporate",
+      title: "Corporate Vastu Advisory",
+      helpText: "Manage corporate & industrial Vastu enquiries, statuses, private notes, CSV export, and page content.",
+      href: "/admin/corporate-vastu",
+      icon: Building2,
+      count: corporateNewCount,
+      badge: corporateNewCount > 0 ? `${corporateNewCount} New` : undefined,
+      section: "corporate",
+      accent: "blue",
     },
     {
       id: "leads",

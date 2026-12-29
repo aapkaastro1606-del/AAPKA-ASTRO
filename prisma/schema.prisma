@@ -669,3 +669,47 @@ model MediaAsset {
 }
 
 
+
+// ------------------------------------------------------------------------------
+// 24. CorporateVastuEnquiry (Additive model for Corporate & Industrial Vastu leads)
+// Strictly separate from Contact form and KundliLead. Zero login / zero payment.
+// ------------------------------------------------------------------------------
+model CorporateVastuEnquiry {
+  id                   String   @id @default(cuid())
+  referenceCode        String   @unique @map("reference_code")
+  fullName             String   @map("full_name")
+  designation          String   @map("designation")
+  designationOther     String?  @map("designation_other")
+  companyName          String   @map("company_name")
+  industry             String   @map("industry")
+  industryOther        String?  @map("industry_other")
+  cityState            String   @map("city_state")
+  businessEmail        String   @map("business_email")
+  contactNumber        String   @map("contact_number")
+  propertyType         String   @map("property_type")
+  propertyTypeOther    String?  @map("property_type_other")
+  approximateAreaSqFt  Float?   @map("approximate_area_sq_ft")
+  consultationRequired String   @map("consultation_required")
+  projectDetails       String   @map("project_details") @db.Text
+  consentGiven         Boolean  @default(true) @map("consent_given")
+  consentText          String   @map("consent_text") @db.Text
+  consentVersion       String   @default("corporate-vastu-v1.0") @map("consent_version")
+  consentTimestamp     DateTime @default(now()) @map("consent_timestamp")
+  status               String   @default("NEW") @map("status") // NEW | CONTACTED | SITE_VISIT | PROPOSAL_SENT | WON | CLOSED
+  privateNotes         String?  @map("private_notes") @db.Text
+  ownerEmailStatus     String?  @map("owner_email_status")
+  ownerEmailError      String?  @map("owner_email_error") @db.Text
+  clientEmailStatus    String?  @map("client_email_status")
+  clientEmailError     String?  @map("client_email_error") @db.Text
+  ipAddress            String?  @map("ip_address")
+  userAgent            String?  @map("user_agent")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([industry])
+  @@index([consultationRequired])
+  @@index([businessEmail])
+  @@index([createdAt])
+  @@map("corporate_vastu_enquiries")
+}

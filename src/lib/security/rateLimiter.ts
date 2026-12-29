@@ -71,3 +71,4 @@ export const rashiCalcRateLimiter = new SlidingWindowRateLimiter(20, 1);
 export const locationSearchRateLimiter = new SlidingWindowRateLimiter(60, 1);
 export const kundliLeadRateLimiter = new SlidingWindowRateLimiter(10, 1);
 export const publicChatRateLimiter = new SlidingWindowRateLimiter(30, 1);
+export const corporateVastuRateLimiter = new SlidingWindowRateLimiter(10, 10);

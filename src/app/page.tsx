@@ -20,7 +20,7 @@ import { DashaTimeline } from "@/components/kundli/DashaTimeline";
 import { DoshaAnalysis } from "@/components/kundli/DoshaAnalysis";
 import { calculateKundli } from "@/lib/astrology/chartCalculations";
 import { KundliData } from "@/lib/astrology/types";
-import { PhoneCall, ArrowRight, Moon, Sun, Compass, Sparkles, Clock } from "lucide-react";
+import { PhoneCall, ArrowRight, Moon, Sun, Compass, Sparkles, Clock, Building2 } from "lucide-react";
 import { DiyaIcon } from "@/components/ui/DiyaIcon";
 import { MandalaDivider } from "@/components/ui/MandalaDivider";
 import { PLACEHOLDER_ASTROLOGER, ADMIN_CONFIGURABLE_PRICING } from "@/config/placeholderContent";
@@ -355,6 +355,34 @@ export default function HomePage() {
 
       {/* 3. Offerings Grid */}
       <ServicesGrid />
+
+      {/* 3.5 Corporate & Industrial Vastu Advisory Card */}
+      <section className="border-t border-[#E8D8C3] bg-[#FBF3E7] py-12 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="rounded-2xl border border-[#C5A059] bg-[#0B1B32] text-[#FAF8F4] p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-md">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-sm border border-[#C5A059]/60 bg-[#102542] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5D3A8]">
+                <Building2 className="h-3.5 w-3.5 text-[#C5A059]" />
+                <span>Corporate Vastu Advisory</span>
+              </div>
+              <h2 className="font-temple text-2xl sm:text-3xl font-bold text-[#FAF8F4]">
+                Corporate &amp; Industrial Vastu Consultancy
+              </h2>
+              <p className="text-xs sm:text-sm text-[#FAF8F4]/80 leading-relaxed">
+                Strategic Vastu advisory for corporate offices, factories, warehouses, commercial developments and annual retainership engagements.
+              </p>
+            </div>
+            <Link
+              href="/corporate-industrial-vastu-consultancy"
+              data-testid="home-corporate-vastu-card"
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-sm bg-[#C5A059] hover:bg-[#D4B473] text-[#0B1B32] px-6 py-3.5 text-sm font-bold transition-colors"
+            >
+              <span>Explore Corporate Vastu</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* 4. Daily Vedic Guidance & Reels */}
       <InstagramFeedSection />

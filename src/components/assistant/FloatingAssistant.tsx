@@ -49,7 +49,8 @@ export function shouldHideAssistantOnPath(pathname: string): boolean {
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/instructor") ||
     pathname.startsWith("/checkout") ||
-    pathname.startsWith("/booking")
+    pathname.startsWith("/booking") ||
+    pathname.startsWith("/corporate-industrial-vastu-consultancy")
   );
 }
 

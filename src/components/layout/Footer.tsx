@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Lock, Award, Heart, Phone, Mail, MapPin, ShieldCheck, GraduationCap, ExternalLink } from "lucide-react";
 import { MandalaDivider } from "@/components/ui/MandalaDivider";
 import { PLACEHOLDER_ASTROLOGER, PLACEHOLDER_SOCIAL_LINKS, PLACEHOLDER_CONTACT_INFO } from "@/config/placeholderContent";
@@ -53,6 +54,10 @@ const FacebookIcon: React.FC<{ className?: string }> = ({ className = "h-4 w-4" 
 );
 
 export const Footer: React.FC = () => {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/corporate-industrial-vastu-consultancy")) {
+    return null;
+  }
   return (
     <footer className="border-t border-[#E8D8C3] bg-[#7B2D26] text-[#FBF3E7] text-xs">
       {/* Trust Marks Banner: Tailored for Solo Practitioner */}
@@ -209,6 +214,11 @@ export const Footer: React.FC = () => {
               <li>
                 <Link href="/know-your-rashi" className="hover:text-[#E8A33D] transition-colors">
                   Know Your Rashi (Moon &amp; Sun Sign)
+                </Link>
+              </li>
+              <li>
+                <Link href="/corporate-industrial-vastu-consultancy" className="hover:text-[#E8A33D] transition-colors font-medium text-[#E8A33D]">
+                  Corporate Vastu
                 </Link>
               </li>
               <li>

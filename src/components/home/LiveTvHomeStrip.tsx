@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Tv, MessageCircle, X, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -30,9 +31,13 @@ export function LiveTvHomeStrip({
   );
   const [isDismissed, setIsDismissed] = useState(true);
   const { language } = useLanguage();
+  const pathname = usePathname();
   const isHindi = language === "hi";
 
   useEffect(() => {
+    if (pathname?.startsWith("/corporate-industrial-vastu-consultancy")) {
+      return;
+    }
     // Check local storage dismissal
     try {
       const dismissed = sessionStorage.getItem(LIVE_TV_STRIP_STORAGE_KEY);
@@ -73,6 +78,11 @@ export function LiveTvHomeStrip({
       // Ignore
     }
   };
+
+  // Hide residential TV strip on Corporate & Industrial Vastu page
+  if (pathname?.startsWith("/corporate-industrial-vastu-consultancy")) {
+    return null;
+  }
 
   // Only render if Owner switched it on and programme is not ended/unconfirmed
   if (isDismissed || !settings.showHomeStrip || !evaluation.isVisible) {

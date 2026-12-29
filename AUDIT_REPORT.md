@@ -199,3 +199,49 @@ Clerk's Free plan does not support satellite domains. Aapka Astro uses its own i
    - Software rate limits protect against typical bot abuse, but the platform owner/developer **must configure a hard monthly spending limit** (recommended: **$5.00 to $10.00 / month**) directly in the provider's billing dashboard (Groq Console `Settings > Billing > Limits` or OpenAI Platform `Billing > Usage limits`).
    - This cloud-side spending cap serves as the absolute, tamper-proof backstop against runaway costs.
 
+
+
+---
+
+## 6. Corporate & Industrial Vastu Consultancy — Pre-Change Baseline (`corporate-vastu`, base `dbb7194`, 2026-12-29)
+
+Before making any code or schema changes on branch `corporate-vastu`, `npm run verify` passed all 5 stages:
+- **ESLint Static Code Analysis:** Passed (0 errors)
+- **TypeScript (`tsc --noEmit`):** Passed (0 errors)
+- **Automated Test Suites:** **756 / 756 passed** across **189 suites** (`0` failed)
+- **Next.js Production Build (`next build`):** Passed (`82/82` static pages)
+- **Smoke Tests (`next start` on `:3099`):** Passed — `/` (200), `/about` (200), `/services` (200), `/consult` (200), `/know-your-rashi` (200), `/contact` (200), legal pages (200), `/sitemap.xml` (200), `/robots.txt` (200), legacy calculator 308 redirects to `/know-your-rashi`, `/admin` redirects when unauthenticated (307 → `/login?redirect_url=%2Fadmin`), `/api/health` healthy (`dbb7194`).
+
+### Existing Flows Recorded Today (to verify unchanged before release)
+1. **Home (`/`):** Hero, Free Janam Kundli generator, Know Your Rashi highlight section, Dainik Vedic Panchang, Services Grid, Testimonials, FAQ, Viar.in banner, residential offer strip (`₹2,100 -> ₹1,051`).
+2. **Navigation (Desktop & Mobile):** Sticky header with Horoscope, Kundli & Matching, Panchang & Festivals, Services, About Us, Contact Us, Content dropdowns, Hindi toggle pill, Sign In / Admin link (authenticated), Consult CTA (`₹1,051` / `₹2,100`), hamburger drawer below `1280px`.
+3. **Booking & Payment Claim (`/consult`, `/api/booking/*`):** Flat-fee residential bookings including ₹15,000 residential Vaastu and ₹1,051/₹2,100 consultation UPI claim flow (verified unchanged via existing tests & live smoke check).
+4. **Kundli Tool (`/kundli-generator`, `/know-your-rashi`):** Lahiri ayanamsa `astronomy-engine` calculations & 308 redirects from legacy Moon/Sun calculator URLs (verified via `tests/knowYourRashi.test.ts`, `tests/astronomicalVerification.test.ts`, and `tests/calculatorLinksAudit.test.ts`).
+5. **Leads (`/admin/leads`):** Unified `KundliLead` table (`KUNDLI` + `RASHI`), Owner-only access, filtering, CSV export (verified via `tests/kundliLeadCapture.test.ts` & `tests/knowYourRashi.test.ts`).
+6. **Admin Pages (`/admin/*`):** 12 admin routes gated by One Permission Policy (`permissionPolicy.ts`); unauthenticated redirect to `/login`.
+7. **Chatbot (`FloatingAssistant`):** Floating widget hidden on `/admin`, `/dashboard`, `/instructor`, `/checkout`, `/booking`; WhatsApp fallback & 30-day PII-masked unanswered logging (verified via `tests/assistantEvaluationSuite.test.ts` & `tests/aiChatbotAndSeoProductionReadiness.test.ts`).
+8. **Hindi Toggle (`LanguageContext`):** Global `en`/`hi` switcher in Navbar (Corporate Vastu page will intentionally stay in English even when site language is Hindi).
+
+---
+
+## 7. Corporate & Industrial Vastu — Unconfirmed Items Flagged for Client Confirmation
+
+> These items were deliberately **NOT** decided or altered unilaterally. Client copy from Appendix A is used verbatim on `/corporate-industrial-vastu-consultancy`.
+
+1. **Name & Brand Casing Discrepancy:**
+   - **Appendix A (Corporate Vastu copy):** Uses **`"Acharya Niraj Kumar Sinha"`** and **`"AapkaAstro"`** (no space).
+   - **Rest of the site:** Uses **`"Acharya Niraj Kumar"`** and **`"Aapka Astro"`** (with space).
+   - **Current handling:** Appendix A wording is rendered verbatim on `/corporate-industrial-vastu-consultancy` (division branding `"AapkaAstro · Corporate Vastu Advisory · Aligning Spaces. Empowering Businesses."`, closing brand `"AapkaAstro / Aligning Your Destiny."`). Existing site-wide branding remains unchanged (`"Aapka Astro"` / `"Aligning Your Destiny"`). Client must confirm which canonical spelling should be standardized later.
+
+2. **Service & Retainership Delivery Confirmation:**
+   - Client must confirm operational capacity to deliver **every** listed service (`01`–`06`) and retainership deliverable before promoting them publicly, including:
+     - Industrial & Factory Vastu (respecting engineering standards, safety, statutory regulations)
+     - Warehouse & Logistics Vastu and Multi-location Vastu consultancy
+     - Real Estate & Commercial Project Vastu (master plan review, townships, malls, hospitality)
+     - Dedicated Corporate Vastu Advisor, periodic site audits/visits, quarterly management review meetings, priority consultation support, and annual Vastu assessment report
+
+3. **Empty Future Sections (Not Seeded):**
+   - Case studies, research & insights, downloadable PDF brochure, and corporate client testimonials (with written consent) are supported in the Admin schema and hidden on the public page while empty. Nothing has been fabricated or seeded.
+
+4. **Corporate Enquiry Pricing Policy:**
+   - No retainer fees, consultancy fees, or `₹` figures are published on `/corporate-industrial-vastu-consultancy`. Residential offer banners and popups are suppressed on that route.

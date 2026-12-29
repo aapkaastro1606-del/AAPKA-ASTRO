@@ -317,6 +317,27 @@ export default function PrivacyPolicyPage() {
             </ul>
           </section>
 
+          {/* Section 5C: Corporate & Industrial Vastu Advisory Enquiries */}
+          <section className="bg-[#FFFDF9] p-6 rounded-2xl border border-[#E8D8C3] shadow-xs space-y-3">
+            <h2 className="text-lg font-bold font-temple text-[#7B2D26]">
+              5C. Corporate &amp; Industrial Vastu Advisory Enquiries
+            </h2>
+            <p className="text-xs text-[#6E5545] leading-relaxed">
+              When organisations submit a confidential enquiry through <code>/corporate-industrial-vastu-consultancy</code>, we collect business contact and project details strictly to evaluate and respond to that advisory request:
+            </p>
+            <ul className="list-disc pl-5 space-y-2 text-xs text-[#6E5545]">
+              <li>
+                <strong>Data Collected:</strong> Full name, designation, company name, industry, city/state, business email, contact number, property type, optional approximate area (sq. ft.), consultation requirement, project details, and consent metadata (version <code>corporate-vastu-v1.0</code> and timestamp).
+              </li>
+              <li>
+                <strong>Confidentiality &amp; Access Control:</strong> Corporate enquiries are stored securely in PostgreSQL and accessible only to the Platform Owner and explicitly authorised Corporate Vastu staff members. Enquiries are never sold, shared with ad networks, or published publicly.
+              </li>
+              <li>
+                <strong>Notifications &amp; Retention:</strong> A notification email is sent to the Platform Owner and a brief acknowledgement email to the enquirer via Resend. You may withdraw consent or request deletion of your enquiry at any time by contacting <code>contact@aapkaastro.com</code> or WhatsApp +91 93112 15564.
+              </li>
+            </ul>
+          </section>
+
           {/* Section 6: Cookie Policy & Traffic Analytics Disclosure */}
           <section className="bg-[#FFFDF9] p-6 rounded-2xl border border-[#E8D8C3] shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-[#E8D8C3] pb-3">

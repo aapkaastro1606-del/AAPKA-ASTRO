@@ -12,7 +12,8 @@ export type StaffSection =
   | "bookings"
   | "leads"
   | "content"
-  | "knowledge";
+  | "knowledge"
+  | "corporate";
 
 export type AccessLevel = "VIEW" | "MANAGE";
 
@@ -120,6 +121,12 @@ export const STAFF_SECTIONS: readonly StaffSectionMeta[] = [
     name: "Content Studio",
     path: "/admin/content",
     description: "Edit FAQs, contact details, social links, hero announcements, and seeker testimonials without coding.",
+  },
+  {
+    id: "corporate",
+    name: "Corporate Vastu",
+    path: "/admin/corporate-vastu",
+    description: "Manage Corporate & Industrial Vastu enquiries, statuses, private notes, CSV export, and page content.",
   },
 ];
 

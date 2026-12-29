@@ -77,8 +77,11 @@ export function LiveTvBroadcastModal({
     setModalLang(language === "hi" ? "hi" : "en");
   }, [language]);
 
-  // Fetch verified settings from API on client mount
+  // Fetch verified settings from API on client mount (skip on excluded routes)
   useEffect(() => {
+    if (!forceOpen && isRouteExcludedFromWelcomeModal(pathname)) {
+      return;
+    }
     let isCancelled = false;
     async function loadSettings() {
       try {
