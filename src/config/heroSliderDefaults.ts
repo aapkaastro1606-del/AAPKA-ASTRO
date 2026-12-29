@@ -26,7 +26,7 @@ export interface HeroSlideData {
   visible: boolean;
 }
 
-export const HERO_SLIDE_AUTO_INTERVAL_MS = 7000;
+export const HERO_SLIDE_AUTO_INTERVAL_MS = 5000;
 
 export const DEFAULT_HERO_SLIDES: HeroSlideData[] = [
   {

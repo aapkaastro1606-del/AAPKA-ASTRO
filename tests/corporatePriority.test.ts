@@ -62,7 +62,7 @@ describe("Corporate Priority Release — Tagline, Slider, Content Fallback & Sil
     assert.equal(DEFAULT_HERO_SLIDES.length, 2);
     assert.equal(DEFAULT_HERO_SLIDES[0].kind, "corporate");
     assert.equal(DEFAULT_HERO_SLIDES[1].kind, "astrology");
-    assert.equal(HERO_SLIDE_AUTO_INTERVAL_MS, 7000);
+    assert.equal(HERO_SLIDE_AUTO_INTERVAL_MS, 5000);
     assert.equal(DEFAULT_HERO_SLIDES[0].eyebrow, "Strategic Vastu Advisory");
     assert.equal(DEFAULT_HERO_SLIDES[0].subline, "Corporate • Industrial • Commercial • Real Estate");
     assert.equal(DEFAULT_HERO_SLIDES[0].primaryCtaLabel, "Schedule a Corporate Consultation");

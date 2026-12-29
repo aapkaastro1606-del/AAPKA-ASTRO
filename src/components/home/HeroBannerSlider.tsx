@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   DEFAULT_HERO_SLIDES,
   HERO_SLIDE_AUTO_INTERVAL_MS,
@@ -205,16 +205,16 @@ export const HeroBannerSlider: React.FC<Props> = ({ slides }) => {
         })}
       </div>
 
-      {/* Controls bar: arrows, dots, and pause indicator */}
+      {/* Controls bar: arrows and centered slide dots */}
       {slideCount > 1 && (
         <div
-          className={`flex items-center justify-between px-4 sm:px-6 lg:px-8 py-2.5 border-t ${
+          className={`grid grid-cols-3 items-center px-4 sm:px-6 lg:px-8 py-2.5 border-t ${
             isCorpCurrent
               ? "bg-[#081426] border-[#C5A059]/30 text-[#E5D3A8]"
               : "bg-[#F5E8D5] border-[#E8D8C3] text-[#7B2D26]"
           }`}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-self-start">
             <button
               type="button"
               onClick={goPrev}
@@ -242,7 +242,7 @@ export const HeroBannerSlider: React.FC<Props> = ({ slides }) => {
           </div>
 
           <div
-            className="flex items-center gap-1"
+            className="flex items-center gap-1 justify-self-center"
             role="tablist"
             aria-label="Hero banner slide selector"
           >
@@ -274,28 +274,7 @@ export const HeroBannerSlider: React.FC<Props> = ({ slides }) => {
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsPaused((p) => !p)}
-            aria-label={isPaused ? "Resume slide auto-rotation" : "Pause slide auto-rotation"}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold cursor-pointer ${
-              isCorpCurrent
-                ? "border-[#C5A059]/40 text-[#E5D3A8] hover:bg-[#102542]"
-                : "border-[#7B2D26]/30 text-[#7B2D26] hover:bg-[#FFFDF9]"
-            }`}
-          >
-            {prefersReducedMotion || isPaused ? (
-              <>
-                <Play className="h-3 w-3" />
-                <span className="hidden sm:inline">{prefersReducedMotion ? "Static" : "Paused"}</span>
-              </>
-            ) : (
-              <>
-                <Pause className="h-3 w-3" />
-                <span className="hidden sm:inline">Auto 7s</span>
-              </>
-            )}
-          </button>
+          <div aria-hidden="true" />
         </div>
       )}
     </section>
