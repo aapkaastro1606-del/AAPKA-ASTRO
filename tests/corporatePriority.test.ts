@@ -100,7 +100,7 @@ describe("Corporate Priority Release — Tagline, Slider, Content Fallback & Sil
       path.join(rootDir, "src/components/home/HeroBannerSlider.tsx"),
       "utf-8"
     );
-    assert.ok(sliderCode.includes("HERO_SLIDE_AUTO_INTERVAL_MS"), "Must use 7s interval constant");
+    assert.ok(sliderCode.includes("HERO_SLIDE_AUTO_INTERVAL_MS"), "Must use 5s interval constant");
     assert.ok(sliderCode.includes("prefers-reduced-motion: reduce"), "Must respect reduced motion");
     assert.ok(sliderCode.includes("ArrowLeft") && sliderCode.includes("ArrowRight"), "Must support keyboard arrows");
     assert.ok(sliderCode.includes("onTouchStart") && sliderCode.includes("onTouchEnd"), "Must support swipe gestures");

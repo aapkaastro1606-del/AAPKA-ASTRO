@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   DEFAULT_HERO_SLIDES,
   HERO_SLIDE_AUTO_INTERVAL_MS,
@@ -97,7 +97,6 @@ export const HeroBannerSlider: React.FC<Props> = ({ slides }) => {
   };
 
   const currentSlide = activeSlides[currentIndex] || activeSlides[0];
-  const isCorpCurrent = currentSlide?.kind === "corporate";
 
   return (
     <section
@@ -205,78 +204,6 @@ export const HeroBannerSlider: React.FC<Props> = ({ slides }) => {
         })}
       </div>
 
-      {/* Controls bar: arrows and centered slide dots */}
-      {slideCount > 1 && (
-        <div
-          className={`grid grid-cols-3 items-center px-4 sm:px-6 lg:px-8 py-2.5 border-t ${
-            isCorpCurrent
-              ? "bg-[#081426] border-[#C5A059]/30 text-[#E5D3A8]"
-              : "bg-[#F5E8D5] border-[#E8D8C3] text-[#7B2D26]"
-          }`}
-        >
-          <div className="flex items-center gap-2 justify-self-start">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous hero slide"
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer ${
-                isCorpCurrent
-                  ? "border-[#C5A059]/50 hover:bg-[#C5A059] hover:text-[#0B1B32]"
-                  : "border-[#7B2D26]/30 hover:bg-[#7B2D26] hover:text-[#FFFDF9]"
-              }`}
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next hero slide"
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer ${
-                isCorpCurrent
-                  ? "border-[#C5A059]/50 hover:bg-[#C5A059] hover:text-[#0B1B32]"
-                  : "border-[#7B2D26]/30 hover:bg-[#7B2D26] hover:text-[#FFFDF9]"
-              }`}
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-
-          <div
-            className="flex items-center gap-1 justify-self-center"
-            role="tablist"
-            aria-label="Hero banner slide selector"
-          >
-            {activeSlides.map((s, idx) => {
-              const selected = idx === currentIndex;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-label={`Show slide ${idx + 1}: ${s.kind === "corporate" ? "Corporate Vastu" : "Vedic Astrology"}`}
-                  onClick={() => setCurrentIndex(idx)}
-                  className="inline-flex h-7 min-w-[28px] items-center justify-center px-1 cursor-pointer"
-                >
-                  <span
-                    className={`block h-2 rounded-full transition-all ${
-                      selected
-                        ? isCorpCurrent
-                          ? "w-7 bg-[#C5A059]"
-                          : "w-7 bg-[#7B2D26]"
-                        : isCorpCurrent
-                          ? "w-2 bg-[#FAF8F4]/35 hover:bg-[#FAF8F4]/60"
-                          : "w-2 bg-[#7B2D26]/30 hover:bg-[#7B2D26]/60"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          <div aria-hidden="true" />
-        </div>
-      )}
     </section>
   );
 };
